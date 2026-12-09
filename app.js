@@ -837,7 +837,7 @@ function viewAyuda(){
   h+=D("Qué es Fam Studio y para quién",'<p>Fam Studio es la app del equipo Fam Team para quien reparte Farmasi y no sabe nada de redes. Te dice qué publicar en Instagram y en TikTok: qué grabar, qué escribir en pantalla y qué decir. Y cuando alguien te escribe, te da lo que le mandas: el mensaje, la mini guía y el seguimiento.</p><p>No hay cuentas ni contraseñas personales: entras con el código del equipo y todo lo que apuntas se queda en tu móvil.</p>'+G("","Ver el tutorial otra vez","vis:bienv"),true);
   h+=D("Tu primer día",'<ol class="steps"><li><b>El tutorial.</b> Son seis pantallas animadas la primera vez que abres la app: qué publicar, cómo sale tu guion, cómo se graba, qué mandas cuando te escriben, tu semana y que todo se queda en tu móvil. Puedes verlo otra vez con el botón de arriba o desde Más.</li><li><b>Tu primera semana.</b> En Inicio verás cinco pasos para empezar sin perderte: tu bio, tus primeras stories, tu primer reel, tu semana y tu primer contacto. Se marcan solos cuando los haces, o con el círculo. Si no la ves, pulsa «Ver Tu primera semana» (arriba). Cuando ya no la quieras, toca «Ya sé por dónde voy».</li><li><b>Tu bio.</b> En Inicio, en «Tu perfil», tocas «Tu bio» y contestas unas preguntas cortas (la de tu zona es opcional) y te preparo seis bios de Instagram de 150 caracteres como máximo. Eliges una y tocas «Esta es la mía».</li><li><b>Y para completar tu perfil.</b> En la misma pantalla tienes la bio de TikTok, la publicación de presentación, las destacadas y «Revisar mi bio» por si ya tienes una.</li></ol><p class="note">No la confundas con «Tus primeros siete días en el equipo», que está en Equipo y es la lista de tareas de tus siete primeros días repartiendo Farmasi.</p>'+G("perfil_ig","Ir a Tu bio"));
   h+=D("Tu bio",E("bio")+'<p>Tu bio es lo primero que lee quien llega a tu perfil: quién eres, de qué hablas y qué hacer ahora, en 150 caracteres. Está en Inicio, en «Tu perfil».</p><ol class="steps"><li><b>Contesta unas preguntas cortas.</b> Para quién publicas, de qué hablas y, si quieres, de qué zona eres (tu provincia o tu isla, que eliges de una lista).</li><li><b>Elige entre seis.</b> Te preparo seis bios con tus respuestas. Tocas la que más se parezca a ti y te dice cuántos caracteres lleva.</li><li><b>Mírala en tu perfil.</b> Cada bio sale dentro de una maqueta de perfil, como la verá quien llegue. Pasas de una a otra con las flechas o deslizando, y arriba eliges «Sin emojis» o «Con emojis» (se ve al momento y se acuerda de lo que elijas).</li><li><b>Cópiala y pégala</b> en tu perfil de Instagram: «Copiar» te da justo la que estás viendo. Con «Guardar imagen» te llevas la maqueta como foto para mandarla. Si ya tienes una bio, «Revisar mi bio» te dice qué está bien y qué se puede mejorar.</li></ol>'+G("perfil_ig","Ir a Tu bio"));
-  h+=D("Crear una publicación",E("crear")+'<ol class="steps"><li><b>Elige qué creas:</b> Stories, Reel o TikTok, en los botones de arriba. El interruptor Instagram | TikTok es el mismo que el de Inicio: si eliges TikTok, Crear te abre en TikTok.</li><li><b>«¿Para quién creas hoy?»</b> Clientas (vender y recomendar productos) o Proyecto (sumar gente al equipo).</li><li><b>«Hoy quiero…»</b> Llegar a gente nueva, contar algo mío o recibir mensajes. Con clientas puedes también enseñar un producto o invitar al reto o al taller del martes; con el proyecto, invitar a una formación. Cada opción cambia el gancho, las stories y el final. Si una propuesta no tiene situaciones en esta época, sale con «Ahora no hay situaciones para esto» y el mes en que vuelven.</li><li><b>«¿De qué hablas hoy?»</b> Eliges una situación: en «Para hoy» salen cuatro de temas distintos (mañana, otras); o tocas un tema, o buscas una palabra (noche, café, regalo…).</li><li><b>Toca «Ver mi guion».</b> Te sale una historia con su frase en grande. Si no te convence, pulsa «Otra frase»; si quieres más, «Hacer una secuencia».</li><li><b>Cuando acabes:</b> «Copiar todo», «Añadir a mi semana» (eliges la semana, el día y el momento) o «Guardar en mi cuenta».</li></ol><p><b>Herramientas.</b> El botón «Herramientas», arriba a la derecha, abre las que te ayudan a crear: Situaciones, Ganchos, Cuadrícula, Revisor y Lo que no se dice.</p>'+(DB.dolores&&DB.dolores.dolores&&DB.dolores.dolores.length?'<p><b>Con Proyecto: «¿De qué quieres hablar hoy?».</b> Al elegir Proyecto, lo primero que ves son cosas que le pasan a quien te mira, en grupos. Elige una (o toca «Sorpréndeme») y te sale una frase para poner encima de cualquier foto o vídeo tuyo de hoy. «Otra frase» te da otra distinta; arriba puedes pasar de «Historia» a «Reel». Debajo, «Añadir una segunda historia» y «Cuando te escriban…» (el mensaje y la guía que mandas). Todo lo de siempre sigue en «Más ideas».</p>':'')+'<p class="note">La palabra clave que te sugerimos cambia según la situación. Puedes tocar «Cambiar» y elegir otra o escribir la tuya, siempre una sola palabra, y la app te avisa si se salta las normas de Instagram.</p>'+G("crear","Ir a Crear"));
+  h+=D("Crear una publicación",E("crear")+'<ol class="steps"><li><b>Elige qué creas:</b> Stories, Reel o TikTok, en los botones de arriba. El interruptor Instagram | TikTok es el mismo que el de Inicio: si eliges TikTok, Crear te abre en TikTok.</li><li><b>«¿Para quién creas hoy?»</b> Clientas (vender y recomendar productos) o Proyecto (sumar gente al equipo).</li><li><b>«¿De qué quieres hablar hoy?»</b> Con clientas y con proyecto es lo mismo: abres un grupo, escribes una palabra en el buscador (piel, tiempo, regalo…) o pulsas «Sorpréndeme», y te sale la frase, la foto de ejemplo y «Guardar en mi semana». El formulario de siempre sigue en «Más ideas». Lo que sigue describe ese formulario.</li><li><b>«Hoy quiero…»</b> Llegar a gente nueva, contar algo mío o recibir mensajes. Con clientas puedes también enseñar un producto o invitar al reto o al taller del martes; con el proyecto, invitar a una formación. Cada opción cambia el gancho, las stories y el final. Si una propuesta no tiene situaciones en esta época, sale con «Ahora no hay situaciones para esto» y el mes en que vuelven.</li><li><b>«¿De qué hablas hoy?»</b> Eliges una situación: en «Para hoy» salen cuatro de temas distintos (mañana, otras); o tocas un tema, o buscas una palabra (noche, café, regalo…).</li><li><b>Toca «Ver mi guion».</b> Te sale una historia con su frase en grande. Si no te convence, pulsa «Otra frase»; si quieres más, «Hacer una secuencia».</li><li><b>Cuando acabes:</b> «Copiar todo», «Añadir a mi semana» (eliges la semana, el día y el momento) o «Guardar en mi cuenta».</li></ol><p><b>Herramientas.</b> El botón «Herramientas», arriba a la derecha, abre las que te ayudan a crear: Situaciones, Ganchos, Cuadrícula, Revisor y Lo que no se dice.</p>'+(DB.dolores&&DB.dolores.dolores&&DB.dolores.dolores.length?'<p><b>Con Proyecto: «¿De qué quieres hablar hoy?».</b> Al elegir Proyecto, lo primero que ves son cosas que le pasan a quien te mira, en grupos. Elige una (o toca «Sorpréndeme») y te sale una frase para poner encima de cualquier foto o vídeo tuyo de hoy. «Otra frase» te da otra distinta; arriba puedes pasar de «Historia» a «Reel». Debajo, «Añadir una segunda historia» y «Cuando te escriban…» (el mensaje y la guía que mandas). Todo lo de siempre sigue en «Más ideas».</p>':'')+'<p class="note">La palabra clave que te sugerimos cambia según la situación. Puedes tocar «Cambiar» y elegir otra o escribir la tuya, siempre una sola palabra, y la app te avisa si se salta las normas de Instagram.</p>'+G("crear","Ir a Crear"));
   h+=D("Grabar: reel, stories y modo de grabación",E("uno")+'<p><b>Reel.</b> Eliges entre tres maneras:</p><ul><li><b>De una frase:</b> una frase escrita arriba, sobre un vídeo tuyo. Es la más fácil y no hace falta hablar.</li><li><b>Por planos:</b> clips cortos seguidos, con su texto encima de cada uno.</li><li><b>Serie de 3 días:</b> tres reels, uno por día, cada parte con su foto de ejemplo. Solo sale en las situaciones que la tienen.</li></ul><p><b>Stories.</b> Al abrir una situación ves una sola historia: la frase en grande, con «Copiar» y «Otra frase». Pon la frase encima de una foto o vídeo tuyo o del producto. Si no sabes qué grabar, abre «¿No sabes qué grabar?». Para una secuencia pulsa «Hacer una secuencia»: de 2 a 8 historias (te recomendamos 3), y el número lo cambias arriba. «Ver una a una» te enseña una story por pantalla, con «Siguiente» y «Anterior»; «Salir» vuelve a la lista. Si la story pide palabra clave, «Cambiar la palabra» la cambia sin salir. Si una frase habla de tu hija, tu pareja o tu familia y no es tu caso, lo dice debajo: cámbiala o pide otra.</p><p><b>Stories para TikTok.</b> Desde el Inicio de TikTok son las mismas stories con los textos de TikTok: la palabra se escribe en grande y te contestan en los comentarios, sin pegatinas. «Verlas para Instagram» las pasa a Instagram.</p><p><b>TikTok.</b> Un vídeo tuyo de unos 7 segundos, con el texto arriba y la palabra clave abajo.</p><p class="note">Las fotos de ejemplo son de bancos de imágenes libres, para que te hagas una idea del plano. No son tuyas: graba la tuya. En un mismo guion no se repite ninguna, y si una foto no carga, ves solo el texto de esa pieza.</p>'+G("crear","Ir a Crear"));
   h+=D("Cuando alguien te escribe la palabra",E("mandas")+'<ol class="steps"><li><b>Busca lo que mandas.</b> Debajo de cada guion, en Crear, tienes «Lo que mandas cuando te escriban» (si el final no pide palabra, se llama «Si alguien te escribe por esto»). También puedes ir a Recursos y escribir la palabra en «¿Te han escrito una palabra?»: te sale la guía y la situación que la usan, y si no está, las palabras más parecidas.</li><li><b>El mensaje con la guía.</b> Es lo primero que envías por privado: «Copiar mensaje» (o «Copiar mensaje y guía» si la situación no trae mini guía).</li><li><b>La guía.</b> Casi siempre es una mini guía: páginas que guardas con «Guardar PDF» o «Guardar esta página», o mandas con «Compartir guía» si tu móvil lo permite. Además tienes una versión corta en una sola imagen («Guardar imagen») y el texto para copiar, por si prefieres mandarlo escrito.</li><li><b>El seguimiento.</b> A los 2 o 3 días, si no ha contestado, un recordatorio sin presión: «Copiar seguimiento».</li><li><b>WhatsApp.</b> Cuando ya hay confianza, pásala a WhatsApp con un mensaje corto. Si guardas tu teléfono en Mi cuenta, se pone solo en los mensajes de Recursos.</li></ol>'+G("recursos","Ir a Recursos"));
   h+=D("Semana",E("semana")+'<ol class="steps"><li><b>«Crear mi semana rápida».</b> Eliges cuántos reels (se publican por la mañana), cuántas secuencias de stories y cuántos TikTok al día, cuántos de ellos para el proyecto y cuántos para clientas, si el tema es el mismo toda la semana o distinto cada vez, y tu día de descanso. Con «Preparar mi semana» la app lo reparte por días.</li><li><b>Cámbialo todo.</b> En cada publicación puedes marcarla como publicada con el círculo, moverla a otro día, quitarla («Quitar») o abrirla con «Editar en Crear». Con «+ Añadir a este día» pones lo que quieras.</li><li><b>Desde Crear</b> también la añades: al final del guion, «Añadir a mi semana».</li><li><b>La semana que viene</b> se ve con las flechas de arriba, y con «Copiar mi semana» te la mandas por WhatsApp.</li></ol><p><b>El aviso en el calendario.</b> Cuando tienes publicaciones puestas, arriba aparece «Añadir a mi calendario»: se descarga un archivo que se abre con el calendario de tu móvil y te avisa un cuarto de hora antes de cada publicación de esta semana y de la siguiente. Si cambias algo en Semana, vuelve a pulsarlo.</p>'+G("semana","Ir a Semana"));
@@ -3891,6 +3891,20 @@ function thumb(id,hueco,cls){
   const a=attrs(id,hueco);
   return a?'<span class="c2th'+(cls?" "+cls:"")+'"'+a+' aria-hidden="true"></span>':"";
 }
+// C26: foto de ejemplo para las pantallas de dolores (sin situación): de entre varios tipos de «tipos», uno y una foto elegidos solo por «clave» (fijo).
+// «evita» es la clave de la foto anterior ("tipo|n"): si sale la misma, se salta a otra. Devuelve {k, a} (a = atributos de la caja) o null si ningún tipo tiene fotos.
+function elegirK(tipos,clave,evita){
+  const L=tipos.map(real).filter(t=>t&&CATS[t]);
+  if(!L.length)return null;
+  const h=hash32(clave,11);
+  let t=L[h%L.length],N=CATS[t],i=(h>>>8)%N,k=t+"|"+i;
+  if(k===evita){if(N>1)i=(i+1)%N;else{t=L[(L.indexOf(t)+1)%L.length];N=CATS[t];i=(h>>>8)%N}k=t+"|"+i}
+  return {k,a:' data-ft="'+esc(t)+'" data-fh="'+i+'"'};
+}
+function thumbK(tipos,clave,cls){
+  const e=elegirK(tipos,clave);
+  return e?'<span class="c2th'+(cls?" "+cls:"")+'"'+e.a+' aria-hidden="true"></span>':"";
+}
 // imagen de producto. "" si ese producto no tiene.
 function prodThumb(id,cls){
   return PROD_IMG.has(id)?'<span class="c2pi'+(cls?" "+cls:"")+'" data-fp="'+esc(id)+'" aria-hidden="true"></span>':"";
@@ -4075,7 +4089,7 @@ function escanear(){
 function scan(){if(!pend){pend=true;setTimeout(escanear,0)}}
 // imagen de producto como data:URL (para dibujarla en un canvas); null si no hay o falla
 const prodSrc=id=>PROD_IMG.has(id)?prodPaquete().then(M=>{const u=M[id];return typeof u==="string"&&u.indexOf("data:image/jpeg;base64,")===0?u:null},()=>null):Promise.resolve(null);
-return {tipo,real,plano,cat,deTabla,pool,foto,huecos,attrs,thumb,attrsT,thumbT,usadas,prodThumb,scan,imagen,prodSrc,portada,tienePortada:id=>!!PG[id],ambiente,tieneAmbiente:id=>!!BPF[id],tiene:id=>PROD_IMG.has(id)};
+return {tipo,real,plano,cat,deTabla,pool,foto,huecos,attrs,thumb,attrsT,thumbT,elegirK,thumbK,usadas,prodThumb,scan,imagen,prodSrc,portada,tienePortada:id=>!!PG[id],ambiente,tieneAmbiente:id=>!!BPF[id],tiene:id=>PROD_IMG.has(id)};
 })();
 
 // ===== Fam Studio · CREAR (banco de paquetes) =====
@@ -4263,6 +4277,7 @@ const sinHablar=d=>!d||NO_HABLAR.test(String(d).trim());
 const LINEA_ST="Ponla encima de una foto o vídeo tuyo o del producto.";
 const LINEA_PL="Graba clips cortos y pon cada texto encima de uno.";
 const LINEA_TT="Ponlo arriba, sobre un vídeo tuyo de unos 7 segundos.";
+const TIP_TT="Sube dos vídeos al día, separados al menos 4 horas.";
 const NOTA_CASO="Si no es tu caso, cámbiala o pide otra.";
 let RO=false; // guion de solo lectura (Semana): sin plegables de grabar
 const pick=(L,i)=>L[ordCaso(L)[(((+i||0)%L.length)+L.length)%L.length]];
@@ -4330,6 +4345,47 @@ function txtTT(s,c){
   return "TIKTOK\nTexto en pantalla: "+q(x.pantalla)+"\n"+LINEA_TT+(tc==="kw"?"\nTexto abajo: Comenta "+c.kw:"")+"\nDescripción: "+descTT(s,c);
 }
 function txtGuia(s){const G=s.pk.guia;return G.entrega+"\n\n"+G.texto}
+// ---------- C27 · adaptador: una situación de Clientas con la misma forma que un dolor (lo pinta el MISMO componente, dolores.js) ----------
+// {id:"c:<situación>", cl:true, titulo, palabra, frases (Historia en Instagram), frasesTT (Vídeo con frase), segunda / segundaTT, reels (frase y lista),
+//  entrega, guiaKey, aviso, fijas, tipos (fotos de la situación), ideas(pieza, abierto), snap(pieza, tab, tt)}. Cada pieza lleva `rk` (orden: menor sale antes), `caso` (habla de «tu caso»: sale la última)
+// y `fa` (la foto que Clientas ya elige hoy para ese texto). Todo el texto sale de paquetes.json; solo se pone la palabra.
+const ADC={};
+function adaptar(sid){
+  const s=PK[sid];if(!s||s.via!=="clientas")return null;
+  if(ADC[sid])return ADC[sid];
+  const P=s.pk,kw=s.kw[0],nut=isNutri(s)&&!!AVISO,cta=red=>ctaLine(s,kw,red)+(nut?" "+AVISO:"");
+  const HO=hookOrden(s,"escriban"),pref=new Set(HO.pref),G=P.ganchos;
+  const ganchos=HO.todos.map((i,j)=>({src:"g",i,texto:G[i].t,caso:tuCaso(G[i].t),graba:P.stories.gancho.graba,fa:j===0?FOTOS.attrs(sid,"st:gancho"):"",rk:pref.has(i)?0:1}));
+  const frases=P.frases.map((f,i)=>({src:"f",i,texto:f.frase,caso:tuCaso(f.frase),graba:f.plano,fa:FOTOS.attrs(sid,"rf:"+i),rk:2}));
+  const tts=P.tiktok.map((x,i)=>({src:"t",i,texto:x.pantalla,caso:tuCaso(x.pantalla),graba:x.graba,fa:FOTOS.attrs(sid,"tt:"+i),rk:0}));
+  const con=(L,d)=>L.map(x=>Object.assign({},x,{rk:x.rk+d}));
+  const cierres=(P.cierres_kw&&P.cierres_kw.length?P.cierres_kw:P.sigueme).slice(0,3);
+  const reelsF=P.frases.map((f,i)=>({tipo:"frase",src:"f",i,texto:f.frase,caso:tuCaso(f.frase),descripcion:f.pie+"\n"+f.pregunta+"\n"+cta("re"),graba:f.plano,fa:FOTOS.attrs(sid,"rf:"+i)}));
+  const reelsL=P.reels.map((r,ri)=>{const pl=r.planos.map((p,j)=>({n:j+1,t:p.texto||"",g:p.graba,th:FOTOS.thumb(sid,"rp:"+ri+":"+j)})).filter(x=>x.t);
+    return {tipo:"lista",src:"l",i:ri,lineas:[r.portada].concat(pl.map(x=>x.t)),caso:tuCaso([r.portada].concat(r.planos.map(p=>p.texto||"")).join(" ")),descripcion:r.caption+"\n"+cta("re"),clips:r.planos.map((p,j)=>({n:j+1,g:p.graba,th:FOTOS.thumb(sid,"rp:"+ri+":"+j)})),fa:FOTOS.attrs(sid,"rp:"+ri+":0")}});
+  const tipos=[...new Set(Object.values(FOTOS.pool(sid)||{}).filter(Boolean).map(x=>x[0]))];
+  const d={id:"c:"+sid,cl:true,sit:s,titulo:s.nombre,palabra:kw,grupo:s.grupo,
+    frases:ganchos.concat(frases).map(x=>x),frasesTT:con(tts,0).concat(con(ganchos,1),con(frases,1)),
+    segunda:cierres.map(t=>({texto:t+" "+cta("st")})),segundaTT:cierres.map(t=>({texto:t+" "+cta("re")})),
+    reels:reelsF.concat(reelsL),entrega:P.guia.entrega,guiaKey:"pk:"+sid,tipos,
+    aviso:nut?"Al hablar de nutrición, solo sabor, preparación, momento y rutina. Si nombras un complemento, añade: «"+AVISO+"»":"",
+    fijas:{h:LINEA_ST,ht:LINEA_TT,rf:LINEA_ST,rtf:LINEA_TT,rl:LINEA_PL,rtl:LINEA_PL}};
+  // lo que se graba (plegable «¿No sabes qué grabar?»): lo de esa pieza y, debajo, las ideas de la situación con sus miniaturas
+  d.ideas=(x,ab)=>{
+    const L=x.tipo==="lista"?x.clips:[{g:x.graba}];
+    return '<details class="c2more c4ide c4idc" data-c4d="ideas"'+ab+'><summary>¿No sabes qué grabar?</summary><ul class="c25gl">'+L.map(y=>'<li'+(y.n||y.th?' class="'+(y.n?'ln ':'')+(y.th?'lt':'')+'"':'')+'>'+(y.n?'<i>'+y.n+'</i>':'')+'<span>'+esc(y.g)+como(y.g)+'</span>'+(y.th||"")+'</li>').join("")+'</ul>'+ideasHtml(s)+'</details>';
+  };
+  // lo que se guarda en Semana: el formato de siempre (una historia, un reel o un TikTok de esta situación) con el índice de la pieza que se ve
+  d.snap=(x)=>{
+    const b={v:"clientas",o:"escriban",s:sid,n:1,kw,own:false,hook:-1,ci:0,ri:0,ti:0,rt:"frase",fi:0,rd:""};
+    if(x.src==="g")return Object.assign(b,{t:"st",hook:x.i,rd:esTTred()?"tt":""});
+    if(x.src==="t")return Object.assign(b,{t:"tt",ti:ordCaso(P.tiktok,y=>y.pantalla).indexOf(x.i)});
+    if(x.src==="l")return Object.assign(b,{t:"re",rt:"planos",ri:ordCaso(P.reels,r=>[r.portada].concat(r.planos.map(p=>p.texto||"")).join(" ")).indexOf(x.i)});
+    return Object.assign(b,{t:"re",rt:"frase",fi:ordCaso(P.frases,y=>y.frase).indexOf(x.i)});
+  };
+  return ADC[sid]=d;
+}
+const esTTred=()=>redGet()==="tiktok";
 // ---------- vista: preguntas ----------
 function viaCards(c){return '<div class="c2vias">'+Object.keys(VIAS).map(v=>'<button type="button" class="c2vc c2'+v[0]+(c.v===v?" on":"")+'" data-c2k="v" data-c2v="'+v+'" aria-pressed="'+(c.v===v)+'"><b>'+VIAS[v].n+'</b><small>'+VIAS[v].d+'</small></button>').join("")+'</div>'}
 // «Stories para TikTok»: una línea que lo dice y deja pasar a las de Instagram
@@ -4373,7 +4429,8 @@ function sitsHtml(c){
 }
 function viewForm(c){
   // C24: con content/dolores.json y la vía Proyecto, lo primero es «¿De qué quieres hablar hoy?»; lo de siempre queda en «Más ideas»
-  const dol=typeof DOL!=="undefined"&&DOL.on&&c.v==="proyecto";
+  // C27: Clientas entra siempre por «¿De qué quieres hablar hoy?» (su contenido siempre existe); Proyecto, si hay content/dolores.json. El formulario de siempre queda en «Más ideas».
+  const dol=typeof DOL!=="undefined"&&(c.v==="clientas"||(DOL.on&&c.v==="proyecto"));
   if(dol&&DOL.dolor(c))return cabCrear(c)+DOL.viewDolor(c,DOL.dolor(c));
   const O=objsVia(c.v),ob=O.find(o=>o[0]===c.o)||O[0];
   let h=dol?'<section class="c2step c4tipo">'+tipoTabs(c)+avisoTT(c)+'</section>':cabCrear(c)+tipoTabs(c)+avisoTT(c);
@@ -4387,7 +4444,7 @@ function viewForm(c){
    +'<div class="c2temas'+(c.q?' off':'')+'">'+[["hoy",0]].concat(T).map(x=>'<button type="button" class="'+(c.w===x[0]?"on":"")+(x[0]==="hoy"?" hoy":"")+'" data-c2k="w" data-c2v="'+esc(x[0])+'">'+esc(temaNom(x[0]))+(x[1]?' <small>'+x[1]+'</small>':'')+'</button>').join("")+'</div>'
    +'<div id="c2sits">'+sitsHtml(c)+'</div></section>';
   h+='<div class="c2fix c2ver" role="group" aria-label="Ver el guion"'+(PK[c.s]?'':' hidden')+'><button type="button" class="c2go" data-c2k="ver">Ver mi guion</button></div>';
-  return dol?cabCrear(c)+'<section class="c2step c4via">'+viaCards(c)+'</section>'+DOL.entrada(h):h;
+  return dol?cabCrear(c)+'<section class="c2step c4via">'+viaCards(c)+'</section>'+DOL.entrada(h,c.v):h;
 }
 // ---------- vista: resultado ----------
 // «fa» son los atributos de la foto de ejemplo de esa pieza (FOTOS.attrs(situación, hueco)): la vista previa se pinta sobre esa foto
@@ -4488,7 +4545,7 @@ function resTT(s,c){
   +storyBox(x.pantalla,tc==="kw"?c.kw:"",tc==="kw"?kwSmall(s,"tt"):"",null,"tt",FOTOS.attrs(s.id,"tt:"+ti))
   +(tc==="kw"?'<p class="c2f2n">Abajo, en grande: «Comenta <span class="c2kw">'+esc(c.kw)+'</span>»</p>':'')
   +'<div class="c2t3 w"><em>Descripción para copiar</em><p>'+esc(descTT(s,c)).replace(/(Comenta )([^ ]+)/,'$1<span class="c2kw">$2</span>')+'</p></div><button type="button" class="mini" data-copy="'+esc(descTT(s,c))+'">Copiar descripción</button>'
-  +'<p class="c2f2n">Sube dos vídeos al día, separados al menos 4 horas.</p>'
+  +'<p class="c2f2n">'+TIP_TT+'</p>'
   +(s.via==="proyecto"?'<div class="c2note"><b>Nunca</b> expliques el proyecto en TikTok: eso va por WhatsApp.</div>':(s.via==="clientas"&&(s.productos||[]).length?'<div class="c2note">Activa «Revelar contenido comercial» al publicar.</div>':''))
   +'<button type="button" class="mini" data-copy="'+esc(txtTT(s,c))+'">Copiar texto y descripción</button></article>';
 }
@@ -4611,7 +4668,7 @@ document.addEventListener("click",e=>{
   switch(k){
    case "t":c.t=v==="re"||v==="tt"?v:"st";if(c.t!=="st")c.rd="";sincRed(c);render(true);break;
    case "herr":c.herr=!c.herr;render(true);break;
-   case "v":if(VIAS[v]&&c.v!==v){c.v=v;c.s="";c.kw="";c.q="";c.pin=""}render(true);break;
+   case "v":if(VIAS[v]&&c.v!==v){c.v=v;c.s="";c.kw="";c.q="";c.pin="";c.dol=""}render(true);break;
    case "o":c.o=v;c.s="";c.kw="";c.hook=-1;c.pin="";render(true);break;
    case "w":{c.pin="";c.w=v;c.g="";c.q="";c.s="";c.kw="";const L=v==="hoy"?[]:lista(c,v,"");if(L.length>25)c.g=L[0].grupo;render(true);break}
    case "g":c.g=v||"";c.s="";c.kw="";c.pin="";render(true);break;
@@ -4654,10 +4711,12 @@ KWT.c2=(kw,own)=>{
   kwShowWarn("c2",kwIssues(c.kw,w=>[ctaLine(s,w,redSt(c)==="tt"?"tt":c.t)]),c.t==="tt"||rdTT(c)?"tiktok":"meta");
 };
 Object.assign(VIEWS,{crear:viewCrear2,situaciones:viewSits2});
-return {guionRO,PK,PKS,disp,vuelve,abrir,hookOrden,setsDe,temaDe,vale,storiesDe,txtTodo,lista,asegurar,cuando,objLabel,tipoCierre,objsVia,sugerida,st};
+return {guionRO,PK,PKS,disp,vuelve,abrir,hookOrden,setsDe,temaDe,vale,storiesDe,txtTodo,lista,asegurar,cuando,objLabel,tipoCierre,objsVia,sugerida,st,LINEA_TT,TIP_TT,adaptar};
 })();
 
-// ===== Fam Studio · C24 «¿De qué quieres hablar hoy?» (Crear › Proyecto) =====
+// ===== Fam Studio · C24 «¿De qué quieres hablar hoy?» (Crear › Proyecto) · C27: el mismo componente para Clientas =====
+// C27: las dos vías pasan por este código. Un dolor (DB.dolores) se pinta tal cual; una situación de Clientas llega ya adaptada a la forma de un dolor
+// (C2.adaptar, en crear2.js: id "c:<situación>", d.cl=true, listas propias para Instagram y TikTok, rk = orden, caso, fa = foto). Lo demás es idéntico.
 // La chica elige un dolor de quien la mira y la app le da UNA frase para poner encima de cualquier foto o vídeo suyo.
 // Los datos son opcionales (DB.dolores, de content/dolores.json): sin ellos DOL.on es falso y Crear queda exactamente como siempre.
 // Estado en S.c2 (dol = dolor elegido, dt = pestaña h|r); lo visto en localStorage (fs_dolores_vistos), todo con try/catch.
@@ -4666,11 +4725,27 @@ const D=DB.dolores,L=D&&Array.isArray(D.dolores)?D.dolores.filter(x=>x&&x.id):[]
 const on=L.length>0;
 const POR={};L.forEach(d=>{POR[d.id]=d});
 const VK="fs_dolores_vistos";
-const ST={ses:{},cur:{},ab:{},mas:false}; // ses: lo ya visto en esta visita; cur: el que se ve; ab: apartados abiertos
+const ST={ses:{},cur:{},ab:{},mas:false,ph:{},ult:{},rd:{},q:"",pz:null}; // ses: lo ya visto en esta visita; cur: el que se ve; ab: apartados abiertos; ph: foto de la maqueta de cada pieza; ult: última foto enseñada de cada dolor; rd: red con la que se eligió lo que se ve
+const esTT=()=>typeof redGet==="function"&&redGet()==="tiktok";
+// C26 B2/B3: la prioridad decide entre las piezas igual de vistas. TikTok: frases de TikTok primero y, en «Más formatos», lista y cámara antes que las frases.
+// Instagram: pov y extra al final. (Con rango 0 para todo lo demás, el orden entre ellas sigue siendo al azar.)
+const PRI_TT=["extra","pov","humor","cuando","dialogo","tres","normalizar","pregunta"],PRI_RT=["lista","camara"];
+function rango(d,k,i){
+  const x=arr(d,k)[i],c10=x&&x.caso?100:0;  // las piezas de «tu caso» (Clientas) salen las últimas
+  if(x&&x.rk!==undefined&&(k==="f"||k==="ft"))return x.rk+c10;
+  if(k==="f"){const f=x.forma;if(esTT()){const p=PRI_TT.indexOf(f);return p<0?PRI_TT.length:p}return f==="pov"||f==="extra"?1:0}
+  if(k==="r"&&esTT()){const p=PRI_RT.indexOf(x.tipo);return (p<0?PRI_RT.length:p)+c10}
+  return c10;
+}
+// un dolor o una situación de Clientas ("c:<id>") por su id
+const get=id=>POR[id]||(typeof id==="string"&&id.indexOf("c:")===0&&typeof C2!=="undefined"?C2.adaptar(id.slice(2)):null);
+// la lista de cada cosa: f frases (Instagram), ft frases de TikTok (solo Clientas), s segundas, sd descripciones de TikTok (solo Clientas), r reels
+const arr=(d,k)=>k==="f"?d.frases:k==="ft"?d.frasesTT:k==="s"?d.segunda:k==="sd"?d.segundaTT:d.reels;
+const kF=d=>esTT()&&d.cl?"ft":"f",kS=d=>esTT()&&d.cl?"sd":"s";
 const pal=d=>String(d.palabra||"").toUpperCase();
 const sub=(t,d)=>String(t==null?"":t).split("{P}").join(pal(d));
 // las formas con líneas (humor y algunas extra) traen `lineas`; el diálogo trae dos intervenciones en `texto`, separadas por « / »
-const lineas=(f,d)=>(Array.isArray(f.lineas)?f.lineas:f.forma==="dialogo"?String(f.texto).split(" / "):[f.texto]).map(x=>sub(x,d));
+const lineas=(f,d)=>f.src?[f.texto]:(Array.isArray(f.lineas)?f.lineas:f.forma==="dialogo"?String(f.texto).split(" / "):[f.texto]).map(x=>sub(x,d));
 // ----- memoria: cuántas veces ha visto esa chica cada frase / segunda / reel de cada dolor -----
 function vistos(){const v=ls(VK);return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
 function cuenta(id,k,n){const o=vistos()[id],a=o&&Array.isArray(o[k])?o[k]:[];return Array.from({length:n},(_,i)=>+a[i]>0?+a[i]:0)}
@@ -4681,47 +4756,84 @@ function siguiente(id,k,n){
   let cand=[];for(let i=0;i<n;i++)if(S1.indexOf(i)<0)cand.push(i);
   if(!cand.length){S1.length=0;for(let i=0;i<n;i++)if(i!==cur)cand.push(i);if(!cand.length)cand=[0]}
   const c=cuenta(id,k,n);
-  if(k==="r"&&!S1.length&&!c.some(x=>x>0)){const fr=cand.filter(i=>POR[id].reels[i].tipo==="frase");if(fr.length)cand=fr} // a quien empieza, primero una frase
-  const mn=Math.min.apply(null,cand.map(i=>c[i])),best=cand.filter(i=>c[i]===mn);
+  if(k==="r"&&!esTT()&&!S1.length&&!c.some(x=>x>0)){const fr=cand.filter(i=>get(id).reels[i].tipo==="frase");if(fr.length)cand=fr} // a quien empieza, primero una frase
+  const mn=Math.min.apply(null,cand.map(i=>c[i]));let best=cand.filter(i=>c[i]===mn);
+  const rk=best.map(i=>rango(get(id),k,i)),mr=Math.min.apply(null,rk);best=best.filter((i,j)=>rk[j]===mr);
   const i=best[Math.floor(Math.random()*best.length)];
   S1.push(i);ST.cur[key]=i;marca(id,k,i,n);return i;
 }
 const actual=(d,k,n)=>{const key=d.id+"|"+k;return ST.cur[key]!==undefined?ST.cur[key]:siguiente(d.id,k,n)};
-const dolor=c=>(c&&c.dol&&POR[c.dol])||null;
+const dolor=c=>{const d=c&&c.dol&&get(c.dol);return d&&!!d.cl===(c.v==="clientas")?d:null};
 // ----- piezas -----
 const copia=(t,lbl,cls)=>'<button type="button" class="'+(cls||"btn ghost")+'" data-copy="'+esc(t)+'">'+(lbl||"Copiar")+'</button>';
 const abre=k=>(ST.ab[k]?" open":"");
 function cuandoEscriban(d){
-  return '<details class="c2more c4esc" data-c4d="ent"'+abre("ent")+'><summary>Cuando te escriban '+esc(pal(d))+'</summary>'
-   +'<p class="c4ex">Esto es lo que mandas por privado a quien te escribe la palabra.</p>'
+  const tt=esTT();
+  return '<details class="c2more c4esc" data-c4d="ent"'+abre("ent")+'><summary>Cuando te '+(tt?"comenten":"escriban")+' '+esc(pal(d))+'</summary>'
+   +'<p class="c4ex">'+(tt?"Contesta al comentario y mándale esto por privado.":"Esto es lo que mandas por privado a quien te escribe la palabra.")+'</p>'
    +'<p class="c4msg">'+esc(sub(d.entrega,d))+'</p>'+copia(sub(d.entrega,d),"Copiar mensaje")
-   +'<h4 class="c4sub">La guía que le mandas</h4>'+(typeof tjBloque==="function"?tjBloque("dol:"+d.id):"")+'</details>';
+   +'<h4 class="c4sub">La guía que le mandas</h4>'+(typeof tjBloque==="function"?tjBloque(d.guiaKey||("dol:"+d.id)):"")+'</details>';
 }
-// «¿No sabes qué grabar?»: lista sencilla de planos posibles y un truco (opcional: sin `ideas_grabar` no se pinta)
+// «¿No sabes qué grabar?»: lista sencilla de planos posibles y un truco (opcional: sin `ideas_grabar` no se pinta).
+// C26 A2: cada idea es un texto o {t, f}; con `f` lleva a su izquierda una foto pequeña de ese tipo del banco (como «Sin enseñar la cara» de Clientas).
+const ideaT=x=>typeof x==="string"?x:String((x&&x.t)||"");
 function ideas(){
   const I=D&&D.ideas_grabar;if(!I||!Array.isArray(I.lista)||!I.lista.length)return "";
-  return '<details class="c2more c4ide" data-c4d="ideas"'+abre("ideas")+'><summary>¿No sabes qué grabar?</summary><ul class="c4il">'+I.lista.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'
+  const hay=I.lista.some(x=>x&&typeof x==="object"&&x.f);
+  return '<details class="c2more c4ide" data-c4d="ideas"'+abre("ideas")+'><summary>¿No sabes qué grabar?</summary><ul class="c4il'+(hay?" c4ith":"")+'">'+I.lista.map((x,i)=>{
+    const th=x&&typeof x==="object"&&x.f?FOTOS.thumbK([x.f],"idea|"+i):"";
+    return '<li'+(th?' class="c4lt"':hay?' class="c4nt"':'')+'>'+th+'<span>'+esc(ideaT(x))+'</span></li>'}).join("")+'</ul>'
    +(I.truco?'<p class="c4truco">'+esc(I.truco)+'</p>':'')+'</details>';
 }
+const ideasDe=(d,x)=>d.cl?d.ideas(x,abre("ideas")):ideas();
+// C26 A1: la maqueta «Foto de ejemplo» de Clientas (.c2story con foto del banco y el texto puesto encima) también en los dolores.
+// Fotos de vida cotidiana, nunca de producto; la elección depende solo del dolor y del texto que se ve, y no repite la foto de la pieza anterior.
+const MQ=["cam_casa","cam_sofa","cam_calle","cam_cocina","cam_mesa","tu_taza","tu_movil","tu_saliendo","tu_espalda","tu_cama","cafe_taza","sofa_salon","ventana_luz","mesa_amigas","portatil","libreta_escribiendo","movil_mesa"];
+const MQ_CAM=["cam_casa","cam_sofa","cam_cocina","cam_mesa","cam_trabajo"];
+function fotoMq(d,pieza,semilla,tipos){
+  const k=d.id+"|"+pieza;
+  if(!(k in ST.ph)){const e=FOTOS.elegirK(tipos,d.id+"|"+semilla,ST.ult[d.id]);ST.ph[k]=e}
+  const e=ST.ph[k];if(e)ST.ult[d.id]=e.k;
+  return e;
+}
+// lineas: lo que va encima (vacío = foto sola); sin foto en el banco no se pinta nada
+function maqueta(d,pieza,lineas,o){
+  o=o||{};
+  const e=o.fa&&/data-ft="([^"]+)" data-fh="(\d+)"/.test(o.fa)?{a:o.fa,k:RegExp.$1+"|"+RegExp.$2}:fotoMq(d,pieza,(lineas||[]).join(" ")||pieza,o.cam?MQ_CAM:(d.tipos&&d.tipos.length?d.tipos:MQ));
+  if(e&&o.fa)ST.ult[d.id]=e.k;
+  if(!e)return "";
+  const hook=lineas&&lineas.length?'<div class="c2hook">'+lineas.map(x=>'<span>'+esc(x)+'</span>').join("<br>")+'</div>':"";
+  return '<figure class="c4mq" aria-hidden="true"><div class="c2story c2foto'+(esTT()?" tt":"")+'"'+e.a+'>'+hook+'</div><figcaption>'+esc(o.pie||(esTT()?"Así quedaría en tu vídeo de TikTok.":"Así quedaría en tu historia de Instagram."))+'</figcaption></figure>';
+}
+const NOTA_CASO="Si no es tu caso, cámbiala o pide otra.";
+const casoDe=f=>f&&f.caso?'<small class="c25caso c4caso">'+NOTA_CASO+'</small>':"";
+// botón «Guardar en mi semana» (la pieza que se ve queda en ST.pz) y, al final en TikTok, el consejo de Clientas
+const guardarBtn=()=>'<div class="acts c4gs"><button type="button" class="btn ghost big" data-c4="guardar">Guardar en mi semana</button></div>';
+const avisoDe=d=>d.aviso?'<div class="c2note c4aviso">'+esc(d.aviso)+'</div>':"";
+const cola=d=>avisoDe(d)+guardarBtn()+(esTT()?'<p class="c2f2n c4tip">'+esc(C2.TIP_TT)+'</p>':"");
 function viewHistoria(d){
-  const F=d.frases,i=actual(d,"f",F.length),f=F[i],ls_=lineas(f,d),humor=Array.isArray(f.lineas);
+  const tt=esTT(),kf=kF(d),F=arr(d,kf),i=actual(d,kf,F.length),f=F[i],ls_=lineas(f,d),humor=Array.isArray(f.lineas);
   let h='<article class="c2card c4card"><p class="c4lab">Tu frase</p>';
   h+=humor?'<ol class="c4lin">'+ls_.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol><p class="c4nota">Van saliendo una detrás de otra.</p>'
    :f.forma==="dialogo"?'<p class="c4fr c4dia">'+ls_.map(x=>'<span class="c4dl">'+esc(x)+'</span>').join("")+'</p>'
    :'<p class="c4fr">'+esc(ls_[0])+'</p>';
-  h+=copia(ls_.join("\n"),"Copiar","btn c4cp")+'</article>';
-  h+='<p class="c4fija">'+(esTT()?"Ponla encima de cualquier vídeo tuyo de hoy.":"Ponla encima de cualquier foto o vídeo tuyo de hoy.")+'</p>';
-  h+=ideas();
+  h+=copia(ls_.join("\n"),"Copiar","btn c4cp")+casoDe(f)+'</article>';
+  const fija=d.cl?(tt?d.fijas.ht:d.fijas.h):(tt?C2.LINEA_TT:"Ponla encima de cualquier foto o vídeo tuyo de hoy.");
+  h+='<p class="c4fija">'+fija+'</p>';
+  h+=maqueta(d,"h"+kf+i,ls_,{fa:f.fa});
+  h+=ideasDe(d,f);
   h+='<div class="acts c4acts"><button type="button" class="btn ghost big" data-c4="otra">Otra frase</button></div>';
-  // segunda historia: una de las 3, ya con la palabra
-  const S2=d.segunda,j=actual(d,"s",S2.length);
-  h+='<details class="c2more c4seg" data-c4d="seg"'+abre("seg")+'><summary>Añadir una segunda historia</summary>'
-   +'<p class="c4ex">Para que te contesten con la palabra.</p><article class="c2card c4card"><p class="c4fr c4sm">'+esc(sub(S2[j].texto,d))+'</p>'+copia(sub(S2[j].texto,d),"Copiar","btn c4cp")+'</article>'
+  // segunda historia (Instagram: plegable) o descripción del vídeo (TikTok: visible); una de las 3, ya con la palabra
+  const ks=kS(d),S2=arr(d,ks),j=actual(d,ks,S2.length),t2=sub(S2[j].texto,d);
+  if(tt)h+='<article class="c2card c4card c4dv"><p class="c4lab">Descripción del vídeo</p><p class="c4fr c4sm">'+esc(t2)+'</p>'+copia(t2,"Copiar","btn c4cp")
+   +'<div class="acts"><button type="button" class="btn ghost" data-c4="otras">Otra</button></div></article><p class="c4pq">En TikTok la palabra va en la descripción.</p>';
+  else h+='<details class="c2more c4seg" data-c4d="seg"'+abre("seg")+'><summary>Añadir una segunda historia</summary>'
+   +'<p class="c4ex">Para que te contesten con la palabra.</p><article class="c2card c4card"><p class="c4fr c4sm">'+esc(t2)+'</p>'+copia(t2,"Copiar","btn c4cp")+'</article>'
    +'<div class="acts"><button type="button" class="btn ghost" data-c4="otras">Otra</button></div></details>';
-  return h+cuandoEscriban(d);
+  ST.pz={d,x:f,tab:"h",txt:ls_.join("\n"),fija};
+  return h+cuandoEscriban(d)+cola(d);
 }
 const RT={frase:["Frase sobre tu vídeo","Encima de un vídeo tuyo con cortes de momentos felices."],lista:["Lista sobre tus cortes","Cada línea sale sobre un corte distinto de tu día."],camara:["Para decirlo a cámara","Dilo mirando a cámara, con tus palabras. Unos 15 segundos."]};
-const esTT=()=>typeof redGet==="function"&&redGet()==="tiktok";
 // lo que se copia de un reel: el texto, o las líneas una por renglón
 const reelTxt=(r,d)=>r.tipo==="frase"?sub(r.texto,d):r.lineas.map(x=>sub(x,d)).join("\n");
 function viewReel(d){
@@ -4730,52 +4842,102 @@ function viewReel(d){
   if(r.tipo==="frase")h+='<p class="c4fr">'+esc(sub(r.texto,d))+'</p>';
   else if(r.tipo==="lista")h+='<p class="c4ltit">'+esc(sub(r.lineas[0],d))+'</p><ul class="c4lst">'+r.lineas.slice(1).map(x=>'<li>'+esc(sub(x,d))+'</li>').join("")+'</ul>';
   else h+=r.lineas.map(x=>'<p class="c4cam">'+esc(sub(x,d))+'</p>').join("");
-  h+=copia(reelTxt(r,d),"Copiar","btn c4cp")+'</article><p class="c4fija">'+tp[1]+'</p>'+ideas();
+  const tt=esTT(),fija=d.cl?(r.tipo==="lista"?(tt?d.fijas.rtl:d.fijas.rl):(tt?d.fijas.rtf:d.fijas.rf)):(tt?(r.tipo==="frase"?C2.LINEA_TT:r.tipo==="lista"?"Cada línea sale sobre un corte distinto, con el texto arriba.":tp[1]):tp[1]);
+  // la maqueta: la frase; la lista (título y dos primeras líneas si es larga); a cámara, la foto sola de una persona mirando
+  const ll=r.tipo==="lista"?r.lineas.map(x=>sub(x,d)):[],cabe=ll.join("").length<=110;
+  const mq=r.tipo==="frase"?maqueta(d,"r"+i,[sub(r.texto,d)],{fa:r.fa}):r.tipo==="lista"?maqueta(d,"r"+i,cabe?ll:ll.slice(0,3),{fa:r.fa}):maqueta(d,"r"+i,[],{cam:1,pie:"Sin texto: lo dices tú, mirando a cámara."});
+  h+=copia(reelTxt(r,d),"Copiar","btn c4cp")+casoDe(r)+'</article><p class="c4fija">'+fija+'</p>'+mq+ideasDe(d,r);
   h+='<article class="c2card c4card"><p class="c4lab">Descripción</p><p class="c4ds">'+esc(ds)+'</p>'+copia(ds)+'</article>';
   h+='<div class="acts c4acts"><button type="button" class="btn ghost big" data-c4="otror">Otro reel</button></div>';
-  return h+cuandoEscriban(d);
+  ST.pz={d,x:r,tab:"r",txt:reelTxt(r,d),fija};
+  return h+cuandoEscriban(d)+cola(d);
 }
 function viewDolor(c,d){
+  if(ST.rd[d.id]!==undefined&&ST.rd[d.id]!==esTT()){["f","ft","r"].forEach(k=>{delete ST.cur[d.id+"|"+k];delete ST.ses[d.id+"|"+k]});ST.ph={}} // cambió Instagram/TikTok: vuelve a elegir con el orden de esa red
+  ST.rd[d.id]=esTT();
   const t=c.dt==="r"?"r":"h";
   return '<section class="c4res"><div class="c4cab"><h2 class="c4tit">'+esc(d.titulo)+'</h2><button type="button" class="mini c4cam" data-c4="back">Cambiar</button></div>'
-   +'<div class="c2tabs" role="group" aria-label="Qué vas a publicar">'+(esTT()?[["h","Vídeo con frase"],["r","Vídeo"]]:[["h","Historia"],["r","Reel"]]).map(x=>'<button type="button" class="'+(t===x[0]?"on":"")+'" data-c4="tab" data-c4v="'+x[0]+'" aria-pressed="'+(t===x[0])+'">'+x[1]+'</button>').join("")+'</div>'
+   +'<div class="c2tabs" role="group" aria-label="Qué vas a publicar">'+(esTT()?[["h","Vídeo con frase"],["r","Más formatos"]]:[["h","Historia"],["r","Reel"]]).map(x=>'<button type="button" class="'+(t===x[0]?"on":"")+'" data-c4="tab" data-c4v="'+x[0]+'" aria-pressed="'+(t===x[0])+'">'+x[1]+'</button>').join("")+'</div>'
    +(t==="r"?viewReel(d):viewHistoria(d))+'</section>';
 }
-// la entrada: los cinco grupos y, dentro, los dolores; todo lo de siempre queda debajo, plegado en «Más ideas»
-function entrada(resto){
-  const G=(D.grupos||[]).filter(g=>L.some(d=>d.grupo===g));
+// ----- la entrada, igual en las dos vías: buscador, «Sorpréndeme» y los grupos (cerrados); lo de siempre queda debajo, plegado en «Más ideas» -----
+const sn=t=>typeof norm==="function"?norm(String(t||"")):String(t||"").toLowerCase();
+const CACHE={};
+function fuente(v){
+  if(CACHE[v])return CACHE[v];
+  let G=[],E=[];
+  if(v==="clientas"){
+    const S0=C2.PKS.filter(s=>s.via==="clientas"),CG=DB.clientas_grupos;
+    G=CG&&Array.isArray(CG.grupos)?CG.grupos.slice():[...new Set(S0.map(s=>s.grupo))];
+    E=S0.map(s=>({id:"c:"+s.id,t:s.nombre,g:(CG&&CG.mapa&&CG.mapa[s.id])||s.grupo,q:sn([s.nombre,s.escena,s.recurso,(s.kw||[]).join(" "),s.grupo].join(" ")),hoy:C2.cuando(s)==="temp"||C2.cuando(s)==="fechas",ya:C2.cuando(s)!==""}));
+  }else{
+    G=(D.grupos||[]).filter(g=>L.some(d=>d.grupo===g));
+    E=L.map(d=>({id:d.id,t:d.titulo,g:d.grupo,q:sn([d.titulo,d.palabra,d.grupo].join(" ")),hoy:false,ya:true}));
+  }
+  return CACHE[v]={G,E};
+}
+function gruposHtml(v,q){
+  const F=fuente(v),qq=sn(q).trim().split(/\s+/).filter(Boolean),ok=e=>qq.every(w=>e.q.indexOf(w)>=0);
+  const btn=e=>'<button type="button" class="c2sit c4d" data-c4="pick" data-c4v="'+esc(e.id)+'">'+esc(e.t)+'</button>';
+  const grp=(g,X,cls)=>'<details class="c2gd c4gr'+(cls||"")+'"'+(qq.length?" open":"")+'><summary>'+esc(g)+' <span>'+X.length+'</span></summary>'+X.map(btn).join("")+'</details>';
+  let h="";
+  const hoy=F.E.filter(e=>e.hoy&&ok(e));
+  if(hoy.length)h+=grp("De estos días",hoy," c4hoy");
+  F.G.forEach(g=>{const X=F.E.filter(e=>e.g===g&&ok(e));if(X.length)h+=grp(g,X)});
+  return h||'<p class="c2ex c4nada">Nada con esa palabra. Prueba con otra más corta: piel, tiempo, regalo…</p>';
+}
+function entrada(resto,v){
+  v=v==="clientas"?"clientas":"proyecto";
   const h='<section class="panel c4in"><h2>¿De qué quieres hablar hoy?</h2><p class="lead">Elige algo que le pase a quien te ve. Te doy la frase.</p>'
+   +'<input id="c4q" class="c2q c4q" type="search" placeholder="Busca: piel, tiempo, regalo…" aria-label="Busca de qué hablar" value="'+esc(ST.q)+'" autocomplete="off">'
    +'<button type="button" class="btn big c4sor" data-c4="rnd">Sorpréndeme</button>'
-   +G.map((g,k)=>{const X=L.filter(d=>d.grupo===g);return '<details class="c2gd c4gr"'+(k===0?" open":"")+'><summary>'+esc(g)+' <span>'+X.length+'</span></summary>'+X.map(d=>'<button type="button" class="c2sit c4d" data-c4="pick" data-c4v="'+esc(d.id)+'">'+esc(d.titulo)+'</button>').join("")+'</details>'}).join("")+'</section>';
+   +'<div id="c4gl">'+gruposHtml(v,ST.q)+'</div></section>';
   return h+'<details class="c2more c4mas" data-c4d="mas"'+(ST.mas?" open":"")+'><summary>Más ideas</summary>'+resto+'</details>';
 }
 function abrirDolor(c,id){
-  if(!POR[id])return;
-  c.dol=id;c.dt="h";ST.ab={};
-  ["f","s","r"].forEach(k=>{delete ST.cur[id+"|"+k];delete ST.ses[id+"|"+k]});  // cada vez que se abre un dolor empieza una ronda: la que menos ha visto, y sin repetir hasta haberlas visto todas
+  if(!get(id))return;
+  c.dol=id;c.dt="h";ST.ab={};ST.ph={};delete ST.rd[id];
+  ["f","ft","s","sd","r"].forEach(k=>{delete ST.cur[id+"|"+k];delete ST.ses[id+"|"+k]});  // cada vez que se abre un dolor empieza una ronda: la que menos ha visto, y sin repetir hasta haberlas visto todas
   render();
 }
+// «Guardar en mi semana»: la pieza que se ve (Clientas: el formato de siempre de Semana; Proyecto: título del dolor, texto y línea fija)
+function guardar(c,b){
+  const z=ST.pz;if(!z||typeof PL==="undefined"||!PL.anade)return;
+  const t=z.tab==="r"?"re":esTT()?"tt":"st";
+  const sn1=z.d.cl?z.d.snap(z.x):{t,v:"proyecto",o:"escriban",s:"",dol:z.d.id,titulo:z.d.titulo,texto:z.txt,fija:z.fija,kw:pal(z.d),n:1,rd:esTT()&&t==="st"?"tt":""};
+  const dia=PL.anade(sn1);
+  if(b){b.textContent="Añadido al "+dia;b.disabled=true}
+  toast("Añadido al "+dia);
+}
 document.addEventListener("click",e=>{
-  const b=e.target.closest&&e.target.closest("button[data-c4]");if(!b||!on)return;
+  const b=e.target.closest&&e.target.closest("button[data-c4]");if(!b)return;
   const c=S.c2;if(!c)return;
   const k=b.dataset.c4,v=b.dataset.c4v,d=dolor(c);
   switch(k){
-   case "rnd":abrirDolor(c,L[Math.floor(Math.random()*L.length)].id);break;
+   case "rnd":{const F=fuente(c.v==="clientas"?"clientas":"proyecto").E.filter(x=>x.ya);const x=F[Math.floor(Math.random()*F.length)];if(x)abrirDolor(c,x.id);break}
    case "pick":abrirDolor(c,v);break;
    case "back":c.dol="";ST.ab={};render();break;
    case "tab":if(d){c.dt=v==="r"?"r":"h";render(true)}break;
-   case "otra":if(d){siguiente(d.id,"f",d.frases.length);render(true)}break;
-   case "otras":if(d){ST.ab.seg=true;siguiente(d.id,"s",d.segunda.length);render(true)}break;
+   case "otra":if(d){const k1=kF(d);siguiente(d.id,k1,arr(d,k1).length);render(true)}break;
+   case "otras":if(d){ST.ab.seg=true;const k1=kS(d);siguiente(d.id,k1,arr(d,k1).length);render(true)}break;
    case "otror":if(d){siguiente(d.id,"r",d.reels.length);render(true)}break;
+   case "guardar":if(d)guardar(c,b);break;
   }
+});
+// el buscador de la entrada filtra mientras se escribe (sin tildes ni mayúsculas); al borrar vuelve la lista
+document.addEventListener("input",e=>{
+  const el=e.target;if(!el||el.id!=="c4q")return;
+  ST.q=el.value.slice(0,40);
+  const box=document.getElementById("c4gl"),c=S.c2;
+  if(box)box.innerHTML=gruposHtml(c&&c.v==="clientas"?"clientas":"proyecto",ST.q);
 });
 // los apartados plegables recuerdan si estaban abiertos (se vuelven a pintar al cambiar de frase)
 document.addEventListener("toggle",e=>{
-  const t=e.target,k=t&&t.dataset&&t.dataset.c4d;if(!k||!on)return;
+  const t=e.target,k=t&&t.dataset&&t.dataset.c4d;if(!k)return;
   if(k==="mas"){ST.mas=t.open;return}
   ST.ab[k]=t.open;
 },true);
-return {on,entrada,viewDolor,dolor,L,POR,sub,reelTxt};
+return {on,entrada,viewDolor,dolor,L,POR,sub,reelTxt,get,abrir:abrirDolor};
 })();
 
 // ===== Fam Studio · TikTok LIVE, Prospectar, Beauty Party, Reto, Embarazo, Ganchos, 5·5·5 y búsqueda por palabra =====
@@ -5889,6 +6051,10 @@ function load(){const x=ls(KEY);return x&&typeof x==="object"&&x.w&&typeof x.w==
 function save(D){const ks=Object.keys(D.w).sort();while(ks.length>MAXW)delete D.w[ks.shift()];ls(KEY,D)}
 const valido=it=>it&&C2.PK[it.s]&&TIPO[it.t]&&it.d>=0&&it.d<=6;
 function items(wk){const D=load();return (D.w[wk]||[]).filter(valido)}
+// C27: «Guardar en mi semana» de un dolor de Proyecto guarda una pieza propia (it.dol: título, texto y línea fija), sin situación de paquetes.json.
+// Solo la pantalla Semana la enseña (itemsV); el resto de pantallas (La idea de hoy, Lo que te funciona, calendario) siguen leyendo items() = solo piezas con situación.
+const validoV=it=>it&&(C2.PK[it.s]||(it.dol&&typeof it.texto==="string"))&&TIPO[it.t]&&it.d>=0&&it.d<=6;
+function itemsV(wk){const D=load();return (D.w[wk]||[]).filter(validoV)}
 function setItems(wk,L){const D=load();D.w[wk]=L;save(D)}
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function snap(c){return {t:c.t,v:c.v,o:c.o,s:c.s,n:c.t==="st"&&!c.seq?1:c.n,kw:c.kw,own:!!c.own,hook:c.hook,ci:c.ci,ri:c.ri,ti:c.ti,rt:c.rt,fi:c.fi,rd:c.rd==="tt"?"tt":""}}
@@ -5936,15 +6102,17 @@ function generar(cfg){
 }
 // ---------- vista ----------
 function itemHtml(it,wk,del){
-  const s=C2.PK[it.s],vc=it.v==="proyecto"?"p":"c";
-  const kw=C2.tipoCierre(it.o)==="kw"?'<span class="plkw">'+esc(it.kw||s.kw[0])+'</span>':'';
+  const s=C2.PK[it.s]||{nombre:it.titulo||"",kw:[it.kw||""]},vc=it.v==="proyecto"?"p":"c";
+  const kw=it.dol?(it.kw?'<span class="plkw">'+esc(it.kw)+'</span>':''):C2.tipoCierre(it.o)==="kw"?'<span class="plkw">'+esc(it.kw||s.kw[0])+'</span>':'';
   const mv='<select class="plmv" data-pmove="'+esc(it.id)+'" aria-label="Mover a otro día">'+DIAS.map((x,i)=>'<option value="'+i+'"'+(i===it.d?" selected":"")+'>'+(i===it.d?"Mover…":x)+'</option>').join("")+'</select>';
   return '<article class="plit '+vc+(it.done?" done":"")+'"><button type="button" class="plck" data-pk="done" data-pi="'+esc(it.id)+'" aria-pressed="'+(!!it.done)+'" aria-label="Marcar como publicada"><span></span></button>'
   +'<div class="plb"><div class="plt"><span class="pltipo">'+TIPO[it.t]+(it.t==="st"?" · "+it.n:"")+'</span><span class="plvia">'+(it.v==="proyecto"?"Proyecto":"Clientas")+'</span><span class="plsl">'+esc(SLOT[it.sl]||"")+'</span></div>'
-  +'<b class="pln">'+esc(s.nombre)+'</b><small class="plo">'+esc(C2.objLabel(it.v,it.o))+'</small>'+kw+(typeof FX!=="undefined"?FX.filaHtml(it):"")
+  +'<b class="pln">'+esc(s.nombre)+'</b><small class="plo">'+esc(it.dol?"Lo que le pasa a quien te ve":C2.objLabel(it.v,it.o))+'</small>'+kw+(typeof FX!=="undefined"?FX.filaHtml(it):"")
   +'<div class="placts"><button type="button" class="mini plopen" data-pk="open" data-pi="'+esc(it.id)+'">Editar en Crear</button>'+mv
-  +(del===it.id?'<button type="button" class="mini plno" data-pk="delok" data-pi="'+esc(it.id)+'">¿Seguro? Quitar</button>':'<button type="button" class="mini" data-pk="del" data-pi="'+esc(it.id)+'" aria-label="Quitar">Quitar</button>')+'</div></div></article>'+'<details class="plgd" open><summary>Ver el guion</summary><div class="c2 plguion">'+C2.guionRO(it)+'</div></details>';
+  +(del===it.id?'<button type="button" class="mini plno" data-pk="delok" data-pi="'+esc(it.id)+'">¿Seguro? Quitar</button>':'<button type="button" class="mini" data-pk="del" data-pi="'+esc(it.id)+'" aria-label="Quitar">Quitar</button>')+'</div></div></article>'+'<details class="plgd" open><summary>Ver el guion</summary><div class="c2 plguion">'+(it.dol?dolHtml(it):C2.guionRO(it))+'</div></details>';
 }
+// la pieza de un dolor: la frase tal cual, con su línea fija y «Copiar»
+function dolHtml(it){return '<article class="c2card c4card"><p class="c4lab">Tu frase</p>'+String(it.texto).split("\n").map(x=>'<p class="c4fr">'+esc(x)+'</p>').join("")+'<button type="button" class="btn c4cp" data-copy="'+esc(it.texto)+'">Copiar</button></article><p class="c4fija">'+esc(it.fija||"")+'</p>'}
 function stepper(f,lab,val,max,help){return '<div class="plstep"><div><b>'+lab+'</b>'+(help?'<small>'+help+'</small>':'')+'</div><div class="plsc"><button type="button" class="mini" data-pk="cfg" data-pf="'+f+'" data-pdlt="-1" aria-label="Menos">−</button><span>'+val+'</span><button type="button" class="mini" data-pk="cfg" data-pf="'+f+'" data-pdlt="1" aria-label="Más"'+(val>=max?" disabled":"")+'>+</button></div></div>'}
 function chipsOpt(f,cur,ops){return '<div class="chips">'+ops.map(o=>'<button type="button" class="chip'+(cur===o[0]?" on":"")+'" data-pk="opt" data-pf="'+f+'" data-pv="'+o[0]+'">'+o[1]+'</button>').join("")+'</div>'}
 function temaSel(id,v,cur){const L=TEMAS(v);return '<select id="'+id+'">'+[...new Set(L.map(x=>x.grupo))].map(g=>'<optgroup label="'+esc(g)+'">'+L.filter(x=>x.grupo===g).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===cur?" selected":"")+'>'+esc(x.nombre)+'</option>').join("")+'</optgroup>').join("")+'</select>'}
@@ -5963,12 +6131,12 @@ function wizHtml(){
   +'<div class="acts"><button type="button" class="btn" data-pk="gen">Preparar mi semana</button><button type="button" class="btn ghost" data-pk="wiz">Cancelar</button></div></section>';
 }
 function textoSemana(wk){
-  const L=items(wk);let o="MI SEMANA · del "+fTxt(fecha(wk,0))+" al "+fTxt(fecha(wk,6))+"\n";
-  DIAS.forEach((d,i)=>{const X=L.filter(x=>x.d===i);o+="\n"+d.toUpperCase()+" "+fTxt(fecha(wk,i))+"\n"+(X.length?X.map(x=>"- "+(SLOT[x.sl]||"")+" · "+TIPO[x.t]+(x.t==="st"?" ("+x.n+")":"")+" · "+(x.v==="proyecto"?"Proyecto":"Clientas")+" · "+C2.PK[x.s].nombre+(C2.tipoCierre(x.o)==="kw"?" · palabra "+(x.kw||C2.PK[x.s].kw[0]):"")).join("\n"):"- Descanso")+"\n"});
+  const L=itemsV(wk);let o="MI SEMANA · del "+fTxt(fecha(wk,0))+" al "+fTxt(fecha(wk,6))+"\n";
+  DIAS.forEach((d,i)=>{const X=L.filter(x=>x.d===i);o+="\n"+d.toUpperCase()+" "+fTxt(fecha(wk,i))+"\n"+(X.length?X.map(x=>"- "+(SLOT[x.sl]||"")+" · "+TIPO[x.t]+(x.t==="st"?" ("+x.n+")":"")+" · "+(x.v==="proyecto"?"Proyecto":"Clientas")+" · "+(x.dol?x.titulo+(x.kw?" · palabra "+x.kw:""):C2.PK[x.s].nombre+(C2.tipoCierre(x.o)==="kw"?" · palabra "+(x.kw||C2.PK[x.s].kw[0]):""))).join("\n"):"- Descanso")+"\n"});
   return o;
 }
 function viewPlan(){
-  const e=E(),wk=e.wk,L=items(wk),hi=hoyIdx(wk),hechas=L.filter(x=>x.done).length;
+  const e=E(),wk=e.wk,L=itemsV(wk),hi=hoyIdx(wk),hechas=L.filter(x=>x.done).length;
   const ord=(a,b)=>["m","md","t"].indexOf(a.sl)-["m","md","t"].indexOf(b.sl);
   let h='<section class="panel plhead"><h2>Semana</h2><div class="plnav"><button type="button" class="mini" data-pk="wk" data-pdlt="-7" aria-label="Semana anterior">‹</button><div><b>'+(wk===wkHoy()?"Esta semana":wk===kd(fecha(wkHoy(),7))?"La semana que viene":"Semana")+'</b><small>del '+fTxt(fecha(wk,0))+' al '+fTxt(fecha(wk,6))+'</small></div><button type="button" class="mini" data-pk="wk" data-pdlt="7" aria-label="Semana siguiente">›</button></div>'
   +(L.length?'<div class="plprog"><div style="width:'+Math.round(hechas*100/L.length)+'%"></div></div><p class="mut center">'+hechas+' de '+L.length+' publicaciones hechas</p>':'')
@@ -6022,7 +6190,8 @@ document.addEventListener("click",ev=>{
    case "done":{const X=L(),it=X.find(x=>x.id===id);if(it){it.done=!it.done;setItems(e.wk,X);let fr="";try{if(typeof FX!=="undefined")fr=it.done?FX.marcar(it):(FX.desmarcar(it.id),"")}catch(err){}render(true);if(fr)toast(fr)}break}
    case "del":e.del=id;render(true);break;
    case "delok":{setItems(e.wk,L().filter(x=>x.id!==id));e.del="";render(true);break}
-   case "open":{const it=L().find(x=>x.id===id);if(!it)break;S.c2=Object.assign({w:"todo",q:"",res:true,pin:it.s},snap(it));S.c2.seq=it.t==="st"&&it.n>=2;S.c2.w=(C2.PK[it.s]?C2.temaDe(C2.PK[it.s]):"")||"hoy";S.c2.g="";S.c2.fromPlan={wk:e.wk,id:it.id};S.c2.target=null;go("crear");break}
+   case "open":{const it=L().find(x=>x.id===id);if(!it)break;
+     if(it.dol){const c1=C2.st();c1.v="proyecto";c1.res=false;c1.pin="";c1.herr=false;c1.target=null;c1.fromPlan=null;go("crear");if(typeof DOL!=="undefined"&&DOL.get(it.dol))DOL.abrir(c1,it.dol);break}S.c2=Object.assign({w:"todo",q:"",res:true,pin:it.s},snap(it));S.c2.seq=it.t==="st"&&it.n>=2;S.c2.w=(C2.PK[it.s]?C2.temaDe(C2.PK[it.s]):"")||"hoy";S.c2.g="";S.c2.fromPlan={wk:e.wk,id:it.id};S.c2.target=null;go("crear");break}
    case "add":{const c0=C2.st();c0.target={wk:e.wk,d:+b.dataset.pv};c0.fromPlan=null;c0.res=false;go("crear");break}
    case "cancel":c.target=null;render(true);break;
    case "back":c.fromPlan=null;c.res=false;go("semana");break;
@@ -6039,7 +6208,13 @@ document.addEventListener("change",ev=>{
 });
 document.addEventListener("toggle",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.pday){const e=E();(e.open||(e.open={}))[t.dataset.pday]=t.open}},true);
 VIEWS.semana=viewPlan;
-return {resBox,barBtn,destino,items,generar,textoSemana,wkHoy};
+// C27: añade una pieza ya hecha (snapshot) a hoy, o al día elegido si se llegó desde «+ Añadir a este día»; devuelve el nombre del día
+function anade(sn){
+  const c=C2.st(),T=c.target,wk=(T&&T.wk)||wkHoy(),d=T?T.d:Math.max(0,hoyIdx(wk));
+  const D=load(),X=D.w[wk]||[];X.push(Object.assign({id:nid(),d,sl:slotDef(sn.t),done:false},sn));D.w[wk]=X;save(D);
+  c.target=null;E().wk=wk;return DIAS[d].toLowerCase();
+}
+return {resBox,barBtn,destino,items,itemsV,generar,textoSemana,wkHoy,anade};
 })();
 
 // ===== Fam Studio · LO QUE TE FUNCIONA, CONSTANCIA Y AVISOS EN EL CALENDARIO =====
