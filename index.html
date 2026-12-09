@@ -2062,6 +2062,104 @@ details.c2gd summary span{margin-left:auto}
 .plab:after,details.plday[open] .plab:after{content:"";display:inline-block;width:8px;height:8px;margin:0 3px 3px 9px;border-right:2px solid var(--br);border-bottom:2px solid var(--br);transform:rotate(45deg);vertical-align:middle;transition:transform .2s ease}
 details.plday[open] .plab:after{transform:rotate(-135deg);margin-bottom:-2px}
 @media (prefers-reduced-motion:reduce){.plab:after{transition:none}}
+
+/* C23 → C25 · la frase delante y lo que se graba plegado (Clientas sin guion). La «ficha 2» de datos queda retirada; estos estilos se reutilizan. */
+.c2f2 .c2f2fr{margin:2px 0 10px;font-size:1.3rem;font-weight:800;line-height:1.28;color:var(--brd)}
+.c2f2 .c2fa{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.c2f2 .c2fa .mini{margin:0;min-height:44px}
+.c2f2 .c2f2l{margin:0 0 4px;font-size:.9375rem;font-weight:700;color:var(--mut)}
+.c2f2 .c2solo{margin-top:16px;color:var(--brd)}
+.c2f2 .c2f2n{margin:8px 0 0;font-size:.9375rem;color:var(--brd)}
+.c2f2 .c2story{max-width:280px;margin-bottom:6px}
+.c2f2 .c2gprev{margin-top:2px}
+.c2por{margin:0 0 12px;font-size:1.05rem;font-weight:700;line-height:1.3;color:var(--brd)}
+.c2por small{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.c2clips{list-style:none;margin:10px 0 0;padding:0}
+.c2clips li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--crd)}
+.c2clips li:last-child{border-bottom:1px solid var(--crd)}
+.c2clips li>i{font-style:normal;font-family:AntonFT,Impact,sans-serif;font-size:1.3rem;color:var(--br);line-height:1;align-self:start;padding-top:2px}
+.c2clips .c2ct{margin:0;font-size:1.02rem;font-weight:700;line-height:1.3;color:var(--brd)}
+.c2clips .c2sin{font-weight:400;color:var(--mut)}
+.c2clips small{display:block;margin-top:3px;font-size:.8125rem;line-height:1.35;color:var(--mut)}
+.c2f2d{padding:14px 0 4px;border-top:1px solid var(--crd)}
+.c2f2d .c2dia{display:block;margin-bottom:6px;font-style:normal;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.c2f2d .c2fn{display:block;margin:0 0 10px;font-size:.8125rem;line-height:1.4;color:var(--mut)}
+.c2ejr{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.c2ejr .c2gone.c2f2 .c2gprev{width:100%;max-width:280px;margin:0 auto 6px}
+.c2gone.c2f2 .c2gprev .c2story{max-width:none;margin:0}
+.c2gone.c2f2 .c2f2fr{margin-top:14px}
+/* C24 (arreglo C23+C15): el gancho de una story de TikTok en la ficha nueva (caja de 280 px) no baja de 13 px */
+.c2f2 .c2story.tt .c2hook{font-size:max(13px,min(.92rem,4.46cqw))}
+
+/* C25 · Clientas sin guion */
+.c25 .c25fija{margin:0 0 12px;font-size:.9375rem;font-weight:700;color:var(--mut)}
+.c25 .c25caso{display:block;margin:-8px 0 12px;font-size:.8125rem;line-height:1.35;color:var(--mut)}
+.c25 .c25dice{margin:10px 0 12px;padding:8px 0 0;border-top:1px solid var(--crd)}
+.c25 .c25dice small{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.c25 .c25dice p{margin:3px 0 0;font-size:.9375rem;line-height:1.4;color:var(--brd)}
+.c25 .c25gr{margin:12px 0 12px}
+.c25 .c25gr summary{min-height:44px;display:flex;align-items:center}
+.c25gl{list-style:none;margin:6px 0 0;padding:0}
+.c25gl li{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 0;border-top:1px solid var(--crd);font-size:.9375rem;line-height:1.4;color:var(--brd)}
+.c25gl li.ln{grid-template-columns:26px 1fr}
+.c25gl li.lt{grid-template-columns:1fr auto}
+.c25gl li.ln.lt{grid-template-columns:26px 1fr auto}
+.c25gl li>i{font-style:normal;font-family:AntonFT,Impact,sans-serif;font-size:1.2rem;line-height:1;color:var(--br);padding-top:2px}
+.c25gl .c2th{width:44px;height:78px}
+.c25gl .c2como{display:block;margin-top:4px}
+.c25mas{margin:14px 0 2px;font-size:.9375rem;font-weight:700;color:var(--mut)}
+.c25hs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:4px 0 16px}
+.c25hs .c2go{min-height:44px}
+.c25hs small{font-size:.8125rem;color:var(--mut)}
+.c2nst .c25solo{margin-left:auto}
+.c25 .c2clips li{grid-template-columns:26px 1fr}
+
+/* C24 · «¿De qué quieres hablar hoy?» (Crear › Proyecto, solo con content/dolores.json) */
+.c4in{padding:18px 16px}
+.c4in h2{margin:0 0 6px;font-family:AntonFT,Impact,sans-serif;font-weight:400;font-size:1.9rem;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;color:var(--br)}
+.c4in .lead{margin-bottom:14px}
+.c4sor{width:100%;margin-bottom:10px}
+.c4gr summary{min-height:48px;font-size:1rem}
+.c4gr .c4d{min-height:48px;font-size:1rem;font-weight:600;padding:12px 14px}
+.c4mas{margin-top:4px}
+.c4mas>summary,.c4esc>summary,.c4seg>summary{min-height:44px;display:flex;align-items:center}
+.c4cab{display:flex;align-items:flex-start;gap:12px;margin:2px 0 14px}
+.c4tit{flex:1;margin:0;font-family:AntonFT,Impact,sans-serif;font-weight:400;font-size:1.7rem;line-height:1.12;letter-spacing:.02em;text-transform:uppercase;color:var(--br)}
+.c4cam{flex:none;min-height:44px;min-width:44px;padding:4px 14px;font-size:.9375rem;font-weight:600}
+.c4card{padding:16px}
+.c4lab{margin:0 0 8px;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.c4fr{margin:0 0 14px;font-size:1.5rem;font-weight:800;line-height:1.28;color:var(--brd)}
+.c4fr.c4sm{font-size:1.1rem;font-weight:600;line-height:1.4}
+.c4lin{list-style:none;margin:0 0 10px;padding:0}
+.c4lin li{margin:0 0 10px;font-size:1.35rem;font-weight:800;line-height:1.28;color:var(--brd)}
+.c4num{counter-reset:c4n}
+.c4num li{counter-increment:c4n;position:relative;padding-left:34px}
+.c4num li:before{content:counter(c4n);position:absolute;left:0;top:-1px;font-family:AntonFT,Impact,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.2;color:var(--br)}
+.c4nota{margin:0 0 14px;font-size:.9375rem;color:var(--mut)}
+.c4card .c4cp{width:100%}
+.c4card>.btn{margin-top:2px;width:100%}
+.c4ds{margin:0 0 14px;font-size:1.05rem;line-height:1.4;color:var(--brd)}
+.c4fija{margin:0 0 14px;font-size:1rem;line-height:1.4;color:var(--brd)}
+.c4acts{margin:0 0 18px}
+.c4acts .btn{flex:1 1 100%}
+.c4ex{margin:10px 0;font-size:.9375rem;color:var(--mut)}
+.c4msg{margin:0 0 12px;padding:12px 14px;background:var(--crl);border:1px solid var(--crd);border-radius:8px;font-size:1rem;line-height:1.45;color:var(--brd)}
+.c4sub{margin:18px 0 8px;font-size:1rem;color:var(--brd)}
+.c4seg .acts .btn{flex:1 1 100%}
+.c4via{background:none;border:0;padding:0;margin-bottom:11px}
+.c4tipo{margin-top:10px}
+.c4ltit{margin:0 0 10px;font-family:AntonFT,Impact,sans-serif;font-weight:400;font-size:1.5rem;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:var(--br)}
+.c4lst{list-style:none;margin:0 0 14px;padding:0}
+.c4lst li{padding:9px 0;border-top:1px solid var(--crd);font-size:1.15rem;font-weight:700;line-height:1.3;color:var(--brd)}
+.c4cam{margin:0 0 12px;font-size:1.15rem;font-weight:700;line-height:1.4;color:var(--brd)}
+/* C25 A · diálogo en dos renglones y «¿No sabes qué grabar?» */
+.c4dia .c4dl{display:block}
+.c4dia .c4dl+.c4dl{margin-top:8px}
+.c4ide{margin:0 0 14px}
+.c4ide>summary{min-height:44px;display:flex;align-items:center}
+.c4il{margin:6px 0 10px;padding:0 0 0 20px;font-size:1rem;line-height:1.45;color:var(--brd)}
+.c4il li{margin:0 0 6px}
+.c4truco{margin:0 0 6px;padding:12px 14px;background:var(--crl);border:1px solid var(--crd);border-radius:8px;font-size:1rem;line-height:1.45;color:var(--brd)}
 </style></head><body>
 <div id="splash"><div class="logo" role="img" aria-label="Fam Team"></div><p class="lk_t">Fam Studio</p><p class="lk_s" id="sp_msg">Cargando…</p><div class="sp-bar ind" id="sp_bar" aria-hidden="true"><i></i></div><noscript><p class="lk_s">Abre este enlace con Safari o Chrome.</p></noscript></div>
 <div id="lock" hidden><div class="logo" role="img" aria-label="Fam Team"></div><p class="lk_t">Fam Studio</p><p class="lk_s">Escribe el código del equipo para entrar.</p><input id="lk_code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Código del equipo"><button class="btn big" id="lk_btn">Entrar</button><p id="lk_msg" role="status"></p><p class="lk_help">¿No tienes código? Pídeselo a la persona que te invitó a Fam Team.</p></div>
@@ -2072,5 +2170,5 @@ details.plday[open] .plab:after{transform:rotate(-135deg);margin-bottom:-2px}
 <nav id="bnav" aria-label="Secciones"></nav>
 </div>
 <div id="toast" role="status"></div>
-<script src="shell.js?v=20261116232315"></script>
+<script src="shell.js?v=20261209185400"></script>
 </body></html>
