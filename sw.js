@@ -29,6 +29,16 @@ async function redPrimero(e,req,key){
   if(hit)return hit;
   return red; // sin copia guardada: se espera a la red
 }
+// admin.enc (contenido del equipo): siempre se pide a la red sin caché y sin tope de espera, para no servir uno viejo en una red lenta;
+// la copia guardada solo se usa si la red falla del todo (sin conexión).
+async function adminEnc(e,req){
+  const c=await caches.open(C),key=new URL(req.url).origin+new URL(req.url).pathname;
+  try{
+    const r=await fetch(req.url,{cache:"no-store"});
+    if(r.ok)e.waitUntil(c.put(key,r.clone()));else if(r.status===404)e.waitUntil(c.delete(key));
+    return r;
+  }catch(err){const hit=await c.match(key);if(hit)return hit;throw err}
+}
 async function cachePrimero(e,req,u){
   const c=await caches.open(C);
   const hit=await c.match(req);if(hit)return hit;
@@ -49,6 +59,7 @@ self.addEventListener("fetch",e=>{
   const u=new URL(req.url);
   if(u.origin!==location.origin)return;
   if(u.pathname.endsWith("/version.json"))return;
+  if(u.pathname.endsWith("/admin.enc")){e.respondWith(adminEnc(e,req));return}   // contenido publicado aparte: siempre de la red; solo si no hay red, la última copia
   if(req.headers.has("range")||/\/f\/\d+\.bin$/.test(u.pathname))return;   // peticiones de rango y archivos de fotos: directas a la red
   if(req.mode==="navigate"||!u.searchParams.has("v")){
     e.respondWith(redPrimero(e,req,req.mode==="navigate"?u.origin+u.pathname:req));

@@ -91,10 +91,16 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,await gzip(te.encode(JSON.stringify(obj))));
     const out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);return out;
   }
-  // hash de administración: PBKDF2-SHA256(código normalizado, sal, iteraciones) en base64
+  // hash del código de acceso propio: PBKDF2-SHA256(código normalizado, sal, iteraciones) en base64
   async function adminHash(code,salt,iter){
     const base=await crypto.subtle.importKey("raw",te.encode(norm(code)),"PBKDF2",false,["deriveBits"]);
     return b64(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(salt),iterations:iter,hash:"SHA-256"},base,256));
+  }
+  // C31: token del almacén de datos = PBKDF2-SHA256(código de acceso propio normalizado, sal propia fija, 600000 iteraciones) en hexadecimal.
+  // Es distinto del hash del código propio (otra sal), así que no se puede sacar de data.enc. Solo se calcula en el panel, con el código en memoria.
+  async function tokenAdmin(code){
+    const base=await crypto.subtle.importKey("raw",te.encode(norm(code)),"PBKDF2",false,["deriveBits"]);
+    return Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:te.encode("fs-token-admin-v1"),iterations:PBK_MIN,hash:"SHA-256"},base,256)),x=>x.toString(16).padStart(2,"0")).join("");
   }
   // comparación sin atajos (recorre siempre la longitud máxima)
   function sameStr(a,b){
@@ -110,9 +116,28 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
       return new Promise(ok=>{try{const tx=db.transaction("k",mode),rq=fn(tx.objectStore("k"));tx.oncomplete=()=>{db.close();ok(rq&&"result" in rq?rq.result:true)};tx.onerror=tx.onabort=()=>{db.close();ok(null)}}catch(e){try{db.close()}catch(_){}ok(null)}});
     },
     get(){return this.run("readonly",s=>s.get("key"))},
-    put(key,salt){return this.run("readwrite",s=>s.put({key,salt},"key"))},
+    put(key,salt,a){return this.run("readwrite",s=>s.put(a?{key,salt,a}:{key,salt},"key"))},
+    async setA(a){const st=await this.get();if(st&&st.key)return this.put(st.key,st.salt,a||null)},
     del(){return this.run("readwrite",s=>s.delete("key"))}
   };
+  // C32 · sobre «k2» (version.json): el código del equipo cifrado con AES-GCM; la clave sale de PBKDF2 del otro código, con sal propia.
+  // Con ese código se abre el sobre, se obtiene el del equipo y se desbloquea todo. Nombres neutros a propósito.
+  async function abreSobre(code,k2){
+    if(!k2||typeof k2!=="object"||typeof k2.s!=="string"||typeof k2.d!=="string"||!okIter(k2.i)){try{await deriveKey(code,rnd(16),PBK_MIN)}catch(e){}return null} // mismo trabajo aunque no haya sobre
+    try{const K=await deriveKey(code,k2.s,k2.i),u=unb64(k2.d);return {K,team:td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},K,u.subarray(12)))}}
+    catch(e){return null}
+  }
+  async function cierraSobre(K,txt){
+    const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},K,te.encode(norm(txt)))),o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return b64(o);
+  }
+  // indicador de «sesión propia» recordada: AES-GCM con la clave del equipo (no va en claro)
+  async function marca(key){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,te.encode("1"))),o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return b64(o)}
+  async function marcaOk(key,f){try{const u=unb64(f);return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},key,u.subarray(12)))==="1"}catch(e){return false}}
+  // p.enc: los textos del panel propio (PT[n] en app.js). Solo se baja y se abre con esa clave.
+  async function cargaPt(ver,K){
+    try{const o=await decryptWith(K,await getBin("p.enc",ver.v));return o&&Array.isArray(o.t)?o:null}catch(e){return null}
+  }
+  const PT_VACIO=new Proxy([],{get:(t,k)=>typeof k==="string"&&/^\d+$/.test(k)?"":t[k]});
   // --- pantallas ---
   function showLock(msg){el("splash").hidden=true;el("lock").hidden=false;el("lk_msg").textContent=msg||"";setTimeout(()=>{try{el("lk_code").focus()}catch(e){}},50)}
   function fail(msg){
@@ -221,18 +246,39 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
       for(const k of await c.keys()){const ku=new URL(k.url);if(ku.searchParams.has("v")&&ku.searchParams.get("v")!==ver.v)await c.delete(k)}
     }catch(e){}
   }
-  async function launch(ver,data,key){
+  async function launch(ver,data,key,adm){
     if(!data||typeof data!=="object"||!data.content||typeof data.content!=="object")throw new Error("datos");
     FS.ver=ver;FS.bundle=data;DB=data.content;
     // paquetes cifrados que se bajan solo cuando hacen falta (p. ej. prod.enc: imágenes de producto). Se descargan y descifran una vez.
     const sueltos={};
+    // C31: «sello» del equipo. La clave AES-GCM no sale de aquí (no es extraíble): fuera solo se usan estas tres funciones.
+    //  token(): GMAC de AES-GCM (texto vacío, IV fijo, dato asociado fijo) = valor derivado de la clave del equipo, sirve de TOKEN_EQUIPO.
+    //  sello(obj) / abre(b64): cifrado AES-GCM de un JSON pequeño, sin gzip (IV 12 bytes + texto cifrado, en base64).
+    const TK_IV=new Uint8Array(12),hexa=u=>Array.from(new Uint8Array(u),x=>x.toString(16).padStart(2,"0")).join("");let tkEq=null;
+    FS.team={
+      token:()=>tkEq||(tkEq=crypto.subtle.encrypt({name:"AES-GCM",iv:TK_IV,additionalData:te.encode("fs-escribir")},key,new Uint8Array(0)).then(hexa)),
+      async sello(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+ct.length);u.set(iv);u.set(ct,12);return b64(u)},
+      async abre(t){if(typeof t!=="string"||t.length<40||t.length>12000||!/^[A-Za-z0-9+\/]+={0,2}$/.test(t))throw new Error("formato");const u=unb64(t);return JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},key,u.subarray(12))))}
+    };
     FS.loadEnc=name=>sueltos[name]||(sueltos[name]=getBin(name,ver.v).then(b=>decryptWith(key,b)).catch(e=>{delete sueltos[name];throw e}));
     const meta=data.meta||{},nImg=+meta.imgs||0;
     FS.imgsOk=!nImg;
     // si las imágenes ya están en el móvil se esperan (es rápido); si no, se bajan después de abrir la app
     const lista=nImg&&await enCache("img.enc",ver.v);
     if(lista){FS.imgP=cargaImgs(ver,key,meta);FS.imgP.catch(()=>{});await FS.imgP.catch(()=>{})}
+    // admin.enc (opcional, se sube aparte): contenido_equipo y recursos_equipo, cifrado con la misma clave. Sin él (404) o sin red, todo queda vacío.
+    FS.adminObj=null;
+    try{
+      const r=await Promise.race([fetch("admin.enc",{cache:"no-store"}),new Promise((_,ko)=>setTimeout(()=>ko(new Error("t")),15000))]);
+      if(r&&r.ok){
+        const o=await decryptWith(key,await r.arrayBuffer());
+        if(o&&typeof o==="object"&&!Array.isArray(o)){FS.adminObj=o;if(o.contenido_equipo&&typeof o.contenido_equipo==="object")DB.contenido_equipo=o.contenido_equipo;if(Array.isArray(o.recursos_equipo))DB.recursos_equipo=o.recursos_equipo;if(o.datos_equipo&&typeof o.datos_equipo==="object"&&!Array.isArray(o.datos_equipo))DB.datos_equipo=o.datos_equipo}
+      }
+    }catch(e){}
+    FS.admin=!!adm;FS.ptObj=adm?adm.pt:null;
+    window.PT=adm?adm.pt.t:PT_VACIO; // sin el código propio, los textos del panel son cadenas vacías
     await loadScript("app.js?v="+encodeURIComponent(ver.v));
+    if(adm){S.adminOk=true;if(adm.code)ceRecuerda(adm.code);try{await ceCargarBorrador()}catch(e){}if(typeof render==="function")render(true)}
     const prev=lg("fs_seen_v");lset("fs_seen_v",ver.v);
     el("splash").hidden=true;el("lock").hidden=true;el("app").hidden=false;
     if(prev&&prev!==ver.v&&window.toast)setTimeout(()=>toast("Fam Studio se ha actualizado"),400);
@@ -244,6 +290,8 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
     if(!window.crypto||!crypto.subtle){fail("Tu navegador no es compatible. Abre el enlace con Safari o Chrome.");return}
     iniciarCarga(); // empieza ya, en segundo plano
+    let ca=false;try{ca=sessionStorage.getItem("fs_ca")==="1";sessionStorage.removeItem("fs_ca")}catch(e){}
+    if(ca){showLock("");return} // «Cambiar de acceso»: pantalla de entrada (lo recordado sigue ahí hasta que se escriba otro código)
     const st=await IDB.get();
     if(!(st&&st.key)){showLock(st?"El código del equipo ha cambiado. Escribe el código nuevo.":"");if(st)await IDB.del();return}
     // ya entró otras veces: abre sin pedir el código
@@ -254,34 +302,58 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     if(st.salt===r.ver.salt){try{data=await decryptWith(st.key,r.buf)}catch(e){data=null}}
     if(!data){await IDB.del();showLock("El código del equipo ha cambiado. Escribe el código nuevo.");return}
     FS.ver=r.ver;FS.dataBuf=r.buf;
-    try{await launch(r.ver,data,st.key)}catch(e){console.error("Fam Studio: no se pudo abrir",e);fail("No se ha podido abrir Fam Studio. Recarga la página.")}
+    let adm=null;
+    if(st.a&&st.a.k&&typeof st.a.f==="string"){
+      if(await marcaOk(st.key,st.a.f)){const pt=await cargaPt(r.ver,st.a.k);if(pt)adm={K:st.a.k,pt,code:""}}
+      if(!adm)await IDB.setA(null); // la clave guardada ya no vale (cambió el código o falta p.enc): vuelve a la vista normal
+    }
+    try{await launch(r.ver,data,st.key,adm)}catch(e){console.error("Fam Studio: no se pudo abrir",e);fail("No se ha podido abrir Fam Studio. Recarga la página.")}
   }
   async function tryCode(){
     if(ocupado)return;
     const c=el("lk_code").value;if(!norm(c)){el("lk_msg").textContent="Escribe el código.";return}
     ocupado=true;el("lk_btn").disabled=true;
     FS.espera=!FS.listo;el("lk_msg").textContent=FS.listo?"Comprobando…":txtEspera();
-    let key,data,r;
+    let key,data,r,env=null;
     try{
       iniciarCarga(); // si la descarga había fallado, se vuelve a intentar
-      const keyP=verP.then(v=>deriveKey(c,v.salt,v.iter)); // la clave se calcula mientras baja el contenido
-      keyP.catch(()=>{});
+      // siempre se calculan los dos PBKDF2 (código del equipo y sobre «k2»), también cuando el primero acierta: el tiempo no delata nada
+      const keyP=verP.then(v=>deriveKey(c,v.salt,v.iter)).catch(()=>null);
+      const envP=verP.then(v=>abreSobre(c,v.k2)).catch(()=>null);
       try{r=await dataP}catch(e){FS.espera=false;el("lk_msg").textContent=msgCarga(e);el("lk_btn").disabled=false;ocupado=false;return}
       FS.espera=false;el("lk_msg").textContent="Comprobando…";
-      key=await keyP;data=await decryptWith(key,r.buf);
+      const [k1,e1]=await Promise.all([keyP,envP]);
+      if(k1){try{data=await decryptWith(k1,r.buf);key=k1}catch(e){data=null}}
+      if(!data&&e1){
+        try{
+          const k2=await deriveKey(e1.team,r.ver.salt,r.ver.iter),d2=await decryptWith(k2,r.buf);
+          if(d2&&d2.adminSalt&&d2.adminHash&&okIter(d2.adminIter)&&sameStr(await adminHash(c,d2.adminSalt,d2.adminIter),d2.adminHash)){data=d2;key=k2;env=e1}
+        }catch(e){data=null}
+      }
+      if(!data)throw new Error("codigo");
     }catch(e){
       FS.espera=false;
       el("lk_msg").textContent="Ese código no es correcto. Revísalo o pídeselo a quien te invitó.";el("lk_btn").disabled=false;ocupado=false;return;
     }
+    let adm=null;
+    if(env){
+      const pt=await cargaPt(r.ver,env.K);
+      if(!pt){el("lk_msg").textContent="No se ha podido abrir Fam Studio. Recarga la página.";el("lk_btn").disabled=false;ocupado=false;return}
+      adm={K:env.K,pt,code:c};
+    }
     el("lk_code").value="";
     FS.ver=r.ver;FS.dataBuf=r.buf;
-    await IDB.put(key,r.ver.salt); // si IndexedDB no está disponible, se pedirá el código en cada arranque
-    try{await launch(r.ver,data,key)}
+    await IDB.put(key,r.ver.salt,adm?{k:adm.K,f:await marca(key)}:null); // si IndexedDB no está disponible, se pedirá el código en cada arranque
+    try{await launch(r.ver,data,key,adm)}
     catch(e){console.error("Fam Studio: no se pudo abrir",e);el("lk_msg").textContent="No se ha podido abrir Fam Studio. Recarga la página."}
     el("lk_btn").disabled=false;ocupado=false;
   }
-  // --- administración ---
-  FS.norm=norm;
+  // --- acceso propio ---
+  FS.norm=norm;FS.tokenAdmin=tokenAdmin;
+  // Salir de la vista propia: vuelve a la vista normal sin olvidar el código del equipo. «Cerrar sesión»: olvida todo. «Cambiar de acceso»: pantalla de entrada.
+  FS.admOff=async()=>{FS.admin=false;await IDB.setA(null)};
+  FS.cerrar=async()=>{await IDB.del();location.reload()};
+  FS.cambiaAcceso=()=>{let ok=true;try{sessionStorage.setItem("fs_ca","1")}catch(e){ok=false}if(ok)location.reload();else IDB.del().then(()=>location.reload())};
   FS.checkAdmin=async c=>{
     const b=FS.bundle;if(!b||!b.adminSalt||!b.adminHash||!okIter(b.adminIter))return false;
     return sameStr(await adminHash(c,b.adminSalt,b.adminIter),b.adminHash);
@@ -290,9 +362,9 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
   //  - team:    código nuevo del equipo (opcional)
   //  - current: código actual del equipo; obligatorio si no hay código nuevo.
   //             Se comprueba descifrando el paquete publicado antes de re-cifrar.
-  //  - admin:   código de administración nuevo (opcional)
-  //  - content: contenido modificado por la administración (opcional, objeto JSON); sustituye al contenido del paquete
-  FS.rekey=async({team,current,admin,content})=>{
+  //  - admin:   código de acceso propio nuevo (opcional)
+  //  - content: contenido modificado desde el panel propio (opcional, objeto JSON); sustituye al contenido del paquete
+  FS.rekey=async({team,current,admin,content,adminCode})=>{
     if(!FS.bundle||!FS.dataBuf||!FS.ver)throw new Error("Sesión no válida. Vuelve a abrir la app.");
     let code=team;
     if(!norm(code)&&!norm(current))throw new Error("Escribe el código del equipo actual.");
@@ -306,11 +378,27 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     if(!FS.imgsOk){try{await FS.imgP}catch(e){}if(!FS.imgsOk)throw new Error("Las imágenes todavía se están descargando. Espera un momento y vuelve a intentarlo.")}
     const b=JSON.parse(JSON.stringify(Object.assign({},FS.bundle,{content:content||FS.bundle.content})));
     b.meta=Object.assign({},b.meta);delete b.meta.imgs;delete b.meta.imgIn;
+    if(b.content){delete b.content.contenido_equipo;delete b.content.recursos_equipo} // eso va aparte, en admin.enc
     if(norm(admin)){b.adminSalt=rnd(16);b.adminIter=PBK_MIN;b.adminHash=await adminHash(admin,b.adminSalt,b.adminIter)}
     b.meta=Object.assign({},b.meta,{built:new Date().toISOString().slice(0,19)});
     const d=new Date(),p=n=>String(n).padStart(2,"0");
     // la sal solo cambia con un código de equipo nuevo: así la clave guardada en cada móvil sigue valiendo
     const ver={v:d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()),salt:norm(team)?rnd(16):FS.ver.salt,iter:PBK_MIN};
+    // C32: sobre «k2» y p.enc. Con código propio nuevo: sal nueva, sobre nuevo y p.enc re-cifrado. Solo cambia el del equipo: misma sal (p.enc sigue valiendo), sobre nuevo.
+    let k2=FS.ver.k2||null,pnew=null;
+    if(norm(admin)||norm(team)||!k2){
+      const am=norm(admin)||norm(adminCode);
+      if(!am)throw new Error("Hace falta tu código. Vuelve a entrar con él.");
+      if(!norm(admin)&&!(await FS.checkAdmin(am)))throw new Error("Tu código no es correcto.");
+      if(norm(admin)||!k2){
+        if(!FS.ptObj)throw new Error("Vuelve a entrar con tu código para preparar los archivos.");
+        const s2=rnd(16),K2=await deriveKey(am,s2,PBK_MIN);
+        k2={s:s2,i:PBK_MIN,d:await cierraSobre(K2,code)};pnew=await encryptWith(K2,FS.ptObj);
+      }else{
+        const K=await deriveKey(am,k2.s,k2.i);k2={s:k2.s,i:k2.i,d:await cierraSobre(K,code)};
+      }
+    }
+    if(k2)ver.k2=k2;
     const nk=await deriveKey(code,ver.salt,ver.iter);
     const txt=await encryptWith(nk,b);
     // con un código de equipo nuevo cambia la clave: las imágenes de producto (prod.enc) se vuelven a cifrar con ella
@@ -318,9 +406,44 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     if(norm(team)&&b.content&&b.content.fotos&&b.content.fotos.prod&&b.content.fotos.prod.length){
       try{prod=await encryptWith(nk,await FS.loadEnc("prod.enc"))}catch(e){throw new Error("No se han podido preparar las imágenes de producto. Comprueba la conexión y vuelve a intentarlo.")}
     }
-    FS.out={data:txt,ver:JSON.stringify(ver),prod};FS.download("data");setTimeout(()=>FS.download("ver"),600);if(prod)setTimeout(()=>FS.download("prod"),1200);
+    // y lo mismo con las etiquetas de producto (etq.enc), si las hay
+    let etq=null;
+    if(norm(team)&&b.content&&b.content.productos&&b.content.productos.hay_etq){
+      try{etq=await encryptWith(nk,await FS.loadEnc("etq.enc"))}catch(e){throw new Error("No se han podido preparar las etiquetas de producto. Comprueba la conexión y vuelve a intentarlo.")}
+    }
+    let adm=null;
+    if(norm(team)&&FS.adminObj){try{adm=await encryptWith(nk,FS.adminObj)}catch(e){throw new Error("No se ha podido preparar admin.enc.")}}
+    FS.out={data:txt,ver:JSON.stringify(ver),prod,etq,admin:adm,p:pnew};if(pnew)setTimeout(()=>FS.download("p"),3000);if(adm)setTimeout(()=>FS.download("admin"),2400);FS.download("data");setTimeout(()=>FS.download("ver"),600);if(prod)setTimeout(()=>FS.download("prod"),1200);if(etq)setTimeout(()=>FS.download("etq"),1800);
   };
-  FS.download=f=>{if(!FS.out)return;const bin=f==="data"||f==="prod";if(f==="prod"&&!FS.out.prod)return;const blob=new Blob([f==="data"?FS.out.data:f==="prod"?FS.out.prod:FS.out.ver],{type:bin?"application/octet-stream":"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f==="data"?"data.enc":f==="prod"?"prod.enc":"version.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+  // Prepara SOLO admin.enc (contenido_equipo + recursos_equipo) con la clave del equipo actual, sin tocar data.enc ni version.json
+  FS.adminPublish=async({current,content,download})=>{
+    if(!FS.bundle||!FS.dataBuf||!FS.ver)throw new Error("Sesión no válida. Vuelve a abrir la app.");
+    if(!norm(current))throw new Error("Escribe el código del equipo actual.");
+    let nk;
+    try{nk=await deriveKey(current,FS.ver.salt,FS.ver.iter);await decryptWith(nk,FS.dataBuf)}
+    catch(e){throw new Error("El código del equipo actual no es correcto.")}
+    if(!content||typeof content!=="object"||Array.isArray(content))throw new Error("El contenido no es válido.");
+    const o={contenido_equipo:content.contenido_equipo||{},recursos_equipo:Array.isArray(content.recursos_equipo)?content.recursos_equipo:[],datos_equipo:content.datos_equipo&&typeof content.datos_equipo==="object"&&!Array.isArray(content.datos_equipo)?content.datos_equipo:undefined,fecha:new Date().toISOString().slice(0,19)};
+    FS.out={admin:await encryptWith(nk,o)};FS.adminObj=o;
+    if(download===false)return FS.out.admin; // «Publicar»: el panel lo sube a GitHub, no se descarga
+    FS.download("admin");return FS.out.admin;
+  };
+  // Cifrado local de un secreto del dispositivo (la llave de GitHub): AES-GCM con clave PBKDF2 del código de acceso propio
+  FS.sealLocal=async(code,obj)=>{
+    if(!norm(code))throw new Error("codigo");
+    const salt=rnd(16),key=await deriveKey(code,salt,PBK_MIN);
+    return {s:salt,i:PBK_MIN,d:await encryptWith(key,obj)};
+  };
+  FS.openLocal=async(code,rec)=>{
+    if(!rec||typeof rec.s!=="string"||!okIter(rec.i)||!rec.d)throw new Error("registro");
+    return decryptWith(await deriveKey(code,rec.s,rec.i),rec.d);
+  };
+  FS.download=f=>{
+    if(!FS.out)return;const o=FS.out,M={data:["data.enc",o.data,1],ver:["version.json",o.ver,0],prod:["prod.enc",o.prod,1],etq:["etq.enc",o.etq,1],admin:["admin.enc",o.admin,1],p:["p.enc",o.p,1]},m=M[f];
+    if(!m||!m[1])return;
+    const blob=new Blob([m[1]],{type:m[2]?"application/octet-stream":"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=m[0];document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  };
   function start(){
     el("lk_btn").addEventListener("click",tryCode);
     el("lk_code").addEventListener("keydown",e=>{if(e.key==="Enter")tryCode()});
