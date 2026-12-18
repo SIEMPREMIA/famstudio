@@ -2624,6 +2624,111 @@ input.idfile[type=file]{display:none}
 .mp-box{background:var(--wh);border-radius:8px;padding:20px;max-width:420px;width:100%}
 .mp-box h3{margin-top:0}
 .mp-box input{display:block;width:100%;margin-top:8px;padding:10px 11px;border:1px solid var(--crd);border-radius:4px;font:inherit}
+
+/* C33 · afinado tras la revisión: botones con cuerpo, Inicio con perfil arriba y Muse, Crear con vida, banderas, tutorial visual */
+/* botones secundarios: crema con borde marrón y texto oscuro (antes transparentes); el principal sigue relleno en marrón */
+.btn.ghost{background:var(--cr);color:var(--brd);border:1.5px solid var(--br)}
+.btn.ghost:hover{background:var(--crd)}
+.btn.ghost[disabled],.btn[disabled]{opacity:.5;cursor:default}
+.mini{background:var(--crl);border:1.5px solid var(--br);color:var(--brd);font-weight:600}
+.mini:hover{background:var(--cr)}
+.sm9b{background:var(--cr);border:1.5px solid var(--br);color:var(--brd)}
+.sm9b:hover{background:var(--crd);filter:none}
+.plmas>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:6px 14px;border:1.5px solid var(--br);border-radius:8px;background:var(--cr);color:var(--brd)}
+.plmas[open]>summary{margin-bottom:12px}
+.bp-top .btn.ghost.bp-camb{background:transparent;color:var(--cr);border-color:var(--cr)}
+/* Inicio: Muse con su logo y «Hoy en el equipo» */
+.mz-hero{display:grid;gap:10px;justify-items:center;text-align:center;border-left:6px solid #0a62e6}
+.mz-hero .mz-xl{height:84px}
+.mz-hero h3{margin:0 0 6px}
+.mz-hero p{margin:0;color:var(--mut)}
+.mz-hero .btn{width:100%}
+.mz-conoce{display:flex;align-items:center;gap:12px;border-left:6px solid #0a62e6}
+.mz-conoce>div{flex:1;min-width:0}
+.mz-conoce b{display:block}
+.mz-conoce small{display:block;color:var(--mut)}
+.mz-lgc{height:36px}
+.mz-more{margin-top:0}
+.hoyeq{border-left:6px solid var(--br)}
+.hoyeqh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.hoyeqh h3{margin:0}
+.hoyeq .eqcalls{margin:0}
+.eqcall.eqhoyc{border-color:var(--crd)}
+.eqcall.eqdesp img{width:84px;height:84px}
+.mz-ptop{margin:0 0 12px;padding:12px;border:1.5px solid var(--br);border-left-width:6px;border-radius:10px;background:var(--wh)}
+.mz-ptop .mz-pt{margin:0}
+.mz-lgk{height:22px;margin:0 8px 0 0}
+.mz-kick{display:flex;align-items:center}
+/* Crear: franja de Muse, grupos con icono y color por vía, tarjetas en «De estos días» */
+.mz-franja{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1.5px solid var(--br);border-left:6px solid #0a62e6;border-radius:10px;background:var(--wh)}
+.mz-franja{flex-wrap:wrap}
+.mz-franja>div{flex:1 1 140px;min-width:0}
+.mz-franja b{display:block;font-size:.95rem}
+.mz-franja small{display:block;color:var(--mut);font-size:.85rem;line-height:1.3}
+.mz-lgf{height:34px}
+.mz-franja .btn{flex:none;padding:8px 14px}
+details.c4gr{--ac:#b5835f;margin:0 0 10px;padding:0 12px;border:1px solid var(--crd);border-left:5px solid var(--ac);border-radius:10px;background:var(--wh)}
+details.c4gr.c4vp{--ac:#3f2f27}
+details.c4gr summary{gap:10px;justify-content:flex-start;padding-top:8px;padding-bottom:8px}
+details.c4gr summary:after{margin-left:auto}
+details.c4gr summary .c4gn{flex:1;min-width:0;color:var(--brd);overflow-wrap:anywhere}
+details.c4gr summary span:not(.c4gn){margin-left:0}
+.c4gi{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:var(--cr);color:var(--ac)}
+details.c4gr[open]>summary .c4gi{background:var(--ac);color:var(--cr)}
+details.c4gr .c4d{border-left:3px solid var(--ac)}
+.c4hoy{background:var(--crl);border-width:2px}
+.c4tjs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px}
+.c4tjs .c4tj{min-width:0;white-space:normal;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;margin:0;min-height:76px;padding:10px;border:1px solid var(--crd);border-top:4px solid var(--ac);border-left:1px solid var(--crd);border-radius:10px;background:var(--wh);box-shadow:0 1px 3px rgba(58,44,37,.12)}
+.c4tj small{margin:0;white-space:normal;overflow-wrap:anywhere;font-size:.82rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.c4tj b{white-space:normal;font-weight:700;font-size:.95rem;line-height:1.2;color:var(--brd);overflow-wrap:anywhere}
+@media(max-width:340px){.c4tjs{grid-template-columns:1fr}}
+/* Equipo: países con bandera */
+.eqp1.fl{gap:12px}
+.eqfl{flex:none;width:44px;height:32px;border-radius:4px;overflow:hidden;border:1px solid var(--crd);background:var(--cr);display:block}
+.eqfl img{width:100%;height:100%;object-fit:cover;display:block}
+.eqh.eqflag{background:var(--brd)}
+.eqh.eqflag .eqfbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.eqh.eqflag:after{background:linear-gradient(180deg,rgba(40,30,25,.55) 0%,rgba(40,30,25,.86) 100%)}
+.eqh.eqflag .eqht h2,.eqh.eqflag .eqht .eqcode{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* Zona propia */
+.cesy{display:flex;align-items:flex-start;gap:10px;margin:6px 0;text-transform:none;letter-spacing:0;font-weight:600;font-size:.95rem;color:var(--ink)}
+.cesy input{margin-top:4px;accent-color:var(--br);width:20px;height:20px}
+.mp-ses .acts{justify-content:flex-start}
+/* Semana: calendario del iPhone (plan B) */
+.plcl{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.plcl .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-transform:none;letter-spacing:0;text-decoration:none;text-align:left}
+.plcl .btn small{color:var(--mut);font-weight:600}
+/* Tutorial visual */
+.bv-bar{height:6px;margin:0 22px 8px;border-radius:3px;background:var(--crd);overflow:hidden}
+.bv-bar i{display:block;height:100%;border-radius:3px;background:var(--br);transition:width .3s ease}
+.bv-p h2{margin-bottom:6px}
+.bv-p>p{margin-bottom:8px}
+.bv-lgs{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 8px;min-height:0}
+.bv-lgs:empty{display:none}
+.bv-lg{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border:1px solid var(--crd);border-radius:20px;background:var(--wh)}
+.bv-lg img{width:26px;height:26px;border-radius:6px;object-fit:contain;display:block}
+.bv-lg small{font-size:.85rem;font-weight:700;color:var(--brd)}
+.bv-mock{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0 6px}
+.bv-mock .tm{height:100%;max-height:100%;width:auto;max-width:100%;filter:drop-shadow(0 6px 10px rgba(58,44,37,.22))}
+.tm text{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tm-hl{animation:tmpulse 1.8s ease-in-out infinite}
+@keyframes tmpulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.tm-hl{animation:none}.bv-bar i{transition:none}}
+/* C33b: pantalla «Instálala como app» del tutorial */
+.bv-pi{overflow-y:auto}
+.bv-ins{display:flex;flex-direction:column;flex:1;min-height:0}
+.ti-tabs{margin:2px 0 6px}
+.ti-tabs .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;font-size:.95rem}
+.ti-tabs .chip img{width:18px;height:18px;object-fit:contain;display:block}
+.ti-av{margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--crl);border:1px solid var(--crd);font-size:.9rem;line-height:1.35;color:var(--brd)}
+.ti-mock{flex:none;padding:2px 0 6px}
+.ti-mock .tm{width:100%;max-width:420px;height:auto;max-height:none}
+.bv-mock .tm.ti{height:auto}
+.ti-st{list-style:none;margin:0 0 6px;padding:0}
+.ti-st li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:.95rem;line-height:1.3;color:var(--ink)}
+.ti-st li span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--br);color:var(--cr);display:flex;align-items:center;justify-content:center;font-family:AntonFT,Impact,sans-serif;font-size:.9rem}
+.ti-go{width:100%;max-width:340px;margin:0 0 6px}
+.ti-ya{align-self:flex-start;min-height:44px}
 </style></head><body>
 <div id="splash"><div class="logo" role="img" aria-label="Fam Team"></div><p class="lk_t">Fam Studio</p><p class="lk_s" id="sp_msg">Cargando…</p><div class="sp-bar ind" id="sp_bar" aria-hidden="true"><i></i></div><noscript><p class="lk_s">Abre este enlace con Safari o Chrome.</p></noscript></div>
 <div id="lock" hidden><div class="logo" role="img" aria-label="Fam Team"></div><p class="lk_t">Fam Studio</p><p class="lk_s">Escribe el código del equipo para entrar.</p><input id="lk_code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Código del equipo"><button class="btn big" id="lk_btn">Entrar</button><p id="lk_msg" role="status"></p><p class="lk_help">¿No tienes código? Pídeselo a la persona que te invitó a Fam Team.</p></div>
@@ -2634,5 +2739,5 @@ input.idfile[type=file]{display:none}
 <nav id="bnav" aria-label="Secciones"></nav>
 </div>
 <div id="toast" role="status"></div>
-<script src="shell.js?v=20261217204945"></script>
+<script src="shell.js?v=20261218103958"></script>
 </body></html>

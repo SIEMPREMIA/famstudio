@@ -231,7 +231,7 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     ponerImgs(o.imgs,Array.isArray(meta.imgIn)?meta.imgIn:null);
     FS.imgsOk=true;
   }
-  function recargaImgs(){try{if(typeof render==="function"&&typeof S!=="undefined"&&/^(negocio|equipo|eq_)/.test(S.tab))render(true)}catch(e){}}
+  function recargaImgs(){try{if(typeof TUT!=="undefined"&&TUT.abierto())TUT.logos();if(typeof render==="function"&&typeof S!=="undefined"&&/^(negocio|equipo|eq_|home$|crear$|perfil_ig$)/.test(S.tab)&&!(typeof TUT!=="undefined"&&TUT.abierto()))render(true)}catch(e){}}
   function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>ko(new Error("app"));document.body.appendChild(s)})}
   // Guarda lo que hace falta para abrir sin red (la página, el shell y la app). Se hace al terminar de arrancar:
   // en la primera visita el service worker todavía no controlaba la página y no habría guardado nada.
@@ -278,7 +278,7 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     FS.admin=!!adm;FS.ptObj=adm?adm.pt:null;
     window.PT=adm?adm.pt.t:PT_VACIO; // sin el código propio, los textos del panel son cadenas vacías
     await loadScript("app.js?v="+encodeURIComponent(ver.v));
-    if(adm){S.adminOk=true;if(adm.code)ceRecuerda(adm.code);try{await ceCargarBorrador()}catch(e){}if(typeof render==="function")render(true)}
+    if(adm){S.adminOk=true;if(adm.code)ceRecuerda(adm.code);if(adm.team)ceRecuerdaEq(adm.team);try{await ceCargarBorrador()}catch(e){}try{await ceTkImporta()}catch(e){}if(typeof render==="function")render(true)}
     const prev=lg("fs_seen_v");lset("fs_seen_v",ver.v);
     el("splash").hidden=true;el("lock").hidden=true;el("app").hidden=false;
     if(prev&&prev!==ver.v&&window.toast)setTimeout(()=>toast("Fam Studio se ha actualizado"),400);
@@ -339,7 +339,7 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     if(env){
       const pt=await cargaPt(r.ver,env.K);
       if(!pt){el("lk_msg").textContent="No se ha podido abrir Fam Studio. Recarga la página.";el("lk_btn").disabled=false;ocupado=false;return}
-      adm={K:env.K,pt,code:c};
+      adm={K:env.K,pt,code:c,team:env.team};
     }
     el("lk_code").value="";
     FS.ver=r.ver;FS.dataBuf=r.buf;
@@ -354,6 +354,8 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
   FS.admOff=async()=>{FS.admin=false;await IDB.setA(null)};
   FS.cerrar=async()=>{await IDB.del();location.reload()};
   FS.cambiaAcceso=()=>{let ok=true;try{sessionStorage.setItem("fs_ca","1")}catch(e){ok=false}if(ok)location.reload();else IDB.del().then(()=>location.reload())};
+  // el código del equipo, con el código propio (sobre k2): así «Publicar» no pide otro código
+  FS.codEquipo=async c=>{const e=FS.ver&&FS.ver.k2?await abreSobre(c,FS.ver.k2):null;return e?e.team:null};
   FS.checkAdmin=async c=>{
     const b=FS.bundle;if(!b||!b.adminSalt||!b.adminHash||!okIter(b.adminIter))return false;
     return sameStr(await adminHash(c,b.adminSalt,b.adminIter),b.adminHash);
@@ -364,7 +366,7 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
   //             Se comprueba descifrando el paquete publicado antes de re-cifrar.
   //  - admin:   código de acceso propio nuevo (opcional)
   //  - content: contenido modificado desde el panel propio (opcional, objeto JSON); sustituye al contenido del paquete
-  FS.rekey=async({team,current,admin,content,adminCode})=>{
+  FS.rekey=async({team,current,admin,content,adminCode,llaveNueva})=>{
     if(!FS.bundle||!FS.dataBuf||!FS.ver)throw new Error("Sesión no válida. Vuelve a abrir la app.");
     let code=team;
     if(!norm(code)&&!norm(current))throw new Error("Escribe el código del equipo actual.");
@@ -412,11 +414,11 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
       try{etq=await encryptWith(nk,await FS.loadEnc("etq.enc"))}catch(e){throw new Error("No se han podido preparar las etiquetas de producto. Comprueba la conexión y vuelve a intentarlo.")}
     }
     let adm=null;
-    if(norm(team)&&FS.adminObj){try{adm=await encryptWith(nk,FS.adminObj)}catch(e){throw new Error("No se ha podido preparar admin.enc.")}}
+    if((norm(team)||llaveNueva!==undefined)&&FS.adminObj){try{const ao=llaveNueva===undefined?FS.adminObj:Object.assign({},FS.adminObj,{llave:llaveNueva||undefined});adm=await encryptWith(nk,ao)}catch(e){throw new Error("No se ha podido preparar admin.enc.")}}
     FS.out={data:txt,ver:JSON.stringify(ver),prod,etq,admin:adm,p:pnew};if(pnew)setTimeout(()=>FS.download("p"),3000);if(adm)setTimeout(()=>FS.download("admin"),2400);FS.download("data");setTimeout(()=>FS.download("ver"),600);if(prod)setTimeout(()=>FS.download("prod"),1200);if(etq)setTimeout(()=>FS.download("etq"),1800);
   };
   // Prepara SOLO admin.enc (contenido_equipo + recursos_equipo) con la clave del equipo actual, sin tocar data.enc ni version.json
-  FS.adminPublish=async({current,content,download})=>{
+  FS.adminPublish=async({current,content,download,llave})=>{
     if(!FS.bundle||!FS.dataBuf||!FS.ver)throw new Error("Sesión no válida. Vuelve a abrir la app.");
     if(!norm(current))throw new Error("Escribe el código del equipo actual.");
     let nk;
@@ -424,6 +426,8 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
     catch(e){throw new Error("El código del equipo actual no es correcto.")}
     if(!content||typeof content!=="object"||Array.isArray(content))throw new Error("El contenido no es válido.");
     const o={contenido_equipo:content.contenido_equipo||{},recursos_equipo:Array.isArray(content.recursos_equipo)?content.recursos_equipo:[],datos_equipo:content.datos_equipo&&typeof content.datos_equipo==="object"&&!Array.isArray(content.datos_equipo)?content.datos_equipo:undefined,fecha:new Date().toISOString().slice(0,19)};
+    // C33: la llave de GitHub viaja cifrada (además) con el código propio: llave = objeto sellado, null = quitarla, sin valor = dejar la que hubiera
+    const ll=llave===undefined?(FS.adminObj&&FS.adminObj.llave):llave;if(ll&&typeof ll==='object'&&typeof ll.s==='string'&&typeof ll.d==='string')o.llave=ll;
     FS.out={admin:await encryptWith(nk,o)};FS.adminObj=o;
     if(download===false)return FS.out.admin; // «Publicar»: el panel lo sube a GitHub, no se descarga
     FS.download("admin");return FS.out.admin;
@@ -432,11 +436,11 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
   FS.sealLocal=async(code,obj)=>{
     if(!norm(code))throw new Error("codigo");
     const salt=rnd(16),key=await deriveKey(code,salt,PBK_MIN);
-    return {s:salt,i:PBK_MIN,d:await encryptWith(key,obj)};
+    return {s:salt,i:PBK_MIN,d:b64(await encryptWith(key,obj))}; // texto: viaja dentro de admin.enc (JSON) y se guarda igual aquí
   };
   FS.openLocal=async(code,rec)=>{
     if(!rec||typeof rec.s!=="string"||!okIter(rec.i)||!rec.d)throw new Error("registro");
-    return decryptWith(await deriveKey(code,rec.s,rec.i),rec.d);
+    return decryptWith(await deriveKey(code,rec.s,rec.i),typeof rec.d==="string"?unb64(rec.d):rec.d); // (los registros antiguos guardaban los bytes)
   };
   FS.download=f=>{
     if(!FS.out)return;const o=FS.out,M={data:["data.enc",o.data,1],ver:["version.json",o.ver,0],prod:["prod.enc",o.prod,1],etq:["etq.enc",o.etq,1],admin:["admin.enc",o.admin,1],p:["p.enc",o.p,1]},m=M[f];

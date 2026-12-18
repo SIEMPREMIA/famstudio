@@ -45,7 +45,7 @@ Object.keys(GUIA_ALIAS).forEach(v=>{if(GUIA[GUIA_ALIAS[v]]&&!GUIA[v])Object.defi
 // ===== utilidades de seguridad (enlaces y archivos) =====
 // Solo se aceptan enlaces https:// cuyo dominio esté en esta lista (la misma que valida el build para content/equipo.json)
 // o del propio origen. Sin usuario, contraseña ni puerto.
-const LINK_HOSTS=["script.google.com","youtube.com","www.youtube.com","m.youtube.com","youtu.be","t.me","chat.whatsapp.com","whatsapp.com","el-despertador-farmasi.mixlr.com","boards.com","academia-farmasi-espana.teachable.com","farmasi.com","www.farmasi.com","linktr.ee","www.facebook.com","open.spotify.com","catalog.farmasius.com","viewer.ipaper.io","catalog.farmasi.pl","drive.google.com","www.canva.com","canva.com","www.instagram.com","instagram.com","facebook.com","libertyexpress.com","www.cpxbox.es","casillainternacional.com","www.casilleroenmiamicr.com","www.sandovaldocuments.com","www.deblex.com.ec","tlcargo.net","s2.stephytrackingonline.com","solboxus.com","www.tiktok.com","tiktok.com","vm.tiktok.com","newsroom.tiktok.com","support.tiktok.com","ads.tiktok.com","app.boards.com","apps.apple.com","br.farmasi.com","farmasi.com.br","farmasi.es","farmasi.pe","farmasi.pt","fb.watch","file.brd.so","it.farmasi.com","mx.farmasi.com","play.google.com","www.co.farmasi.com","www.farmasi.ca","www.farmasi.co.uk","www.farmasi.do","www.farmasi.es","www.farmasi.pt","www.farmasius.com","www.it.farmasi.com","muse.ai","chatgpt.com","claude.ai"];
+const LINK_HOSTS=["script.google.com","youtube.com","www.youtube.com","m.youtube.com","youtu.be","t.me","chat.whatsapp.com","whatsapp.com","el-despertador-farmasi.mixlr.com","boards.com","academia-farmasi-espana.teachable.com","farmasi.com","www.farmasi.com","linktr.ee","www.facebook.com","open.spotify.com","catalog.farmasius.com","viewer.ipaper.io","catalog.farmasi.pl","drive.google.com","www.canva.com","canva.com","www.instagram.com","instagram.com","facebook.com","libertyexpress.com","www.cpxbox.es","casillainternacional.com","www.casilleroenmiamicr.com","www.sandovaldocuments.com","www.deblex.com.ec","tlcargo.net","s2.stephytrackingonline.com","solboxus.com","www.tiktok.com","tiktok.com","vm.tiktok.com","newsroom.tiktok.com","support.tiktok.com","ads.tiktok.com","app.boards.com","apps.apple.com","br.farmasi.com","farmasi.com.br","farmasi.es","farmasi.pe","farmasi.pt","fb.watch","file.brd.so","it.farmasi.com","mx.farmasi.com","play.google.com","www.co.farmasi.com","www.farmasi.ca","www.farmasi.co.uk","www.farmasi.do","www.farmasi.es","www.farmasi.pt","www.farmasius.com","www.it.farmasi.com","muse.ai","chatgpt.com","claude.ai","calendar.google.com"];
 function linkOk(u){
   try{
     const x=new URL(String(u).trim());
@@ -686,20 +686,152 @@ if(d.open)scan(d);else qa(d,'.esc-host').forEach(limpia);
 return {montar,scan,destruir,juega,limpia,SC};
 })();
 
-// ===== Fam Studio · tutorial de la primera vez e instalación según el móvil (C10) =====
-// Seis pantallas a toda pantalla con una escena animada cada una (escenas.js), «Saltar» siempre visible, puntos y «Siguiente».
-// Después, el paso de instalar según dónde esté abierta la app. Clave fs_tut: sale una sola vez (también a quien vio la bienvenida antigua, fs_bien).
-// «Más › Ver el tutorial otra vez» lo reabre sin tocar nada. La app instalada (standalone) no enseña el paso de instalar.
+// ===== Fam Studio · tutorial de la primera vez e instalación según el móvil (C10, rehecho en C33) =====
+// C33: es lo PRIMERO que ve una persona nueva (justo tras el código del equipo y antes de cualquier otra pantalla): una pantalla por zona de la app,
+// cada una con un dibujo propio (SVG) de esa pantalla, los logos que se usan en ella, un texto corto, barra de progreso y «Saltar» siempre visible.
+// Después, el paso de instalar según dónde esté abierta la app. Claves: fs_tut (antigua) y fs_tut2 (este tutorial: quien solo tenía la antigua lo ve una vez con «Saltar»).
+// «Más › Cómo se usa › Ver el tutorial otra vez» lo reabre sin tocar nada. La app instalada (standalone) no enseña el paso de instalar.
+// SEC (al final) ordena lo que sale después, de uno en uno: aviso de datos anónimos, bienvenida de Muse y «Hemos ordenado la app».
 const TUT=(function(){
-const KEY="fs_tut",OK="fs_inst_ok";
-const PAG=[
-{e:"caminos",t:"Aquí tienes qué publicar cada día",x:"Dos caminos que no se mezclan: Clientas y Proyecto."},
-{e:"crear",t:"Tres preguntas y tienes el guion",x:"Eliges para quién, qué quieres hoy y de qué hablas. Y sale tu guion."},
-{e:"uno",t:"Grábalo sin pensar",x:"Te damos la frase. Tú la pones encima de una foto o vídeo tuyo."+(DB.dolores&&DB.dolores.dolores&&DB.dolores.dolores.length?" Con Proyecto, eliges de qué quieres hablar hoy y te damos la frase.":"")},
-{e:"mandas",t:"Cuando te escriben, ya sabes qué mandar",x:"Te escriben una palabra y tú mandas el mensaje y la mini guía."},
-{e:"semana",t:"Tu semana, organizada",x:"Tu objetivo se llena y «Lo que te funciona» te dice qué repetir."},
-{e:"movil",t:"Todo se queda en tu móvil",x:"Sin cuentas: nadie ve lo que apuntas."}
-];
+const KEY="fs_tut",KEY2="fs_tut2",OK="fs_inst_ok";
+// C33b: los mismos textos que la tarjeta «Instala Fam Studio en tu móvil» de Inicio (nav.js los lee de aquí)
+const INST={t:"Instala Fam Studio en tu móvil",x:"Se abre como una app, con su icono. Tardas 30 segundos."};
+// --- dibujos: miniaturas de las pantallas de la app (SVG propio, colores de la marca) ---
+const K={br:"#614a3e",brd:"#3f2f27",cr:"#EBDDC5",crl:"#f6efe2",crd:"#d9c9ac",bg:"#fffdf9",ac:"#b5835f",mu:"#8a7466"};
+const R=(x,y,w,h,f,r,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?3:r)+'" fill="'+f+'"'+(o||"")+'/>';
+const T=(x,y,t,z,f,w,a)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" fill="'+f+'" font-weight="'+(w||600)+'"'+(a?' text-anchor="'+a+'"':'')+'>'+esc(t)+'</text>';
+const A=(x,y,t,z,f,a)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" fill="'+f+'" font-family="AntonFT,Impact,sans-serif"'+(a?' text-anchor="'+a+'"':'')+'>'+esc(t)+'</text>';
+const LN=(x,y,w,f)=>R(x,y,w,3.2,f||K.crd,1.6);
+const lgU=k=>{const L=(typeof DB!=="undefined"&&DB.logos||{})[k];return typeof L==="string"&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(L)?L:""};
+const IM=(k,x,y,w)=>{const u=lgU(k);return u?'<image href="'+u+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"/>':R(x,y,w,w,K.ac,w/2)};
+const HL=(x,y,w,h,r)=>'<rect class="tm-hl" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||8)+'" fill="none" stroke="'+K.ac+'" stroke-width="2.4"/>';
+const NAVT=["Inicio","Crear","Semana","Recursos","Equipo","Más"];
+function movil(inner,on){
+  let n="";NAVT.forEach((t,i)=>{const x=14+i*28.6;n+=(i===on?R(x-1,226,28,18,K.br,9):"")+T(x+13,238,t.slice(0,6),5.6,i===on?K.cr:K.mu,700,"middle")});
+  return '<svg class="tm" viewBox="0 0 200 252" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">'+R(2,2,196,248,K.bg,22,' stroke="'+K.br+'" stroke-width="3"')
+   +R(72,8,56,5,K.crd,2.5)+'<g>'+inner+'</g>'+R(10,222,180,1,K.crd,0)+n+'</svg>';
+}
+const card=(x,y,w,h,f)=>R(x,y,w,h,f||K.crl,8,' stroke="'+K.crd+'" stroke-width="1"');
+const MK={
+ inicio:()=>movil(
+  R(12,20,176,16,K.cr,8)+R(12,20,88,16,K.br,8)+T(56,31,"INSTAGRAM",6.4,K.cr,700,"middle")+T(144,31,"TIKTOK",6.4,K.br,700,"middle")
+  +card(12,44,176,58,K.bg)+A(22,58,"TU PERFIL",9,K.br)
+  +R(20,64,160,13,K.cr,6)+'<circle cx="28" cy="70.5" r="4" fill="'+K.bg+'"/>'+T(37,73,"Tu bio",6.2,K.brd,700)
+  +R(20,82,160,13,K.cr,6)+'<circle cx="28" cy="88.5" r="4" fill="'+K.bg+'"/>'+T(37,91,"Tu publicación de presentación",6.2,K.brd,700)+HL(10,42,180,62)
+  +card(12,110,176,32,K.bg)+IM("muse",18,116,20)+T(44,124,"Haz que Fam Studio te conozca",6.6,K.brd,700)+R(44,129,60,3.2,K.crd,1.6)+R(142,120,38,14,K.br,4)+T(161,129.6,"EMPEZAR",5,K.cr,700,"middle")
+  +card(12,150,176,64,K.bg)+A(22,164,"HOY EN EL EQUIPO",9,K.br)
+  +R(20,170,36,38,K.ac,4)+R(62,170,36,38,K.br,4)+R(104,170,36,38,K.crd,4)+LN(148,176,28)+LN(148,184,22)+LN(148,192,26),0),
+ muse:()=>movil(
+  IM("muse",78,22,44)+A(100,86,"MUSE LEE TU INSTAGRAM",9,K.br,"middle")
+  +card(14,96,172,24,K.bg)+R(22,103,20,4,K.crd,2)+R(22,110,60,4,K.crd,2)+R(126,102,52,12,K.br,6)+T(152,110.6,"Copiar",6,K.cr,700,"middle")
+  +'<path d="M100 124v14m-5-5 5 5 5-5" stroke="'+K.ac+'" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  +R(14,142,128,24,K.cr,10)+LN(22,150,100,K.br)+LN(22,157,70,K.mu)+R(60,172,126,24,K.br,10)+LN(68,180,96,K.cr)+LN(68,187,60,K.crd)
+  +IM("chatgpt",14,204,14)+IM("claude",34,204,14)+T(54,214,"o tu IA de siempre",6,K.mu,600),1),
+ bio:()=>movil(
+  A(100,34,"TU BIO",11,K.br,"middle")
+  +card(14,42,172,58,K.bg)+'<circle cx="34" cy="62" r="12" fill="'+K.cr+'"/>'+IM("instagram",26,54,16)+LN(54,56,90,K.brd)+LN(54,64,70)+LN(54,72,100)+LN(24,86,150)
+  +R(24,148,152,22,K.br,6)+IM("muse",30,151,16)+T(54,163,"Más opciones con Muse",6.8,K.cr,700)+HL(22,146,156,26,7)
+  +card(14,106,172,34,K.bg)+A(22,120,"PRESENTACIÓN",8.4,K.br)+R(22,126,24,10,K.ac,3)+R(50,126,24,10,K.br,3)+R(78,126,24,10,K.crd,3)+R(106,126,24,10,K.ac,3)+R(134,126,24,10,K.crd,3)
+  +R(24,178,152,22,K.cr,6,' stroke="'+K.br+'" stroke-width="1"')+IM("muse",30,181,16)+T(54,193,"Mejorar con Muse",6.8,K.br,700),0),
+ crear:()=>movil(
+  card(14,20,172,28,K.bg)+IM("muse",20,26,16)+T(42,38,"Para ti esta semana",7.4,K.brd,700)
+  +R(14,54,84,26,K.crl,7,' stroke="'+K.ac+'" stroke-width="1.4"')+A(24,71,"PIEL",9,K.ac)+R(102,54,84,26,K.crl,7,' stroke="'+K.brd+'" stroke-width="1.4"')+A(112,71,"PROYECTO",9,K.brd)
+  +card(14,88,172,24,K.bg)+R(14,88,4,24,K.ac,2)+'<circle cx="32" cy="100" r="7" fill="'+K.cr+'"/>'+'<path d="M32 94s4 4.4 4 7.200a4 4 0 0 1-8 0C28 98.400 32 94 32 94z" fill="none" stroke="'+K.ac+'" stroke-width="1.4"/>'+T(46,103,"Piel y cuerpo",7.4,K.brd,700)
+  +card(14,116,172,24,K.bg)+R(14,116,4,24,K.ac,2)+'<circle cx="32" cy="128" r="7" fill="'+K.cr+'"/>'+'<path d="M26 130l4-5 3 3 2-2 3 4z" fill="'+K.ac+'"/>'+T(46,131,"Maquillaje",7.4,K.brd,700)
+  +card(14,144,172,24,K.bg)+R(14,144,4,24,K.brd,2)+'<circle cx="32" cy="156" r="7" fill="'+K.cr+'"/>'+'<circle cx="32" cy="156" r="3" fill="none" stroke="'+K.brd+'" stroke-width="1.4"/>'+T(46,159,"Mi tiempo",7.4,K.brd,700)
+  +R(14,178,172,26,K.br,7)+T(100,195,"SORPRÉNDEME",8,K.cr,700,"middle")+HL(12,176,176,30,8),1),
+ semana:()=>movil(
+  A(16,34,"ESTA SEMANA",11,K.br)+R(14,40,172,5,K.cr,2.5)+R(14,40,86,5,K.br,2.5)
+  +[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(26+i*24.6)+'" cy="62" r="8.4" fill="'+(i===2?K.br:K.cr)+'"/>'+T(26+i*24.6,64.6,"LMXJVSD"[i],6.4,i===2?K.cr:K.br,700,"middle")+'<circle cx="'+(26+i*24.6)+'" cy="76" r="2.6" fill="'+(i%3===0?K.br:K.ac)+'"/>').join("")
+  +card(14,88,172,26,K.bg)+'<circle cx="28" cy="101" r="6" fill="none" stroke="'+K.br+'" stroke-width="1.4"/>'+T(42,99,"Reel · Piel y cuerpo",6.8,K.brd,700)+T(42,108,"20:30",6,K.mu,600)
+  +card(14,118,172,26,K.bg)+'<circle cx="28" cy="131" r="6" fill="'+K.br+'"/>'+'<path d="M25.500 131l2 2 3.500-4" stroke="'+K.cr+'" stroke-width="1.4" fill="none"/>'+T(42,129,"Historia · Perfume",6.8,K.brd,700)+T(42,138,"Hecha",6,K.mu,600)
+  +R(14,152,84,22,K.cr,6,' stroke="'+K.br+'" stroke-width="1.2"')+T(56,166,"Copiar mi semana",6.2,K.brd,700,"middle")
+  +R(102,152,84,22,K.br,6)+T(144,166,"Al calendario",6.4,K.cr,700,"middle")+HL(100,150,88,26,7),2),
+ ideas:()=>movil(
+  A(16,34,"MIS IDEAS",11,K.br)+R(14,42,172,16,K.crl,8,' stroke="'+K.crd+'"')+T(24,52.6,"Busca en tus ideas",6.4,K.mu,600)
+  +card(14,64,172,40,K.bg)+IM("instagram",22,72,16)+T(44,80,"Reel: mi rutina de mañana",6.8,K.brd,700)+R(44,86,54,10,K.cr,5)+T(71,93.4,"Reel",5.4,K.br,700,"middle")+R(102,86,54,10,K.cr,5)+T(129,93.4,"Clientas",5.4,K.br,700,"middle")
+  +card(14,110,172,40,K.bg)+IM("tiktok",22,118,16)+T(44,126,"Vídeo: tres cosas de mi bolso",6.8,K.brd,700)+R(44,132,54,10,K.cr,5)+T(71,139.4,"TikTok",5.4,K.br,700,"middle")+R(102,132,60,10,K.cr,5)+T(132,139.4,"Pendiente",5.4,K.br,700,"middle")
+  +R(14,158,172,20,K.cr,6,' stroke="'+K.br+'" stroke-width="1"')+T(100,171.4,"A mi semana",6.8,K.brd,700,"middle")+R(138,192,48,22,K.br,11)+T(162,206,"+ Nueva",6.6,K.cr,700,"middle")+HL(12,156,176,24,7),1),
+ equipo:()=>movil(
+  A(16,34,"FAM TEAM",11,K.br)
+  +[[14,44,K.ac,"Formaciones"],[102,44,K.br,"Productos"],[14,98,K.crd,"Países"],[102,98,K.mu,"Plan de compensación"]].map(c=>card(c[0],c[1],84,48,K.bg)+R(c[0],c[1],84,26,c[2],8)+R(c[0],c[1]+18,84,8,c[2],0)+T(c[0]+6,c[1]+39,c[3].length>14?"Plan de comp.":c[3],6.2,K.brd,700)).join("")
+  +R(14,154,172,34,K.cr,8)+IM("whatsapp",22,161,20)+IM("telegram",46,161,20)+IM("farmasi",70,161,20)+T(98,178,"Canales y llamadas",6.4,K.brd,700)+HL(12,152,176,38,8)
+  +R(14,196,172,20,K.crl,6,' stroke="'+K.crd+'"')+T(24,209,"Hoy: llamada a las 20:00 h",6.4,K.brd,700),4),
+ compartir:()=>movil(
+  A(100,40,"TUS DATOS, EN ANÓNIMO",9.4,K.br,"middle")
+  +'<circle cx="100" cy="92" r="28" fill="'+K.cr+'"/>'+R(86,92,28,22,K.br,5)+'<path d="M91 92v-7a9 9 0 0 1 18 0v7" fill="none" stroke="'+K.br+'" stroke-width="4" stroke-linecap="round"/>'+'<circle cx="100" cy="102" r="3" fill="'+K.cr+'"/>'
+  +card(14,130,172,30,K.bg)+T(24,143,"Sin nombre ni usuario",6.8,K.brd,700)+T(24,153,"Sin tus estadísticas",6.2,K.mu,600)
+  +R(14,166,172,30,K.crl,8,' stroke="'+K.crd+'"')+T(24,179,"Lo apagas cuando quieras",6.8,K.brd,700)+T(24,189,"Más › Compartir datos",6.2,K.mu,600)+R(150,172,28,16,K.br,8)+'<circle cx="170" cy="180" r="6" fill="'+K.cr+'"/>',5)
+};
+// --- C33b: dibujos del gesto de instalar (SVG propio; sin logos de Apple ni Google dibujados a mano) ---
+const ICONO=(x,y,w)=>R(x,y,w,w,K.br,w*.24)+A(x+w/2,y+w*.64,"FAM",w*.36,K.cr,"middle");
+const PNL=(x,n)=>R(x,4,92,142,K.bg,12,' stroke="'+K.br+'" stroke-width="2"')+'<circle cx="'+(x+10)+'" cy="14" r="7" fill="'+K.br+'"/>'+T(x+10,16.6,n,7,K.cr,700,"middle");
+const FL=x=>'<path d="M'+x+' 74l5 5-5 5" fill="none" stroke="'+K.ac+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+const INIC=x=>{let g="";for(let r=0;r<4;r++)for(let c=0;c<3;c++){const X=x+13+c*25,Y=28+r*27;g+=(r===1&&c===1)?ICONO(X,Y,19)+T(X+9.5,Y+27,"Fam Studio",5,K.brd,700,"middle"):R(X,Y,19,19,K.crd,5)}return g+R(x+8,122,76,18,K.cr,9)+HL(x+9,50,76,38,6)};
+const MKI={
+ ios:()=>'<svg class="tm ti" viewBox="0 0 300 150" aria-hidden="true" focusable="false">'
+  +PNL(4,1)+R(14,30,72,40,K.cr,6)+LN(14,78,60)+LN(14,86,44)+R(6,104,88,40,K.crl,10,' stroke="'+K.crd+'"')
+  +'<path d="M20 124l-4 4 4 4M70 124l4 4-4 4" fill="none" stroke="'+K.mu+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<g transform="translate(40 114)"><path d="M10 14V2M5.500 6.500 10 2l4.500 4.500" fill="none" stroke="'+K.brd+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9H4.500a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H14" fill="none" stroke="'+K.brd+'" stroke-width="1.6" stroke-linecap="round"/></g>'
+  +R(14,142,0,0,K.br,0)+HL(32,108,36,32,16)+T(50,141,"Compartir",5,K.brd,700,"middle")
+  +FL(98)
+  +PNL(104,2)+R(108,30,84,112,K.cr,10)+R(138,34,24,3,K.crd,1.5)
+  +R(114,44,72,14,K.bg,5)+LN(120,50,36)+R(114,62,72,14,K.bg,5)+LN(120,68,28)
+  +R(114,80,72,20,K.bg,5)+'<g transform="translate(118 84)"><rect x="0" y="0" width="12" height="12" rx="3" fill="none" stroke="'+K.brd+'" stroke-width="1.5"/><path d="M6 3.500v5M3.500 6h5" stroke="'+K.brd+'" stroke-width="1.5" stroke-linecap="round"/></g>'
+  +T(134,88,"Añadir a pantalla",5.2,K.brd,700)+T(134,95,"de inicio",5.2,K.brd,700)+HL(112,78,76,24,6)
+  +R(114,106,72,14,K.bg,5)+LN(120,112,32)
+  +FL(198)
+  +PNL(204,3)+INIC(204)+'</svg>',
+ android:()=>'<svg class="tm ti" viewBox="0 0 300 150" aria-hidden="true" focusable="false">'
+  +PNL(4,1)+R(8,28,84,16,K.crl,8,' stroke="'+K.crd+'"')+R(14,32,52,8,K.bg,4)+LN(18,35.500,34)
+  +'<circle cx="82" cy="31" r="1.7" fill="'+K.brd+'"/><circle cx="82" cy="36" r="1.7" fill="'+K.brd+'"/><circle cx="82" cy="41" r="1.7" fill="'+K.brd+'"/>'+HL(70,26,24,20,10)
+  +R(14,54,72,36,K.cr,6)+LN(14,98,60)+LN(14,106,44)+LN(14,114,52)
+  +T(48,18,"Chrome",5.6,K.mu,700,"middle")
+  +FL(98)
+  +PNL(104,2)+R(112,32,76,100,K.bg,8,' stroke="'+K.crd+'" stroke-width="1.4"')
+  +LN(120,42,40)+LN(120,58,32)
+  +R(116,70,68,22,K.cr,5)+'<g transform="translate(120 74)"><rect x="2" y="0" width="9" height="14" rx="2" fill="none" stroke="'+K.brd+'" stroke-width="1.4"/><path d="M6.500 4v5M4.500 7.500l2 2 2-2" fill="none" stroke="'+K.brd+'" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>'
+  +T(138,79,"Instalar",5.2,K.brd,700)+T(138,86,"aplicación",5.2,K.brd,700)+HL(114,68,72,26,6)
+  +LN(120,104,36)+LN(120,118,28)
+  +FL(198)
+  +PNL(204,3)+INIC(204)+'</svg>',
+ ya:()=>'<svg class="tm ti" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><circle cx="150" cy="60" r="52" fill="'+K.cr+'"/>'+ICONO(120,30,60)+'<circle cx="190" cy="92" r="15" fill="'+K.br+'"/><path d="M182 92l6 6 11-12" fill="none" stroke="'+K.cr+'" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const lgs=a=>'<div class="bv-lgs">'+a.map(k=>{const u=lgU(k);return u?'<span class="bv-lg"><img src="'+u+'" alt="" aria-hidden="true"><small>'+({instagram:"Instagram",tiktok:"TikTok",muse:"Muse",chatgpt:"ChatGPT",claude:"Claude",whatsapp:"WhatsApp",telegram:"Telegram",farmasi:"Farmasi"}[k]||"")+'</small></span>':""}).join("")+'</div>';
+const PASOS_INS={
+ ios:["Abre Fam Studio en Safari.","Toca Compartir: el cuadrado con la flecha hacia arriba.","Elige «Añadir a pantalla de inicio».","Toca «Añadir». Ya la tienes con su icono."],
+ android:["Abre Fam Studio en Chrome.","Toca el menú: los tres puntos de arriba a la derecha.","Elige «Instalar aplicación» o «Añadir a la pantalla de inicio».","Confirma con «Instalar». Ya la tienes con su icono."]
+};
+let instP="";
+const platInst=()=>{if(instP)return instP;const k=plat();return k==="android"?"android":k.indexOf("ios")===0?"ios":"android"};
+function instCuerpo(){
+  const p=platInst(),k=plat();
+  if(k==="inst")return '<div class="bv-mock" role="img" aria-label="Dibujo: el icono de Fam Studio ya instalado">'+MKI.ya()+'</div>';
+  const chip=(v,t,lg)=>{const u=lgU(lg);return '<button type="button" class="chip'+(p===v?" on":"")+'" data-vis="plat" data-p="'+v+'" aria-pressed="'+(p===v)+'">'+(u?'<img src="'+u+'" alt="" aria-hidden="true">':"")+t+'</button>'};
+  const av=p==="ios"?'<p class="ti-av"><b>En iPhone hay que abrirla con Safari.</b> Con otro navegador, o desde WhatsApp o Instagram, no sale la opción.</p>':(k==="pc"?'<p class="ti-av">Fam Studio está pensada para el móvil: ábrela allí con este mismo enlace.</p>':"");
+  const btn=p==="android"&&bip()?'<button type="button" class="btn big ti-go" data-ins="go">Instalar Fam Studio</button>':"";
+  return '<div class="chips ti-tabs" role="group" aria-label="Tu móvil">'+chip("ios","iPhone","apple")+chip("android","Android","google")+'</div>'+av
+   +'<div class="bv-mock ti-mock" role="img" aria-label="Dibujo de los tres pasos en '+(p==="ios"?"iPhone":"Android")+'">'+MKI[p]()+'</div>'
+   +btn+'<ol class="ti-st">'+PASOS_INS[p].map((t,i)=>'<li><span>'+(i+1)+'</span>'+esc(t)+'</li>').join("")+'</ol>'
+   +'<button type="button" class="mini ti-ya" data-vis="yatengo">Ya la tengo instalada</button>';
+}
+function pintaInst(){const h=bv&&bv.querySelector("#bv_ins");if(h)h.innerHTML=instCuerpo()}
+function pantallas(){
+  const P=[
+   {m:"inicio",t:"Todo empieza en Inicio",x:"Arriba, tu perfil: tu bio y tu publicación de presentación. Debajo, lo de hoy en el equipo.",l:["instagram","tiktok"]},
+   {m:"muse",t:"Haz que Fam Studio te conozca",x:"Muse mira tu Instagram. Tú copias y pegas, y la app te propone lo que mejor te encaja.",l:["muse","chatgpt","claude"]},
+   {m:"bio",t:"Tu bio y tu presentación",x:"Te damos ideas, y si quieres más opciones se las pides a Muse con un toque.",l:["muse","instagram"]},
+   {m:"crear",t:"Elige de qué hablar",x:"Grupos con su icono y «Para ti esta semana». Tocas uno y te damos la frase.",l:["instagram","tiktok"]},
+   {m:"semana",t:"Tu semana, organizada",x:"Ponle hora, márcala como hecha y llévala a tu calendario.",l:[]},
+   {m:"ideas",t:"Guarda lo que te gusta",x:"Pega el enlace de un reel y úsalo cuando toque grabar.",l:["instagram","tiktok"]},
+   {m:"equipo",t:"Tu equipo, en un sitio",x:"Formaciones, productos, países y el plan de compensación. Y las llamadas de hoy.",l:["whatsapp","telegram","farmasi"]}
+  ];
+  try{if(typeof EQD!=="undefined"&&EQD.disponible())P.push({m:"compartir",t:"Lo que funciona, entre todas",x:"La app comparte datos anónimos de uso, sin nombre ni usuario. Lo apagas en Más.",l:[]})}catch(e){}
+  const inst=plat()==="inst";
+  P.push({m:"instalar",t:inst?"¡Ya la tienes instalada!":"Instálala como app",x:inst?"Estás usando Fam Studio como app. Ábrela siempre desde su icono.":INST.x,l:[]});
+  return P;
+}
+let PAG=pantallas();
 function plat(){
 try{if(typeof isStandalone==="function"&&isStandalone())return "inst"}catch(e){}
 const u=navigator.userAgent||"";
@@ -711,13 +843,15 @@ return "pc";
 }
 const bip=()=>window.__bip||null;
 let bv=null,previo=null,rev=false,ins=false;
-const pendiente=()=>!ls(KEY);
-const hayInstalar=()=>plat()!=="inst"&&(!rev||!ls(OK));
-const hosts=()=>bv?[...bv.querySelectorAll(".bv-p .esc-host")]:[];
+const pendiente=()=>!ls(KEY2);
+const abierto=()=>!!bv;
+const hayInstalar=()=>false; // C33b: instalar es la última pantalla del tutorial (PAG), ya no un paso aparte
 function html(){
+PAG=pantallas();
 return '<div class="bv-top"><span class="tt-n" id="tt_n" aria-hidden="true">1 / '+PAG.length+'</span><button type="button" class="bv-saltar" data-vis="saltar">Saltar</button></div>'
-+'<div class="bv-pasa" id="bv_pasa" tabindex="-1">'+PAG.map((p,i)=>'<section class="bv-p'+(i?'':' on')+'" aria-label="'+(i+1)+' de '+PAG.length+'"><h2>'+esc(p.t)+'</h2><p>'+esc(p.x)+'</p><div class="esc-host fit" data-esc="'+p.e+'"></div></section>').join("")+'</div>'
-+'<div class="bv-pie"><div class="bv-pts" aria-hidden="true">'+PAG.map((p,i)=>'<i'+(i?'':' class="on"')+'></i>').join("")+'</div><button type="button" class="btn big bv-sig" data-vis="sig">Siguiente</button></div>';
++'<div class="bv-bar" id="bv_bar" role="progressbar" aria-label="Progreso del tutorial" aria-valuemin="1" aria-valuemax="'+PAG.length+'" aria-valuenow="1"><i style="width:'+Math.round(100/PAG.length)+'%"></i></div>'
++'<div class="bv-pasa" id="bv_pasa" tabindex="-1">'+PAG.map((p,i)=>'<section class="bv-p'+(i?'':' on')+(p.m==="instalar"?' bv-pi':'')+'" aria-label="'+(i+1)+' de '+PAG.length+'"><h2>'+esc(p.t)+'</h2><p>'+esc(p.x)+'</p>'+(p.m==="instalar"?'<div class="bv-ins" id="bv_ins">'+instCuerpo()+'</div>':lgs(p.l)+'<div class="bv-mock" role="img" aria-label="Dibujo de la pantalla: '+esc(p.t)+'">'+MK[p.m]()+'</div>')+'</section>').join("")+'</div>'
++'<div class="bv-pie"><button type="button" class="btn big bv-sig" data-vis="sig">Siguiente</button></div>';
 }
 function abre(revisa){
 if(bv)return;
@@ -730,17 +864,17 @@ monta(0);
 try{bv.setAttribute("tabindex","-1");bv.focus({preventScroll:true})}catch(e){}
 }
 const idx=()=>{const p=bv&&bv.querySelector("#bv_pasa");return p?Math.round(p.scrollLeft/Math.max(1,p.clientWidth)):0};
-function monta(i){
-hosts().forEach((h,j)=>{
-if(Math.abs(j-i)<=1){if(!h.__e)ESC.montar(h,h.dataset.esc,{fit:true,play:j===i});else ESC.juega(h,j===i)}
-else if(h.__e)ESC.limpia(h);
-});
+// los logos llegan con img.enc (en el primer arranque, un momento después de abrir): se pintan en cuanto están
+function logos(){
+if(!bv||ins)return;
+bv.querySelectorAll(".bv-p").forEach((x,i)=>{const p=PAG[i];if(!p)return;if(p.m==="instalar"){pintaInst();return}const l=x.querySelector(".bv-lgs"),m=x.querySelector(".bv-mock");if(l)l.outerHTML=lgs(p.l);if(m)m.innerHTML=MK[p.m]()});
 }
+function monta(i){} // C33: las pantallas son dibujos fijos (SVG); solo el paso de instalar lleva una escena animada
 function marca(){
 if(!bv||ins)return;const i=idx();
-bv.querySelectorAll(".bv-pts i").forEach((x,k)=>x.classList.toggle("on",k===i));
 bv.querySelectorAll(".bv-p").forEach((x,k)=>x.classList.toggle("on",k===i));
 const n=bv.querySelector("#tt_n");if(n)n.textContent=(i+1)+" / "+PAG.length;
+const br=bv.querySelector("#bv_bar");if(br){br.setAttribute("aria-valuenow",String(i+1));const f=br.querySelector("i");if(f)f.style.width=Math.round((i+1)*100/PAG.length)+"%"}
 const b=bv.querySelector(".bv-sig");b.textContent=i>=PAG.length-1&&!hayInstalar()?"Empezar":"Siguiente";
 monta(i);
 }
@@ -749,36 +883,16 @@ const p=bv.querySelector("#bv_pasa"),i=idx();
 if(i>=PAG.length-1){despues();return}
 p.scrollTo({left:(i+1)*p.clientWidth,behavior:VIS.reducido()?"auto":"smooth"});if(VIS.reducido())marca();
 }
-function despues(){if(hayInstalar())instala();else cierra()}
-function insHtml(p){
-const b=bip(),av=p==="ios-otro"?'<p class="tt-av">Estás en un navegador que no es Safari. Si no te sale «Añadir a pantalla de inicio», abre este mismo enlace en Safari.</p>':"";
-const btn=(c,t,a)=>'<button type="button" class="'+c+'" '+a+'>'+t+'</button>';
-const ya=btn("btn big","Ya la tengo",'data-vis="fin" data-ya="1"')+btn("btn ghost","Ahora no",'data-vis="fin"');
-if(p==="pc")return '<div class="tt-ins"><h2>Mejor en el móvil</h2><p>Fam Studio está pensada para el móvil: ábrela allí con este mismo enlace.</p></div><div class="tt-bt">'+btn("btn big","Seguir",'data-vis="fin"')+'</div>';
-if(p==="android"&&b)return '<div class="tt-ins"><h2>Instálala como una app</h2><p>Se abre con su icono y a pantalla completa, sin buscarla en el navegador.</p><div class="esc-host fit" data-esc="android"></div></div><div class="tt-bt">'+btn("btn big","Instalar Fam Studio",'data-ins="go"')+btn("btn ghost","Ya la tengo",'data-vis="fin" data-ya="1"')+btn("btn ghost","Ahora no",'data-vis="fin"')+'</div>';
-const a=p==="android";
-return '<div class="tt-ins"><h2>'+(a?"Instálala en tu móvil":"Déjala en tu pantalla de inicio")+'</h2><p>'+(a?"Así se abre con su icono, como cualquier app. Son tres toques.":"Cuatro toques y la tienes con su icono, como cualquier app.")+'</p>'+av+'<div class="esc-host fit" data-esc="'+(a?"android":"ios")+'"></div></div><div class="tt-bt">'+ya+'</div>';
-}
-function instala(){
-if(!bv)return;
-ins=true;const p=plat();
-bv.setAttribute("aria-label","Instalar Fam Studio");
-hosts().forEach(h=>ESC.limpia(h));
-bv.innerHTML=insHtml(p);
-const h=bv.querySelector(".esc-host[data-esc]");
-if(h)ESC.montar(h,h.dataset.esc,{fit:true});
-try{bv.focus({preventScroll:true})}catch(e){}
-}
+function despues(){cierra()}
 function cierra(){
 if(!bv)return;
-const primera=!ls(KEY);
-ls(KEY,1);if(!ls("fs_ini"))ls("fs_ini",Date.now());
-bv.querySelectorAll(".esc-host").forEach(h=>ESC.destruir(h));
+const primera=!ls(KEY2);
+ls(KEY,1);ls(KEY2,1);if(!ls("fs_ini"))ls("fs_ini",Date.now());
 const x=bv;bv=null;ins=false;document.documentElement.classList.remove("bv-on");
 if(VIS.reducido()){x.remove()}else{x.classList.add("bv-out");setTimeout(()=>x.remove(),220)}
 try{if(previo&&previo.focus&&document.contains(previo))previo.focus({preventScroll:true})}catch(e){}
 if(primera&&typeof S!=="undefined"&&S.tab!=="home"&&typeof go==="function")go("home");else if(typeof render==="function")render(true);
-if(primera&&!rev&&typeof MUSE!=="undefined"&&MUSE.pendiente())setTimeout(()=>MUSE.bienvenida(0),260); // C29: tras el tutorial, «Haz que Fam Studio te conozca» (Ahora no no vuelve a salir sola)
+if(!rev&&typeof SEC!=="undefined")setTimeout(SEC.avanza,260); // C33: lo siguiente, de uno en uno: aviso de datos anónimos, bienvenida de Muse y «Hemos ordenado la app»
 }
 function lanza(){
 const e=bip();if(!e||typeof e.prompt!=="function")return;
@@ -787,18 +901,19 @@ e.prompt();
 Promise.resolve(e.userChoice).then(r=>{
 window.__bip=null;
 if(r&&r.outcome==="accepted"){ls(OK,1);if(typeof toast==="function")toast("Fam Studio instalada");if(bv)cierra();else if(typeof render==="function")render(true)}
-else if(bv&&ins)instala();else if(typeof render==="function")render(true);
+else if(bv)pintaInst();else if(typeof render==="function")render(true);
 }).catch(()=>{});
 }catch(x){}
 }
-window.addEventListener("fs-bip",()=>{if(bv&&ins&&plat()==="android")instala();else if(!bv&&typeof S!=="undefined"&&S.tab==="instalar"&&typeof render==="function")render(true)});
+window.addEventListener("fs-bip",()=>{if(bv&&plat()==="android")pintaInst();else if(!bv&&typeof S!=="undefined"&&S.tab==="instalar"&&typeof render==="function")render(true)});
 document.addEventListener("click",e=>{
 const b=e.target.closest&&e.target.closest("button");if(!b)return;
 if(b.dataset.ins==="go"){lanza();return}
 switch(b.dataset.vis){
 case "saltar":despues();break;
 case "sig":sig();break;
-case "fin":if(b.dataset.ya)ls(OK,1);cierra();break;
+case "yatengo":ls(OK,1);cierra();break;
+case "plat":instP=b.dataset.p==="ios"?"ios":"android";pintaInst();break;
 case "bienv":abre(true);break;
 }
 });
@@ -808,7 +923,24 @@ if(e.key==="Escape")cierra();
 else if(e.key==="ArrowRight"&&!ins)sig();
 else if(e.key==="Tab"){const f=[...bv.querySelectorAll("button,.esc-host[tabindex]")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
 });
-return {plat,pendiente,abre,cierra,bip,PAG};
+return {INST,plat,pendiente,abierto,logos,abre,cierra,bip,get PAG(){return PAG}};
+})();
+// ----- C33 · lo que sale después del tutorial, de uno en uno (sin amontonarse) -----
+// Orden de la primera apertura: tutorial completo -> aviso de datos anónimos (solo si está activo) -> bienvenida de Muse (solo a quien llega nueva) -> «Hemos ordenado la app» (solo a quien ya usaba la app).
+// «ocupada» mantiene escondido «Hemos ordenado la app» y el aviso de datos hasta que les toca.
+const SEC=(function(){
+let act=false,aviso=false,muse=false,nueva=false;
+function inicia(){act=true;nueva=!ls("fs_tut")}   // nueva = ni siquiera había visto el tutorial antiguo
+function ocupada(){return act}
+function avanza(){
+  if(TUT.abierto())return;
+  try{if(typeof MUSE!=="undefined"&&MUSE.cierraOvSec())return}catch(e){}
+  try{if(typeof EQD!=="undefined"&&EQD.avisoAbierto())return}catch(e){}
+  if(!aviso){aviso=true;try{if(typeof EQD!=="undefined"&&EQD.disponible()&&!EQD.st().vio){EQD.avisoSiToca(true);return}}catch(e){}}
+  if(act&&nueva&&!muse){muse=true;try{if(typeof MUSE!=="undefined"&&MUSE.pendiente()){MUSE.bienvenida(0);return}}catch(e){}}
+  if(act){act=false;if(typeof render==="function")render(true)}
+}
+return {inicia,ocupada,avanza};
 })();
 
 // ===== estado =====
@@ -845,10 +977,10 @@ function viewAyuda(){
   h+=D("Lo que te funciona",E("funciona")+'<p>Está en Semana, al final, en «¿Cómo voy?», junto a Mis números. Lo apuntas tú, en dos toques. Cuando marcas una publicación como publicada en Semana, al día siguiente Inicio te pregunta «¿Cuántas personas te escribieron?»: Ninguna, 1 o 2, 3 a 5, Más de 5 o No lo sé.</p><p>Cuando tienes seis publicaciones apuntadas, la app compara lo que has publicado al menos dos veces y te dice qué te trae más mensajes: según para qué publicas, el formato, tus mejores ganchos y tus mejores temas. Solo cuenta lo que tú apuntas y se guarda en tu móvil. En Inicio también puedes fijar cuántas publicaciones quieres hacer cada semana.</p>'+G("funciona","Ir a Lo que te funciona"));
   h+=D("Recursos",E("recursos")+'<p>Es donde está todo lo que mandas por privado. Arriba escribes la palabra en «¿Te han escrito una palabra?» y, debajo, eliges entre tres listas y una pantalla propia:</p><ul><li><b>Guías:</b> con su mensaje, su guía, su tarjeta y su seguimiento. Eliges Clientas o Proyecto y, debajo, un tema (Piel, Maquillaje, Nutrición, Dudas antes de empezar…) o «Todas». Las buscas por título, palabra, tema o para quién es; al buscar se miran todos los temas.</li><li><b>Mini guías de situaciones:</b> cada situación de Crear trae su mini guía, y aquí están todas, ordenadas por grupos que se abren al tocarlos. Abres una, copias el mensaje, guardas o compartes el PDF, o pulsas «Abrir esta situación en Crear».</li><li><b>Mensajes del día a día:</b> dar las gracias, reactivar a alguien, responder a «me lo pienso»…</li><li><b>Qué contestar cuando te dicen…:</b> alguien te pone una pega («es caro», «no tengo tiempo», «me da vergüenza salir en redes»). Eliges Clientas o Proyecto, escribes lo que te ha dicho o buscas por temas, y abres la pega: tienes tres respuestas para copiar, lo que no conviene decir, el siguiente paso y otras parecidas. También entras desde Inicio y desde cada contacto de Mis contactos («Me ha puesto una pega»).</li></ul><p>Debajo del buscador tienes también <b>Mis contactos</b>.</p><p>Cada mensaje tiene su botón para copiarlo. Lo que prepara tu equipo sale con la etiqueta «Del equipo».</p>'+G("recursos","Ir a Recursos"));
   h+=D("Qué contestar cuando te dicen…",'<p>Cuando alguien te pone una pega («es caro», «no tengo tiempo», «me da vergüenza salir en redes»), aquí tienes qué responder. Está en Recursos, y también en Inicio (abajo del todo) y en cada contacto de Mis contactos («Me ha puesto una pega»).</p><ol class="steps"><li><b>Elige el camino:</b> Clientas o Proyecto. La app recuerda el último que usaste.</li><li><b>Escribe lo que te ha dicho</b> en el buscador, aunque sea con otras palabras o con alguna falta: te sale lo más parecido. O abre un tema y elige la pega de la lista.</li><li><b>Lee lo que hay detrás</b> y elige una de las tres respuestas (corta, con mi ejemplo o con una pregunta). «Copiar respuesta» la copia entera: cámbiale las palabras para que suene a ti.</li><li><b>Mira «No digas»</b> y «Si cae bien, el siguiente paso».</li><li><b>Apúntalo:</b> «Apuntar a quién se lo he contestado» lo guarda en Mis contactos con la pega que era, sin teléfonos. Abajo tienes otras pegas parecidas.</li></ol><p class="note">Son mensajes para contestar a quien ya te ha escrito.</p>'+G("objeciones","Ir a Qué contestar cuando te dicen…"));
-  h+=D("Equipo",'<p>Es solo para el equipo. Dentro tienes:</p><ul><li><b>Tus primeros siete días en el equipo:</b> la lista de tareas de tus siete primeros días repartiendo Farmasi, con casillas para marcar.</li><li><b>Calendario del equipo</b> (las formaciones de lunes a viernes a las 20:00, hora de España), <b>Formaciones</b>, <b>Guías y plantillas</b>, <b>Herramientas y canales</b>, <b>Países y kits</b>, <b>Términos</b>, <b>Cómo presentar</b>, <b>Vender y recomendar</b> y <b>Normas y organización</b>.</li><li><b>Mi proyecto</b> y <b>Mi Beauty Party</b>, que tienen su propio apartado más abajo.</li><li>Más herramientas: Prospectar, Reto 21 días, Morning Glow y Complementos y embarazo.</li></ul>'+G("equipo","Ir a Equipo"));
+  h+=D("Equipo",'<p>Es solo para el equipo. Dentro tienes:</p><ul><li><b>Tus primeros siete días en el equipo:</b> la lista de tareas de tus siete primeros días repartiendo Farmasi, con casillas para marcar.</li><li><b>Calendario del equipo</b> (las formaciones de lunes a viernes a las 20:00, hora de España), <b>Formaciones</b>, <b>Guías y plantillas</b>, <b>Herramientas y canales</b>, <b>Países y kits</b>, <b>Términos</b>, <b>Cómo presentar</b>, <b>Vender y recomendar</b> y <b>Normas y organización</b>.</li><li><b>Plan de compensación</b> y <b>Mi Beauty Party</b>, que tienen su propio apartado más abajo.</li><li>Más herramientas: Prospectar, Reto 21 días, Morning Glow y Complementos y embarazo.</li></ul>'+G("equipo","Ir a Equipo"));
   h+=D("TikTok LIVE",'<p>Un directo sirve para que te conozcan de verdad: te ven, te oyen y te preguntan en el momento. Está en el Inicio de TikTok, en «Directos» (cambia el interruptor Instagram | TikTok de arriba).</p><ol class="steps"><li><b>Elige para qué es:</b> «Directo para clientas» o «Directo para el proyecto». Debajo ves el objetivo y qué pides al final.</li><li><b>Abre un guion.</b> Cada uno dice qué necesitas, cuánto dura y, minuto a minuto, lo que haces y lo que dices. «Copiar lo que dices» copia solo esa parte.</li><li><b>Pulsa «Seguirlo en directo»</b> y lo lees a pantalla grande, bloque a bloque, con un reloj: «Empiezo» lo arranca, «Siguiente» y «Anterior» cambian de bloque y «Salir» te devuelve al guion.</li><li><b>Antes y después:</b> los plegables de abajo traen qué comprobar antes de darle a emitir, los requisitos de TikTok, qué hacer si pasa algo, lo que no se dice en un directo y una lista para marcar al terminar.</li></ol>'+G("tt_live","Ir a TikTok LIVE"));
   h+=D("Mi Beauty Party",'<p>Una Beauty Party es un rato con amigas en el que se prueban productos. Está en Equipo. Con «Preparar la mía» contestas cinco preguntas cortas: cuándo, dónde y cuántas sois, cuánto tiempo, qué tipo de tarde y qué productos tienes a mano.</p><ol class="steps"><li><b>La tarde:</b> te sale por orden y con los minutos justos, solo con paradas de tus productos, con lo que haces y lo que dices en cada una.</li><li><b>Tareas, Material e Invitaciones:</b> casillas para ir marcando lo que haces antes y durante, lo que tienes que tener a mano y los mensajes para invitar y recordar.</li><li><b>Después y Guía en PDF:</b> mensajes de después para cada tipo de invitada y tu guía de la tarde en varias páginas, para guardar o mandar.</li><li><b>«Seguirla en directo»</b> la lee a pantalla grande minuto a minuto. Con «Cambiar mis respuestas» la ajustas y con «Empezar otra» guardas varias.</li></ol><p class="note">Las tareas llevan fechas reales si pones el día, y «Añadir a mi calendario» las pasa al calendario del móvil.</p>'+G("eq_beauty","Ir a Mi Beauty Party"));
-  h+=D("Mi proyecto",'<p>Es el plan del equipo explicado con cifras, tablas y ejemplos. Está en Equipo y es información interna para entenderlo tú: no es para publicarla ni para mandarla tal cual.</p><ul><li>Arriba tienes un índice para ir directa a cada parte.</li><li>Las cifras llevan siempre su unidad y las tablas se pueden deslizar de lado.</li><li>Al final hay un glosario con las palabras que no entiendas.</li></ul>'+G("negocio","Ir a Mi proyecto"));
+  h+=D("Plan de compensación",'<p>Es el plan del equipo explicado con cifras, tablas y ejemplos. Está en Equipo y es información interna para entenderlo tú: no es para publicarla ni para mandarla tal cual.</p><ul><li>Arriba tienes un índice para ir directa a cada parte.</li><li>Las cifras llevan siempre su unidad y las tablas se pueden deslizar de lado.</li><li>Al final hay un glosario con las palabras que no entiendas.</li></ul>'+G("negocio","Ir a Plan de compensación"));
   h+=D("Copia de seguridad: por qué todo vive en tu móvil",'<p>Fam Studio no tiene cuentas ni guarda nada tuyo fuera de tu móvil: tu semana, tu bio, tus contactos, lo que te funciona, tus guiones guardados, tu perfil y tu enlace de vídeo se quedan aquí. Nadie más los ve.</p><p>La otra cara es que, si cambias de móvil, borras los datos del navegador o desinstalas la app, se pierden. Por eso existe la copia de seguridad:</p><ol class="steps"><li>Ve a Más › Mi cuenta › Copia de seguridad.</li><li>Pulsa «Guardar una copia» y envíatela por correo o WhatsApp.</li><li>En el móvil nuevo, abre Fam Studio y pulsa «Recuperar una copia» con ese archivo. Sustituye lo que haya en ese móvil.</li></ol><p class="note">En iPhone, la app instalada guarda sus datos aparte de Safari: haz antes la copia y recupérala dentro de la app. Inicio te recuerda guardar una copia de vez en cuando.</p>'+G("","Ir a la copia de seguridad","bkgo"));
   h+=D("Tenerla como una app en el móvil",E(TUT.plat().indexOf("ios")===0?"ios":"android")+'<p><b>iPhone (Safari):</b> toca el botón de compartir (el cuadrado con la flecha hacia arriba) y busca «Añadir a pantalla de inicio».</p><p><b>Android (Chrome):</b> toca los tres puntos de arriba y busca «Instalar aplicación» o «Añadir a la pantalla de inicio».</p><p>Tienes los pasos completos, con los iconos, en Más › Instalar en el móvil.</p>'+G("instalar","Ver cómo instalarla"));
   h+=D("La barra de abajo: dónde está cada cosa",'<dl class="gl">'
@@ -2246,7 +2378,7 @@ document.addEventListener("click",e=>{
   if(d.mgshare){mgCompartePdf(b);return}
 });
 
-// ===== Fam Studio · Mi proyecto (el plan de compensación, solo para el equipo) =====
+// ===== Fam Studio · Plan de compensación (el plan de compensación, solo para el equipo) =====
 // Contenido: DB.negocio (content/negocio.json). Cada sección trae sus datos ya ordenados (claves, tablas, escalera, ejemplos, fichas)
 // y aquí solo se pintan: ningún valor se calcula ni se redondea. El original en texto seguido está en content/_antes/negocio.json.
 const NEG_IMG=/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
@@ -2322,7 +2454,7 @@ function ngSeccion(s,i,N){
 }
 function viewNegocio(){
   const N=DB.negocio||{secciones:[],glosario:[]};
-  let h='<section class="panel ng-top"><span class="rbadge">Solo para el equipo</span><h2>Mi proyecto</h2>'
+  let h='<section class="panel ng-top"><span class="rbadge">Solo para el equipo</span><h2>Plan de compensación</h2>'
     +'<p class="ng-int">Información interna del equipo. Para entender el plan, no para publicarla.</p>'
     +'<p class="lead">'+esc(N.intro||"")+'</p></section>';
   h+='<section class="panel ng-ix"><h3>Qué quieres ver</h3><div class="ng-ixg">'+(N.secciones||[]).map(s=>'<button type="button" class="ng-ixb" data-ng="'+esc(s.id)+'">'+esc(s.titulo)+'</button>').join("")+'<button type="button" class="ng-ixb" data-ng="glosario">Glosario</button></div></section>';
@@ -2748,7 +2880,7 @@ function preCards(){
 }
 function preBlock(){
   const P=DB.presentacion,F=P.fijos;
-  return '<section class="panel pr-panel" id="pr_blk"><h3>Tu publicación de presentación</h3><p class="lead">'+esc(F.explica[0])+'</p><p class="mut">'+esc(F.explica[1])+'</p><div id="pr_out">'+preCards()+'</div></section>'
+  return '<section class="panel pr-panel" id="pr_blk"><h3>Tu publicación de presentación</h3><p class="lead">'+esc(F.explica[0])+'</p><p class="mut">'+esc(F.explica[1])+'</p><div id="pr_out">'+preCards()+'</div>'+(typeof MUSE!=="undefined"?MUSE.botonPres():"")+'</section>'
    +'<details class="rdet"><summary>Cómo se publica y se fija</summary><div class="rdb"><ol class="rres">'+F.pasos.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><p class="mut">'+esc(F.consejo)+'</p></div></details>';
 }
 function bioBlocks(){
@@ -2899,6 +3031,7 @@ function viewPerfilIG(){
   let h="";
   if(PIG.ok)h+='<div id="bio_okbox">'+bioChosen()+'</div>';
   else h+='<section class="panel"><h2>Tu bio de Instagram</h2><p class="lead">Tu bio es lo primero que lee quien llega por un reel. Tiene que decir quién eres, de qué hablas y qué hacer ahora, en 150 caracteres.</p></section>';
+  if(typeof MUSE!=="undefined")h+=MUSE.botonBio(); // C33: «Más opciones con Muse»
   h+='<section class="panel bio-rv" id="bio_rv">'+bioRevHtml()+'</section>';
   if(!PIG.ok||PIG.edit)h+=bioForm();
   setTimeout(bioPos,0); // la maqueta que se estaba viendo vuelve a su sitio
@@ -3412,7 +3545,7 @@ function viewEqTerminos(){
     +'<h4 class="rsub">Colores de línea</h4><ul class="eqcolores">'+(T.colores||[]).map(c=>'<li><span class="eqdot" style="background:'+(/^#[0-9a-f]{6}$/i.test(c.hex)?c.hex:"#999")+'"></span>'+esc(c.t)+'</li>').join("")+'</ul><p class="note">'+esc(T.colores_nota||"")+'</p>');
   h+=eqPanel("Tus cifras",dl(T.bloque2));
   if(T.pv)h+=eqPanel(T.pv.t,eqP(T.pv.d)+eqShot(T.pv.shot,"pv"));
-  h+='<p class="note center"><button type="button" class="linkb" data-tab="negocio">Más términos en el glosario de «Mi proyecto»</button></p>';
+  h+='<p class="note center"><button type="button" class="linkb" data-tab="negocio">Más términos en el glosario de «Plan de compensación»</button></p>';
   return h;
 }
 
@@ -4345,7 +4478,7 @@ function viewForm(c){
    +'<div class="c2temas'+(c.q?' off':'')+'">'+[["hoy",0]].concat(T).map(x=>'<button type="button" class="'+(c.w===x[0]?"on":"")+(x[0]==="hoy"?" hoy":"")+'" data-c2k="w" data-c2v="'+esc(x[0])+'">'+esc(temaNom(x[0]))+(x[1]?' <small>'+x[1]+'</small>':'')+'</button>').join("")+'</div>'
    +'<div id="c2sits">'+sitsHtml(c)+'</div></section>';
   h+='<div class="c2fix c2ver" role="group" aria-label="Ver el guion"'+(PK[c.s]?'':' hidden')+'><button type="button" class="c2go" data-c2k="ver">Ver mi guion</button></div>';
-  return dol?cabCrear(c)+'<section class="c2step c4via">'+viaCards(c)+'</section>'+DOL.entrada(h,c.v):h;
+  return dol?cabCrear(c)+(typeof MUSE!=="undefined"?MUSE.topCrear():"")+'<section class="c2step c4via">'+viaCards(c)+'</section>'+DOL.entrada(h,c.v):h;
 }
 // ---------- vista: resultado ----------
 // «fa» son los atributos de la foto de ejemplo de esa pieza (FOTOS.attrs(situación, hueco)): la vista previa se pinta sobre esa foto
@@ -4787,20 +4920,48 @@ function fuente(v){
   }
   return CACHE[v]={G,E};
 }
+// C33: cada grupo lleva su icono (SVG propio, trazo fino) y su color según la vía; «De estos días» va en tarjetas
+const GI_D={
+ sol:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+ luna:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ gota:'<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>',
+ labios:'<path d="M3 12c3-4 6-4 9-2 3-2 6-2 9 2-3 5-6 6-9 6s-6-1-9-6z"/><path d="M3 12h18"/>',
+ pelo:'<path d="M6 4c4 2 4 6 0 8s-4 6 0 8M12 4c4 2 4 6 0 8s-4 6 0 8M18 4c4 2 4 6 0 8"/>',
+ regalo:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-3 0-5-1-5-3s3-3 5 3c2-6 5-5 5-3s-2 3-5 3"/>',
+ duda:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5"/><path d="M12 14.6v.1"/>',
+ hoja:'<path d="M5 19C5 9 11 5 20 4c0 9-4 15-13 15"/><path d="M5 19c3-5 6-8 10-10"/>',
+ rayo:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',
+ ciclo:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.2-2.2A5.5 5.5 0 0 0 6.5 12"/><path d="M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.2 2.2A5.5 5.5 0 0 0 17.5 12"/>',
+ brillo:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>',
+ estrella:'<path d="m12 3 2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ calendario:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ reloj:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+ corazon:'<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',
+ paso:'<path d="M5 18h5v-5h5V8h4"/><path d="m16 5 3 3-3 3"/>',
+ movil:'<rect x="7" y="3" width="10" height="18" rx="3"/><path d="M11 18h2"/>',
+ gente:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3.4 2.7-5 5.5-5s4.900 1.600 5.500 5M15 14.300c2.600-.4 4.700.800 5.500 4"/>',
+ burbuja:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>'
+};
+const GI_K=[[/dia a dia/,"sol"],[/mananas|noches/,"luna"],[/piel|cuerpo/,"gota"],[/maquill/,"labios"],[/\bpelo/,"pelo"],[/perfum|regalo/,"regalo"],[/dudas/,"duda"],[/deporte/,"rayo"],[/nutric|receta|mezcla/,"hoja"],[/estacion|rutina/,"ciclo"],[/fiesta|celebr/,"brillo"],[/navidad|fin de ano/,"estrella"],[/reto|taller|beauty/,"calendario"],[/mi tiempo/,"reloj"],[/yo y lo mio/,"corazon"],[/miedo|empezar/,"paso"],[/redes/,"movil"],[/sola|acompan/,"gente"]];
+function grIcono(g){
+  const n=sn(g);let k="burbuja";for(let i=0;i<GI_K.length;i++){if(GI_K[i][0].test(n)){k=GI_K[i][1];break}}
+  return '<svg class="c4gi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+GI_D[k]+'</svg>';
+}
 function gruposHtml(v,q){
   const F=fuente(v),qq=sn(q).trim().split(/\s+/).filter(Boolean),ok=e=>qq.every(w=>e.q.indexOf(w)>=0);
+  const vc=v==="clientas"?"c4vc":"c4vp";
   const btn=e=>'<button type="button" class="c2sit c4d" data-c4="pick" data-c4v="'+esc(e.id)+'">'+esc(e.t)+'</button>';
-  const grp=(g,X,cls)=>'<details class="c2gd c4gr'+(cls||"")+'"'+(g===ST.gab?' data-gab="1"':"")+(qq.length||g===ST.gab?" open":"")+'><summary>'+esc(g)+' <span>'+X.length+'</span></summary>'+X.map(btn).join("")+'</details>';
+  const tj=e=>'<button type="button" class="c2sit c4d c4tj" data-c4="pick" data-c4v="'+esc(e.id)+'"><small>'+esc(e.g)+'</small><b>'+esc(e.t)+'</b></button>';
+  const grp=(g,X,cls,card)=>'<details class="c2gd c4gr '+vc+(cls||"")+'"'+(g===ST.gab?' data-gab="1"':"")+(qq.length||g===ST.gab?" open":"")+'><summary>'+grIcono(g)+'<span class="c4gn">'+esc(g)+'</span> <span>'+X.length+'</span></summary>'+(card?'<div class="c4tjs">'+X.map(tj).join("")+'</div>':X.map(btn).join(""))+'</details>';
   let h="";
   const hoy=F.E.filter(e=>e.hoy&&ok(e));
-  if(hoy.length)h+=grp("De estos días",hoy," c4hoy");
+  if(hoy.length)h+=grp("De estos días",hoy," c4hoy",true);
   F.G.forEach(g=>{const X=F.E.filter(e=>e.g===g&&ok(e));if(X.length)h+=grp(g,X)});
   return h||'<p class="c2ex c4nada">Nada con esa palabra. Prueba con otra más corta: piel, tiempo, regalo…</p>';
 }
 function entrada(resto,v){
   v=v==="clientas"?"clientas":"proyecto";
   const h='<section class="panel c4in"><h2>¿De qué quieres hablar hoy?</h2><p class="lead">Elige algo que le pase a quien te ve. Te doy la frase.</p>'
-   +(typeof MUSE!=="undefined"?MUSE.paraTiHtml():"")
    +'<input id="c4q" class="c2q c4q" type="search" placeholder="Busca: piel, tiempo, regalo…" aria-label="Busca de qué hablar" value="'+esc(ST.q)+'" autocomplete="off">'
    +'<button type="button" class="btn big c4sor" data-c4="rnd">Sorpréndeme</button>'
    +'<div id="c4gl">'+gruposHtml(v,ST.q)+'</div></section>';
@@ -5277,7 +5438,7 @@ async function e2Compartir(uri,name){
 const E2_IMGSEC={eq_semana:"primera_semana",eq_calendario:"calendario",eq_formaciones:"formaciones",eq_guias:"guias",eq_herramientas:"herramientas",eq_normas:"normas",eq_organizacion:"normas",eq_paises:"paises",eq_presentar:"presentar",eq_terminos:"terminos",eq_ventas:"ventas"};
 function e2Card(tab,title,sub,ic,opts){
   opts=opts||{};
-  const sec=E2_IMGSEC[tab]?eqSec(E2_IMGSEC[tab]):null,im=sec&&eqImgOk(sec.img);
+  const sec=E2_IMGSEC[tab]?eqSec(E2_IMGSEC[tab]):null,TJ=EQ().tarjetas||{},im=eqImgOk(TJ[opts.key||tab])||(sec&&eqImgOk(sec.img));
   const LG=opts.logo&&!im?(DB.logos||{})[opts.logo]:null,lg=typeof LG==="string"&&E2_LOGO.test(LG);
   const head='<span class="eqkh'+(im?"":" ic")+(lg?" lg":"")+'">'+(im?'<img alt="" src="'+esc(im)+'">':lg?'<img class="eqlg" alt="" src="'+esc(LG)+'">':e2Svg(ic||"star"))+'</span>';
   const body='<span class="eqks"><b>'+esc(title)+'</b><small>'+esc(sub||"")+'</small></span>';
@@ -5286,7 +5447,7 @@ function e2Card(tab,title,sub,ic,opts){
 }
 
 // ----- llamadas especiales, formaciones y guías que se editan aparte (DB.contenido_equipo) -----
-const CE_KINDS=["llamadas","formaciones","guias"];
+const CE_KINDS=["llamadas","formaciones","guias","despertador"];
 function ceData(){
   const c=DB.contenido_equipo;const o={};
   CE_KINDS.forEach(k=>{o[k]=c&&typeof c==="object"&&Array.isArray(c[k])?c[k].map(x=>ceClean(k,x)).filter(Boolean):[]});
@@ -5296,6 +5457,14 @@ function ceClean(kind,r){
   if(!r||typeof r!=="object"||Array.isArray(r))return null;
   const s=(x,n)=>typeof x==="string"?x.slice(0,n).trim():"";
   const id=s(r.id,40);if(!/^[A-Za-z0-9_-]{3,40}$/.test(id))return null;
+  if(kind==="despertador"){ // C33: carteles del Despertador: imagen + (fecha o día de la semana) + título opcional
+    const fe=s(r.fecha,10),dw=r.dow===""||r.dow==null?"":+r.dow;
+    const okF=/^\d{4}-\d{2}-\d{2}$/.test(fe),okD=Number.isInteger(dw)&&dw>=0&&dw<=6;
+    if(!okF&&!okD)return null;
+    const cartel=typeof r.cartel==="string"&&r.cartel.length<=700000&&NEG_IMG.test(r.cartel)?r.cartel:"";
+    if(!cartel)return null;
+    return {id,titulo:s(r.titulo,120),fecha:okF?fe:"",dow:okF?"":dw,cartel};
+  }
   const titulo=s(r.titulo,120);if(!titulo)return null;
   const u=r.enlace?linkOk(r.enlace):"";
   if(kind==="llamadas"){
@@ -5322,6 +5491,37 @@ function ceFechaTxt(f){
 }
 const ceCopiaTxt=c=>c.titulo+"\n"+ceFechaTxt(c.fecha)+(c.enlace?"\n"+c.enlace:"");
 
+// ----- C33: carteles del Despertador (los sube la admin) y «Hoy en el equipo» -----
+const ceDespHoy=()=>{const k=ceDia(new Date()),w=new Date().getDay();return ceData().despertador.filter(d=>d.fecha?d.fecha===k:d.dow===w)};
+const ceDespProx=()=>{ // los de los próximos 6 días (para la pantalla de Agenda)
+  const o=[];for(let i=1;i<=6;i++){const d=new Date();d.setDate(d.getDate()+i);const k=ceDia(d),w=d.getDay();ceData().despertador.forEach(x=>{if(x.fecha?x.fecha===k:x.dow===w)o.push({x,d,k})})}
+  return o;
+};
+const ceDespNom=(x,d)=>CE_DOW[(d||new Date()).getDay()].charAt(0).toUpperCase()+CE_DOW[(d||new Date()).getDay()].slice(1)+" "+(d||new Date()).getDate();
+function e2DespCartel(x,d,cls){
+  const nm="despertador-"+ceDia(d||new Date());
+  return '<button type="button" class="eqcall eqdesp'+(cls||"")+'" data-e2big="'+e2ShareKey(x.cartel,nm)+'" aria-label="Ver el cartel del Despertador más grande"><img alt="" src="'+esc(x.cartel)+'"><span class="eqcallt"><small>El Despertador · '+esc(ceDespNom(x,d))+'</small><b>'+esc(x.titulo||"Cartel de hoy")+'</b><small>Cada día a las 10:00 h (España)</small></span></button>';
+}
+function e2DespHtml(){
+  const L=ceDespHoy();if(!L.length)return "";
+  return '<div class="eqcalls">'+L.map(x=>e2DespCartel(x)).join("")+'</div>';
+}
+// una llamada especial en miniatura: al tocarla se ve el cartel en grande, con «Guardar o compartir»
+function e2LlamMini(c){
+  const nm="llamada-"+c.fecha.slice(0,10),img=c.cartel?'<img alt="" src="'+esc(c.cartel)+'">':'<span class="eqcallic">'+e2Svg("megaphone")+'</span>';
+  const att=c.cartel?'data-e2big="'+e2ShareKey(c.cartel,nm)+'" aria-label="Ver el cartel de '+esc(c.titulo)+' más grande"':'data-tab="eq_llamadas"';
+  return '<button type="button" class="eqcall" '+att+'>'+img+'<span class="eqcallt"><small>Llamada especial</small><b>'+esc(c.titulo)+'</b><small>'+esc(ceFechaTxt(c.fecha))+'</small></span></button>';
+}
+// «Hoy en el equipo» (Inicio): la llamada de hoy del calendario, las llamadas especiales vigentes y el Despertador de hoy. Sin nada de eso, no sale.
+function e2HoyEquipo(){
+  const hoy=typeof eqHoy==="function"?eqHoy():null,LL=ceLlamadas(),DE=ceDespHoy();
+  if(!hoy&&!LL.length&&!DE.length)return "";
+  let b="";
+  if(hoy)b+='<button type="button" class="eqcall eqhoyc" data-tab="eq_calendario"><span class="eqcallic">'+e2Svg("cal")+'</span><span class="eqcallt"><small>Llamada de hoy</small><b>'+esc(hoy.d.titulo)+'</b><small>'+esc(hoy.d.d)+', 20:00 h (España)</small></span></button>';
+  b+=LL.slice(0,4).map(e2LlamMini).join("");
+  b+=DE.map(x=>e2DespCartel(x)).join("");
+  return '<section class="panel hoyeq" aria-label="Hoy en el equipo"><div class="hoyeqh"><h3>Hoy en el equipo</h3><button type="button" class="linkb" data-tab="equipo">Ver Equipo</button></div><div class="eqcalls">'+b+'</div></section>';
+}
 // ----- inicio de Equipo -----
 function e2Contacto(){return (typeof CT!=="undefined"&&CT.load)?CT.load().length:0}
 function e2Despertador(){
@@ -5344,10 +5544,10 @@ function viewEquipo(){
   // 2 AGENDA (las llamadas especiales vigentes salen arriba con su cartel)
   const call=LL.length?'<div class="eqcalls">'+LL.map(c=>'<button type="button" class="eqcall" data-tab="eq_llamadas">'+(c.cartel?'<img alt="" src="'+esc(c.cartel)+'">':'<span class="eqcallic">'+e2Svg("megaphone")+'</span>')+'<span class="eqcallt"><small>Llamada especial</small><b>'+esc(c.titulo)+'</b><small>'+esc(ceFechaTxt(c.fecha))+'</small></span></button>').join("")+'</div>':"";
   const des=e2Despertador();
-  h+=blk("Agenda","agenda",call+grid([
+  h+=blk("Agenda","agenda",e2DespHtml(false)+call+grid([
     e2Card("eq_calendario","Calendario del equipo",hoy?"Hoy, "+hoy.txt:"Hoy no hay formación en directo","cal",{hoy:!!hoy}),
     e2Card("eq_llamadas","Llamadas especiales",LL.length?LL.length+(LL.length===1?" próxima":" próximas"):"Ahora no hay ninguna","megaphone"),
-    des?e2Card("","El Despertador","Cada día a las 10:00 h (España)","mic",{href:des,logo:"mixlr"}):""]));
+    des?e2Card("","El Despertador","Cada día a las 10:00 h (España)","mic",{href:des,logo:"mixlr",key:"despertador"}):""]));
   // 3 FORMACIÓN
   h+=blk("Formación","formacion",grid([
     e2Card("eq_formaciones","Formaciones","Vídeos por temas","play",{logo:"youtube"}),
@@ -5375,7 +5575,7 @@ function viewEquipo(){
   // 8 GUÍAS Y PLANTILLAS
   h+=blk("Guías y plantillas","guias",grid([e2Card("eq_guias","Guías y plantillas","Acciones básicas, plantillas y flyers","book",{logo:"canva"})]));
   // 9 MI PROYECTO
-  h+=blk("Mi proyecto","proyecto",grid([e2Card("negocio","Mi proyecto","El plan de compensación explicado","star")]));
+  h+=blk("Plan de compensación","proyecto",grid([e2Card("negocio","Plan de compensación","Cómo funciona, con cifras, tablas y ejemplos","star")]));
   return h;
 }
 
@@ -5393,6 +5593,8 @@ function viewEqCalendario(){
     const esp=LL.filter(c=>c.fecha.slice(0,10)===k).length;
     return '<button type="button" class="eqsd '+(x?E2_TIPO[n]||"t1":"off")+(n===dow?" hoy":"")+(n===exp?" sel":"")+'" data-eqday="'+n+'"'+(n===dow?' aria-current="date"':'')+'><small>'+esc((x?x.d:CE_DOW[n].charAt(0).toUpperCase()+CE_DOW[n].slice(1)).slice(0,3))+'</small><b>'+d.getDate()+'</b><i>'+esc(x?x.titulo:"Sin llamada")+'</i>'+(esp?'<em>Especial</em>':'')+'</button>';
   }).join("")+'</div>';
+  {const DH=ceDespHoy(),DP=ceDespProx();
+   if(DH.length||DP.length)h+='<section class="panel eqcalp" id="eq_desp"><h3>El Despertador</h3><div class="eqcalls">'+DH.map(x=>e2DespCartel(x)).join("")+DP.map(z=>e2DespCartel(z.x,z.d)).join("")+'</div></section>'}
   if(LL.length)h+='<section class="panel eqcalp"><h3>Llamadas especiales</h3>'+LL.map(e2LlamadaHtml).join("")+'</section>';
   h+=dias.map(d=>{
     const es=d.n===dow;
@@ -5485,11 +5687,13 @@ function e2SubPais(u){
 }
 // ----- Países -----
 const E2_PTIPO=[["oportunidad","Guía de oportunidad"],["plan","Plan de compensación"],["catalogo","Catálogo"],["kits","Kits de inicio"],["otro","Más enlaces"]];
+// C33: banderas (content/banderas/<iso>.svg, en DB.banderas); sin bandera el botón y la cabecera quedan como antes
+const e2Bandera=id=>{const b=(DB.banderas||{})[id];return typeof b==="string"&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+\/]+=*$/.test(b)?b:""};
 function viewEqPaises(){
   const P=DB.paises||{paises:[]},C=P.casillero||null,cn=(P.paises||[]);
   let h='<section class="eqh">'+(eqImgOk(eqSec("paises").img)?'<img alt="" src="'+esc(eqSec("paises").img)+'">':'')+'<div class="eqht"><h2>Países</h2><p>'+esc(P.nota||"Información oficial de Farmasi por país.")+'</p></div></section>';
   h+='<section class="panel"><div class="eqbigs"><button type="button" class="eqbig" data-tab="eq_catalogos">'+e2Ico("catalogos","book")+'<span class="eqbt"><b>Catálogos por país</b><small>Todos juntos</small></span></button>'+(P.boards?e2Big(P.boards.t,P.boards.u,"Tablero del equipo","boards","board"):"")+'</div></section>';
-  h+='<section class="panel"><h3>Elige un país</h3><div class="eqpl">'+cn.map(x=>'<button type="button" class="eqp1" data-pais="'+esc(x.id)+'"><span class="eqcode">'+esc(String(x.id).toUpperCase())+'</span><b>'+esc(x.nombre)+'</b></button>').join("")+'</div></section>';
+  h+='<section class="panel"><h3>Elige un país</h3><div class="eqpl">'+cn.map(x=>{const fl=e2Bandera(x.id);return '<button type="button" class="eqp1'+(fl?" fl":"")+'" data-pais="'+esc(x.id)+'">'+(fl?'<span class="eqfl"><img alt="" src="'+esc(fl)+'"></span>':'<span class="eqcode">'+esc(String(x.id).toUpperCase())+'</span>')+'<b>'+esc(x.nombre)+'</b></button>'}).join("")+'</div></section>';
   if(P.aviso)h+='<section class="aviso eqaviso"><b>'+esc(P.aviso)+'</b></section>';
   if((P.canales||[]).length)h+=eqPanel("Canales oficiales",P.canales.map(c=>'<div class="eqpais"><h4>'+esc(c.p)+'</h4>'+(c.link?e2Bigs([c.link]):'<p class="mut">Sin enlace en la guía.</p>')+'</div>').join(""));
   if(C)h+='<section class="panel"><h3>'+esc(C.titulo)+'</h3><p>'+esc(C.que)+'</p><p><b>'+esc(C.quien)+'</b></p>'
@@ -5511,7 +5715,8 @@ function e2ContactoHtml(c){
 function viewEqPais(){
   const P=DB.paises||{paises:[]},x=(P.paises||[]).filter(y=>y.id===S.eqPais)[0];
   if(!x)return '<section class="panel"><p class="mut">No encuentro ese país.</p><button type="button" class="linkb" data-tab="eq_paises">Volver a Países</button></section>';
-  let h='<section class="eqh"><div class="eqht"><span class="eqcode big">'+esc(String(x.id).toUpperCase())+'</span><h2>'+esc(x.nombre)+'</h2></div></section>';
+  const fl=e2Bandera(x.id);
+  let h='<section class="eqh'+(fl?" eqflag":"")+'">'+(fl?'<img class="eqfbg" alt="" src="'+esc(fl)+'">':'')+'<div class="eqht"><span class="eqcode big">'+esc(String(x.id).toUpperCase())+'</span><h2>'+esc(x.nombre)+'</h2></div></section>';
   let b="";
   const ICT={oportunidad:"doc",plan:"doc",catalogo:"book",kits:"box"};
   let EN=(x.enlaces||[]).map(e=>Object.assign({},e));
@@ -5582,12 +5787,15 @@ function viewEqProducto(){
   let h='<section class="eqh"><div class="eqht"><span class="rbadge">'+esc([c.t,p.ln&&p.ln!==c.t?p.ln:""].filter(Boolean).join(" · "))+'</span><h2>'+esc(p.t)+'</h2></div></section>';
   let b="";
   const fo=e2Foto(p,"eqfoto");
-  if(fo)b+='<div class="eqfotow">'+fo+'</div>';
+  // C33d: con «foto» (recorte del catálogo de España 2026, va en etq.enc) se muestra grande, con «Guardar o compartir»; mientras baja, la miniatura de siempre
+  if(p.foto)b+='<div id="eqfoto" class="eqfotow" data-key="'+esc(key)+'">'+fo+'</div>';
+  else if(fo)b+='<div class="eqfotow">'+fo+'</div>';
   if((p.atributos||[]).length)b+='<h4 class="rsub">Atributos</h4><div class="chips eqattrs">'+p.atributos.map(a=>'<span class="chip on eqat">'+esc(a)+'</span>').join("")+'</div>';
   if(p.contiene)b+='<p class="eqcont">Contiene: '+esc(p.contiene)+'</p>';
   if(p.formato)b+='<h4 class="rsub">Formato</h4>'+eqP(p.formato);
   if(p.uso)b+='<div class="rmsg"><div class="rmh"><span class="rver">Modo de uso</span>'+rcCopy(p.uso,"Copiar")+'</div><p>'+esc(p.uso)+'</p></div>';
-  if(o.frase_oficial)b+='<div class="rmsg"><div class="rmh"><span class="rver">Descripción oficial</span>'+rcCopy(o.frase_oficial,"Copiar")+'</div><p>'+esc(o.frase_oficial)+'</p></div>';
+  const desc=p.descripcion||o.frase_oficial;
+  if(desc)b+='<div class="rmsg"><div class="rmh"><span class="rver">Descripción oficial</span>'+rcCopy(desc,"Copiar")+'</div><p>'+esc(desc)+'</p></div>';
   if((p.vr||[]).length)b+='<h4 class="rsub">Variantes</h4><div class="chips">'+p.vr.map(a=>'<span class="chip eqat eqvr">'+esc(a)+'</span>').join("")+'</div>';
   if(p.etiqueta)b+='<h4 class="rsub">'+((p.etiquetas||[]).length>1?'Etiquetas':'Etiqueta')+'</h4><div id="eqetq" class="eqetq" data-key="'+esc(key)+'"><p class="mut">Cargando la etiqueta…</p></div>';
   if((p.galeria||[]).length)b+='<h4 class="rsub">Imágenes oficiales de la colección</h4><div id="eqgal" class="eqetq" data-key="'+esc(key)+'"><p class="mut">Cargando las imágenes…</p></div>';
@@ -5608,14 +5816,18 @@ function e2ImgRellena(id,lista,alt,pre,imgs){
   cur.innerHTML=h||'<p class="mut">La imagen no está disponible ahora.</p>';
 }
 function e2CargaEtq(){
-  const el=document.getElementById("eqetq"),gl=document.getElementById("eqgal"),rc=document.getElementById("eqrec");
-  if(!el&&!gl&&!rc)return;
-  const key=(el||gl||{dataset:{}}).dataset.key;
+  const el=document.getElementById("eqetq"),gl=document.getElementById("eqgal"),rc=document.getElementById("eqrec"),ft=document.getElementById("eqfoto");
+  if(!el&&!gl&&!rc&&!ft)return;
+  const key=(el||gl||ft||{dataset:{}}).dataset.key;
   Promise.resolve().then(()=>{if(typeof FS.loadEnc!=="function")throw new Error("etq");return FS.loadEnc("etq.enc")}).then(o=>{
     const imgs=(o&&o.imgs)||{},f=key?e2ProdFind(key):null,P=DB.productos||{};
     if(el&&document.getElementById("eqetq")===el&&el.dataset.key===key&&f){
       const L=(f.p.etiquetas||[]).length?f.p.etiquetas:[{t:"",k:key}];
       e2ImgRellena("eqetq",L,"Etiqueta de "+f.p.t,"etiqueta-"+f.p.id,imgs);
+    }
+    if(ft&&document.getElementById("eqfoto")===ft&&ft.dataset.key===key&&f){
+      const u=imgs[f.p.foto];
+      if(typeof u==="string"&&NEG_IMG.test(u))ft.innerHTML=e2ImgBloque({t:""},u,f.p.t,"foto-"+f.p.id);
     }
     if(gl&&document.getElementById("eqgal")===gl&&gl.dataset.key===key&&f)e2ImgRellena("eqgal",f.p.galeria||[],f.p.t,"imagen-"+f.p.id,imgs);
     if(rc&&document.getElementById("eqrec")===rc)e2ImgRellena("eqrec",P.recursos_img||[],"Ficha","ficha-nutriplus",imgs);
@@ -5650,8 +5862,15 @@ function viewEqNormas(){
 
 
 const CEA={kind:"",edit:null,delId:null,cartel:null,msg:"",pub:"",ayuda:false};
-let CE_ADM="";const ceRecuerda=c=>{CE_ADM=String(c||"")};
-const CE_TIT={llamadas:PT[84],formaciones:PT[85],guias:PT[86]};
+let CE_ADM="",CE_EQ="";const ceRecuerda=c=>{CE_ADM=String(c||"")};const ceRecuerdaEq=c=>{CE_EQ=String(c||"")};
+
+async function ceEquipoCod(){
+  if(CE_EQ)return CE_EQ;
+  const a=await admCod(),c=await FS.codEquipo(a);
+  if(!c)throw new Error(PT[84]);
+  CE_EQ=c;return c;
+}
+const CE_TIT={llamadas:PT[85],formaciones:PT[86],guias:PT[87],despertador:PT[88]};
 const CE_IDB="famstudio_admin";
 function ceIdb(){return new Promise((ok,ko)=>{try{const r=indexedDB.open(CE_IDB,1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko(new Error("idb"))}catch(e){ko(e)}})}
 async function cePersist(){
@@ -5680,52 +5899,62 @@ function ceSet(kind,list){DB.contenido_equipo=Object.assign({},ceData(),{[kind]:
 function ceFormHtml(kind){
   const nuevo=CEA.edit==="new",r=nuevo?null:ceData()[kind].filter(x=>x.id===CEA.edit)[0];
   if(!nuevo&&!r){CEA.edit=null;return ""}
-  const v=r||{titulo:"",enlace:"",grupo:"",fecha:"",caduca:"",cartel:""};
-  const f=(id,lab,val,extra)=>PT[24]+lab+PT[87]+id+'" '+(extra||"")+PT[88]+esc(val||"")+PT[38];
-  let h=PT[89]+(nuevo?PT[90]:PT[91])+PT[36]+f("ce_t",PT[92],v.titulo,'maxlength="120"');
-  if(kind==="llamadas"){
-    h+=f("ce_f",PT[93],v.fecha,'type="datetime-local"')
-      +f("ce_u",PT[94],v.enlace,PT[95])
-      +PT[96]+(v.cartel&&CEA.cartel===null?PT[97]:"")+PT[5]
-      +f("ce_x",PT[98],v.caduca,'type="date"')+PT[99];
+  const v=r||{titulo:"",enlace:"",grupo:"",fecha:"",caduca:"",cartel:"",dow:""};
+  const f=(id,lab,val,extra)=>PT[24]+lab+PT[89]+id+'" '+(extra||"")+PT[90]+esc(val||"")+PT[38];
+  let h=PT[91]+(nuevo?PT[92]:PT[93])+PT[36]+f("ce_t",PT[94],v.titulo,'maxlength="120"');
+  if(kind==="despertador"){
+    h=PT[91]+(nuevo?PT[92]:PT[93])+PT[36]+f("ce_t",PT[95],v.titulo,'maxlength="120"')
+      +f("ce_f",PT[96],v.fecha,'type="date"')
+      +PT[97]+[1,2,3,4,5,6,0].map(n=>PT[98]+n+'"'+(v.dow===n?PT[40]:"")+'>'+CE_DOW[n].charAt(0).toUpperCase()+CE_DOW[n].slice(1)+PT[99]).join("")+PT[100]
+      +PT[101]+(v.cartel&&CEA.cartel===null?PT[102]:"")+PT[5];
+  }else if(kind==="llamadas"){
+    h+=f("ce_f",PT[103],v.fecha,'type="datetime-local"')
+      +f("ce_u",PT[104],v.enlace,PT[105])
+      +PT[101]+(v.cartel&&CEA.cartel===null?PT[102]:"")+PT[5]
+      +f("ce_x",PT[106],v.caduca,'type="date"')+PT[107];
   }else{
-    h+=f("ce_u",PT[100],v.enlace,PT[95])+f("ce_g",PT[101],v.grupo,'maxlength="60"');
+    h+=f("ce_u",PT[108],v.enlace,PT[105])+f("ce_g",PT[109],v.grupo,'maxlength="60"');
   }
-  h+=PT[102]+esc(CEA.msg)+PT[103];
+  h+=PT[110]+esc(CEA.msg)+PT[111];
   return h;
 }
 function ceSeccionHtml(kind){
   const L=ceData()[kind],ed=CEA.kind===kind&&CEA.edit!==null;
-  let h=PT[104]+kind+PT[105]+CE_TIT[kind]+PT[36];
-  h+=L.length?PT[6]+L.map((x,i)=>PT[7]+esc(x.titulo)+PT[8]+(kind==="llamadas"?esc(ceFechaTxt(x.fecha))+(ceVigente(x)?"":PT[106]):esc(x.grupo||PT[107]))+PT[11]
-    +(CEA.delId===x.id?PT[108]+kind+PT[109]+esc(x.id)+PT[110]
-     :PT[111]+kind+PT[109]+esc(x.id)+PT[112]+(i?"":PT[113])+PT[114]+kind+PT[109]+esc(x.id)+PT[115]+(i<L.length-1?"":PT[113])+PT[116]+kind+PT[109]+esc(x.id)+PT[117]+kind+PT[109]+esc(x.id)+PT[16])+PT[17]).join("")+PT[18]:PT[118];
-  h+=ed?ceFormHtml(kind):PT[119]+kind+PT[120];
+  let h=PT[112]+kind+PT[113]+CE_TIT[kind]+PT[36];
+  h+=L.length?PT[6]+L.map((x,i)=>PT[7]+esc(x.titulo||(kind==="despertador"?PT[114]:""))+PT[8]+(kind==="llamadas"?esc(ceFechaTxt(x.fecha))+(ceVigente(x)?"":PT[115]):kind==="despertador"?esc(x.fecha?PT[116]+x.fecha:PT[117]+CE_DOW[x.dow]+"s"):esc(x.grupo||PT[118]))+PT[11]
+    +(CEA.delId===x.id?PT[119]+kind+PT[120]+esc(x.id)+PT[121]
+     :PT[122]+kind+PT[120]+esc(x.id)+PT[123]+(i?"":PT[124])+PT[125]+kind+PT[120]+esc(x.id)+PT[126]+(i<L.length-1?"":PT[124])+PT[127]+kind+PT[120]+esc(x.id)+PT[128]+kind+PT[120]+esc(x.id)+PT[16])+PT[17]).join("")+PT[18]:PT[129];
+  h+=ed?ceFormHtml(kind):PT[130]+kind+PT[131];
   return h+PT[21];
 }
 function adminContenidoHtml(){
-  return PT[121]
-    +PT[122]
-    +CE_KINDS.map(ceSeccionHtml).join("")
-    +PT[123]+CEA.pub+PT[23]
-    +PT[124]+(CEA.ayuda?"true":"false")+PT[125]+(CEA.ayuda?ceAyudaHtml():"")+PT[21];
+  return PT[132]
+    +PT[133]
+    +CE_KINDS.map(ceSeccionHtml).join("");
+}
+function adminPublicarHtml(){
+  const sy=CEA.sync!==false;
+  return PT[134]+CEA.pub+PT[23]
+    +PT[135]
+    +PT[136]+(sy?PT[30]:"")+PT[137]
+    +PT[138]+(CEA.ayuda?"true":"false")+PT[139]+(CEA.ayuda?ceAyudaHtml():"")+PT[21];
 }
 function ceAyudaHtml(){
-  return PT[126]
-   +PT[127]
-   +PT[128]
-   +PT[129]
-   +PT[130]
-   +PT[131]
-   +PT[132]
-   +PT[133]
-   +PT[134]
-   +PT[135]
-   +PT[136];
+  return PT[140]
+   +PT[141]
+   +PT[142]
+   +PT[143]
+   +PT[144]
+   +PT[145]
+   +PT[146]
+   +PT[147]
+   +PT[148]
+   +PT[149]
+   +PT[150];
 }
 
 function ceContenidoPub(){
-  const c=ceData();c.llamadas=c.llamadas.filter(ceVigente);
+  const c=ceData();c.llamadas=c.llamadas.filter(ceVigente);const hoyD=ceDia(new Date());c.despertador=c.despertador.filter(x=>!x.fecha||x.fecha>=hoyD);
   return Object.assign({},DB,{contenido_equipo:c,recursos_equipo:typeof teamRecs==="function"?teamRecs():[],datos_equipo:DB.datos_equipo||undefined});
 }
 
@@ -5742,39 +5971,44 @@ async function ceCartel(file){
 }
 function ceGuardar(){
   const kind=CEA.kind,g=id=>(document.getElementById(id)||{value:""}).value.trim(),er=m=>{CEA.msg=m;const e=document.getElementById("ce_err");if(e)e.textContent=m};
-  const titulo=g("ce_t");if(!titulo){er(PT[73]);return}
+  const titulo=g("ce_t");if(!titulo&&kind!=="despertador"){er(PT[73]);return}
   const L=ceData()[kind],prev=CEA.edit==="new"?null:L.filter(x=>x.id===CEA.edit)[0];
   const url=g("ce_u");let o;
-  if(kind==="llamadas"){
-    const f=g("ce_f");if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(f)){er(PT[137]);return}
-    if(url&&!linkOk(url)){er(PT[138]);return}
+  if(kind==="despertador"){
+    const fe=g("ce_f"),dw=g("ce_w"),cartel=CEA.cartel!==null?CEA.cartel:(prev?prev.cartel:"");
+    if(!fe&&dw===""){er(PT[151]);return}
+    if(!cartel){er(PT[152]);return}
+    o={titulo,fecha:fe,dow:fe?"":+dw,cartel};
+  }else if(kind==="llamadas"){
+    const f=g("ce_f");if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(f)){er(PT[153]);return}
+    if(url&&!linkOk(url)){er(PT[154]);return}
     o={titulo,fecha:f,enlace:url,caduca:g("ce_x"),cartel:CEA.cartel!==null?CEA.cartel:(prev?prev.cartel:"")};
   }else{
-    if(!url||!linkOk(url)){er(PT[139]);return}
+    if(!url||!linkOk(url)){er(PT[155]);return}
     o={titulo,enlace:url,grupo:g("ce_g")};
   }
   o.id=prev?prev.id:"ce-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   const rec=ceClean(kind,o);if(!rec){er(PT[78]);return}
   const i=L.findIndex(x=>x.id===rec.id);if(i>=0)L[i]=rec;else L.push(rec);
-  ceSet(kind,L);CEA.edit=null;CEA.kind="";CEA.cartel=null;CEA.msg="";toast(PT[140]);render(true);
+  ceSet(kind,L);CEA.edit=null;CEA.kind="";CEA.cartel=null;CEA.msg="";toast(PT[156]);render(true);
 }
 async function cePublicar(){
-  const cur=(document.getElementById("ce_cur")||{value:""}).value,er=document.getElementById("ce_perr");
-  if(!FS.norm(cur)){er.textContent=PT[80];return}
+  const er=document.getElementById("ce_perr");
   er.textContent=PT[81];
   try{
+    const cur=await ceEquipoCod();
     const content=ceContenidoPub();
-    const bytes=await FS.adminPublish({current:cur,content});
-    if(bytes&&bytes.length>CE_MAX){er.textContent=PT[141]+ceMb(bytes.length)+PT[142]}
-    CEA.pub=PT[143];
+    const bytes=await FS.adminPublish({current:cur,content,llave:await ceLlavePub()});
+    if(bytes&&bytes.length>CE_MAX){er.textContent=PT[157]+ceMb(bytes.length)+PT[158]}
+    CEA.pub=PT[159];
     if(!(bytes&&bytes.length>CE_MAX))er.textContent="";document.getElementById("ce_pout").innerHTML=CEA.pub;
   }catch(e){er.textContent=PT[83]+(e&&e.message||"error")}
 }
 
 
 
-let CE_MAX=20*1024*1024;const CE_REPO=PT[144],CE_GH="https://api.github.com",CE_TKRE=/^[A-Za-z0-9_\-]{20,255}$/;
-const ceMb=n=>(n/1048576).toFixed(1).replace(".",",")+PT[145];
+let CE_MAX=20*1024*1024;const CE_REPO=PT[160],CE_GH="https://api.github.com",CE_TKRE=/^[A-Za-z0-9_\-]{20,255}$/;
+const ceMb=n=>(n/1048576).toFixed(1).replace(".",",")+PT[161];
 async function ceTkLee(){
   const db=await ceIdb();
   try{return await new Promise((ok,ko)=>{const r=db.transaction("k").objectStore("k").get("gh_llave");r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ko(r.error)})}finally{db.close()}
@@ -5785,84 +6019,117 @@ async function ceTkEscribe(rec){
 }
 
 async function ceTkAbre(){
-  const rec=await ceTkLee();if(!rec)throw new Error(PT[146]);
+  let rec=null;try{rec=await ceTkLee()}catch(e){}
+  const lp=FS.adminObj&&FS.adminObj.llave;
+  if(!rec&&!lp)throw new Error(PT[162]);
   const adm=await admCod();
-  try{const o=await FS.openLocal(adm,rec);if(o&&typeof o.t==="string"&&CE_TKRE.test(o.t))return o.t}catch(e){}
-  throw new Error(PT[147]);
+  if(rec){try{const o=await FS.openLocal(adm,rec);if(o&&typeof o.t==="string"&&CE_TKRE.test(o.t))return o.t}catch(e){}}
+  if(lp){
+    try{const o=await FS.openLocal(adm,lp);if(o&&typeof o.t==="string"&&CE_TKRE.test(o.t)){try{const r2=await FS.sealLocal(adm,{t:o.t});r2.ts=Date.now();r2.sync=true;await ceTkEscribe(r2)}catch(e){}return o.t}}catch(e){}
+  }
+  throw new Error(PT[163]);
+}
+
+async function ceTkImporta(){
+  const l=FS.adminObj&&FS.adminObj.llave;if(!l||!CE_ADM)return false;
+  let rec=null;try{rec=await ceTkLee()}catch(e){return false}
+  if(rec)return false;
+  try{const o=await FS.openLocal(CE_ADM,l);if(o&&typeof o.t==="string"&&CE_TKRE.test(o.t)){const r2=await FS.sealLocal(CE_ADM,{t:o.t});r2.ts=Date.now();r2.sync=true;await ceTkEscribe(r2);return true}}catch(e){}
+  return false;
+}
+
+async function ceLlavePub(){
+  let rec=null;try{rec=await ceTkLee()}catch(e){return undefined}
+  if(!rec)return CE_OLV?null:undefined;
+  if(rec.sync===false)return null;
+  try{const tk=await ceTkAbre(),adm=await admCod();return await FS.sealLocal(adm,{t:tk})}catch(e){return undefined}
+}
+
+async function ceLlaveNuevoCod(nuevo){
+  const l=FS.adminObj&&FS.adminObj.llave;if(!l)return undefined;
+  try{const old=await admCod(),o=await FS.openLocal(old,l);return await FS.sealLocal(nuevo,o)}catch(e){return null}
 }
 async function ceGh(tk,method,path,body){
-  const h={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",Authorization:PT[148]+tk};
-  if(body)h[PT[149]]="application/json";
+  const h={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",Authorization:PT[164]+tk};
+  if(body)h[PT[165]]="application/json";
   try{return await fetch(CE_GH+path,{method,cache:"no-store",headers:h,body:body?JSON.stringify(body):undefined})}
-  catch(e){throw new Error(PT[150])}
+  catch(e){throw new Error(PT[166])}
 }
 function ceGhError(st,paso){
-  if(st===401)return PT[151];
-  if(st===403)return PT[152];
-  if(st===404)return PT[153]+CE_REPO+PT[154];
-  if(st===409||st===422)return PT[155];
-  if(st===413)return PT[156];
-  return PT[157]+st+(paso?PT[158]+paso:"")+PT[159];
+  if(st===401)return PT[167];
+  if(st===403)return PT[168];
+  if(st===404)return PT[169]+CE_REPO+PT[170];
+  if(st===409||st===422)return PT[171];
+  if(st===413)return PT[172];
+  return PT[173]+st+(paso?PT[174]+paso:"")+PT[175];
 }
 const ceTkMsg=m=>{const e=document.getElementById("ce_tkerr");if(e)e.textContent=m||""};
 async function ceTkEstado(){
   const e=document.getElementById("ce_tkst");if(!e)return;
-  try{const r=await ceTkLee();e.textContent=r?PT[160]:PT[161]}
-  catch(x){e.textContent=PT[162]}
+  try{
+    try{await ceTkImporta()}catch(x){}
+    const r=await ceTkLee(),cb=document.getElementById("ce_sync");
+    if(r&&cb&&typeof r.sync==="boolean"){cb.checked=r.sync;CEA.sync=r.sync}
+    const lp=FS.adminObj&&FS.adminObj.llave;
+    e.textContent=r?PT[176]+(r.sync===false?".":PT[177]):lp?PT[178]:PT[179];
+  }
+  catch(x){e.textContent=PT[180]}
 }
 async function ceTkGuarda(){
+  CE_OLV=false;
   const inp=document.getElementById("ce_tk"),v=(inp&&inp.value||"").trim();
   let adm;try{adm=await admCod()}catch(x){ceTkMsg(x.message);return}
-  if(!CE_TKRE.test(v)){ceTkMsg(PT[163]);return}
+  if(!CE_TKRE.test(v)){ceTkMsg(PT[181]);return}
   try{
     const rec=await FS.sealLocal(adm,{t:v});rec.ts=Date.now();
-    await ceTkEscribe(rec);inp.value="";ceTkMsg("");toast(PT[164]);ceTkEstado();
-  }catch(x){ceTkMsg(PT[165])}
+    const cb=document.getElementById("ce_sync");rec.sync=cb?cb.checked:true;CEA.sync=rec.sync;
+    await ceTkEscribe(rec);inp.value="";ceTkMsg("");toast(PT[182]);ceTkEstado();
+  }catch(x){ceTkMsg(PT[183])}
 }
 async function ceTkPrueba(){
-  ceTkMsg(PT[166]);
+  ceTkMsg(PT[184]);
   try{
-    const tk=await ceTkAbre(),r=await ceGh(tk,PT[167],"/repos/"+CE_REPO);
+    const tk=await ceTkAbre(),r=await ceGh(tk,PT[185],"/repos/"+CE_REPO);
     if(!r.ok){ceTkMsg(ceGhError(r.status,"conectar"));return}
     let j=null;try{j=await r.json()}catch(e){}
-    if(j&&j.permissions&&j.permissions.push===false){ceTkMsg(PT[168]);return}
-    ceTkMsg("");toast(PT[169]+CE_REPO);
-    const e=document.getElementById("ce_tkst");if(e)e.textContent=PT[169]+CE_REPO+".";
+    if(j&&j.permissions&&j.permissions.push===false){ceTkMsg(PT[186]);return}
+    ceTkMsg("");toast(PT[187]+CE_REPO);
+    const e=document.getElementById("ce_tkst");if(e)e.textContent=PT[187]+CE_REPO+".";
   }catch(x){ceTkMsg(x.message)}
 }
+let CE_OLV=false;
 async function ceTkOlvida(){
-  try{await ceTkEscribe(null);ceTkMsg("");toast(PT[170]);ceTkEstado()}catch(x){ceTkMsg(PT[171])}
+  try{await ceTkEscribe(null);CE_OLV=true;if(FS.adminObj)delete FS.adminObj.llave;ceTkMsg("");toast(PT[188]);ceTkEstado()}catch(x){ceTkMsg(PT[189])}
 }
 function ceB64(u8){let s="";for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)}
 async function ceSube(tk,b64){
   const path="/repos/"+CE_REPO+"/contents/admin.enc";
   for(let intento=0;intento<2;intento++){
-    const g=await ceGh(tk,PT[167],path);
+    const g=await ceGh(tk,PT[185],path);
     let sha=null;
     if(g.status===404)sha=null;
-    else if(g.ok){const j=await g.json().catch(()=>null);sha=j&&typeof j.sha==="string"?j.sha:null;if(!sha)throw new Error(ceGhError(500,PT[172]))}
-    else throw new Error(ceGhError(g.status,PT[172]));
-    const body={message:PT[173],content:b64};if(sha)body.sha=sha;
-    const r=await ceGh(tk,PT[174],path,body);
+    else if(g.ok){const j=await g.json().catch(()=>null);sha=j&&typeof j.sha==="string"?j.sha:null;if(!sha)throw new Error(ceGhError(500,PT[190]))}
+    else throw new Error(ceGhError(g.status,PT[190]));
+    const body={message:PT[191],content:b64};if(sha)body.sha=sha;
+    const r=await ceGh(tk,PT[192],path,body);
     if(r.ok)return true;
     if((r.status===409||r.status===422)&&intento===0)continue;
-    throw new Error(ceGhError(r.status,PT[175]));
+    throw new Error(ceGhError(r.status,PT[193]));
   }
 }
 async function cePublicarGh(){
-  const cur=(document.getElementById("ce_cur")||{value:""}).value,er=document.getElementById("ce_perr"),out=document.getElementById("ce_pout"),pr=m=>{if(er)er.textContent=m};
-  if(!FS.norm(cur)){pr(PT[80]);return}
+  const er=document.getElementById("ce_perr"),out=document.getElementById("ce_pout"),pr=m=>{if(er)er.textContent=m};
   if(out)out.textContent="";
   try{
-    pr(PT[176]);const tk=await ceTkAbre();
-    pr(PT[177]);
-    const bytes=await FS.adminPublish({current:cur,content:ceContenidoPub(),download:false});
-    if(bytes.length>CE_MAX)throw new Error(PT[178]+ceMb(bytes.length)+PT[179]);
-    pr(PT[180]+ceMb(bytes.length)+PT[181]);
+    pr(PT[194]);const tk=await ceTkAbre();
+    pr(PT[195]);const cur=await ceEquipoCod();
+    const bytes=await FS.adminPublish({current:cur,content:ceContenidoPub(),download:false,llave:await ceLlavePub()});
+    if(bytes.length>CE_MAX)throw new Error(PT[196]+ceMb(bytes.length)+PT[197]);
+    pr(PT[198]+ceMb(bytes.length)+PT[199]);
     await ceSube(tk,ceB64(bytes));
-    pr("");CEA.pub=PT[182];
+    pr("");CEA.pub=PT[200];
     if(out)out.innerHTML=CEA.pub;
-  }catch(x){pr(x&&x.message||PT[183])}
+  }catch(x){pr(x&&x.message||PT[201])}
 }
 
 // ----- eventos -----
@@ -5889,7 +6156,7 @@ document.addEventListener("click",e=>{
       case "save":ceGuardar();break;
       case "del":CEA.delId=d.id;render(true);break;
       case "delno":CEA.delId=null;render(true);break;
-      case "delok":ceSet(k,ceData()[k].filter(x=>x.id!==d.id));CEA.delId=null;toast(PT[184]);render(true);break;
+      case "delok":ceSet(k,ceData()[k].filter(x=>x.id!==d.id));CEA.delId=null;toast(PT[202]);render(true);break;
       case "up":case "down":{const L=ceData()[k],i=L.findIndex(x=>x.id===d.id),j=d.ce==="up"?i-1:i+1;if(i>=0&&j>=0&&j<L.length){const x=L[i];L[i]=L[j];L[j]=x;ceSet(k,L);render(true)}break}
       case "pub":cePublicar();break;
       case "publicar":cePublicarGh();break;
@@ -5897,15 +6164,17 @@ document.addEventListener("click",e=>{
       case "tkprueba":ceTkPrueba();break;
       case "tkolvida":ceTkOlvida();break;
       case "ayuda":CEA.ayuda=!CEA.ayuda;render(true);break;
-      case "descartar":ceBorrarBorrador().then(()=>{toast(PT[185]);location.reload()});break;
+      case "descartar":ceBorrarBorrador().then(()=>{toast(PT[203]);location.reload()});break;
     }
   }
 });
 document.addEventListener("change",async e=>{
-  const el=e.target;if(!el||el.id!=="ce_c")return;
+  const el=e.target;
+  if(el&&el.id==="ce_sync"){CEA.sync=el.checked;try{const r=await ceTkLee();if(r){r.sync=el.checked;await ceTkEscribe(r)}}catch(x){}return}
+  if(!el||el.id!=="ce_c")return;
   const f=el.files&&el.files[0],info=document.getElementById("ce_cinfo"),er=document.getElementById("ce_err");if(!f)return;
-  if(info)info.textContent=PT[186];
-  try{CEA.cartel=await ceCartel(f);if(info)info.textContent=PT[187]+Math.round(CEA.cartel.length*0.75/1024)+PT[66]}
+  if(info)info.textContent=PT[204];
+  try{CEA.cartel=await ceCartel(f);if(info)info.textContent=PT[205]+Math.round(CEA.cartel.length*0.75/1024)+PT[66]}
   catch(x){CEA.cartel=null;el.value="";if(info)info.textContent="";if(er)er.textContent=PT[68]}
 });
 document.addEventListener("input",e=>{
@@ -6897,9 +7166,9 @@ function viewPlan(){
   h+=orden.map(i=>diaHtml(wk,i,L,e,hi)).join("");
   if(typeof MUSE!=="undefined")h+=MUSE.semanaHtml();
   const hayPend=L.some(x=>!x.done);
-  h+='<div class="plfin"><button type="button" class="btn ghost" data-copy="'+esc(textoSemana(wk))+'"'+(L.length?'':' disabled')+'>Copiar mi semana</button><button type="button" class="btn ghost" data-pk="ics"'+(hayPend?'':' disabled')+'>Añadir a mi calendario</button></div>';
+  h+='<div class="plfin"><button type="button" class="btn ghost" data-copy="'+esc(textoSemana(wk))+'"'+(L.length?'':' disabled')+'>Copiar mi semana</button><button type="button" class="btn" data-pk="ics"'+(hayPend?'':' disabled')+'>Añadir a mi calendario</button></div>'+calBHtml();
   h+='<details class="panel plmas" id="plmas"'+(e.mas?" open":"")+'><summary>Más opciones</summary>'+(L.length?'<div class="acts"><button type="button" class="btn ghost" data-pk="wiz">Rehacer o ampliar mi semana</button></div>':'')
-   +'<p class="mut">Añadir a mi calendario crea un archivo con tus publicaciones pendientes (con su hora si se la has puesto; si no, de todo el día) y se abre con el calendario de tu móvil.</p>'
+   +'<p class="mut">Añadir a mi calendario crea un archivo con tus publicaciones pendientes (con su hora si se la has puesto; si no, de todo el día) y se abre con el calendario de tu móvil. En iPhone, si no se abre, te sale una lista con un enlace por publicación para añadirlas a Google Calendar.</p>'
    +'<p class="note">Reels por la mañana, stories de 11:00 a 14:00 y como mucho dos días con palabra clave en stories. Tu semana se guarda en este móvil.</p></details>';
   return h;
 }
@@ -6937,6 +7206,7 @@ document.addEventListener("click",ev=>{
    case "ir":{const x=document.getElementById("pld"+b.dataset.pv);if(x){x.open=true;(e.open||(e.open={}))[e.wk+"|"+b.dataset.pv]=true;x.scrollIntoView({behavior:"smooth",block:"start"})}break}
    case "det":{const d=e.det||(e.det={});d[id]=!d[id];render(true);break}
    case "ics":guardaIcs();break;
+   case "calbx":PL_CALB=false;render(true);break;
    case "done":{const X=L(),it=X.find(x=>x.id===id);if(it){it.done=!it.done;setItems(e.wk,X);if(it.done&&typeof EQD!=="undefined")EQD.piezaHecha(it);if(it.idea&&typeof ID!=="undefined")ID.estado(it.idea,it.done?"usada":"pendiente");let fr="";try{if(typeof FX!=="undefined")fr=it.done?FX.marcar(it):(FX.desmarcar(it.id),"")}catch(err){}render(true);if(fr)toast(fr)}break}
    case "del":e.del=id;render(true);break;
    case "delok":{setItems(e.wk,L().filter(x=>x.id!==id));e.del="";render(true);break}
@@ -6959,14 +7229,39 @@ document.addEventListener("change",ev=>{
   else if(t.id==="pl_sc"||t.id==="pl_sp"){const e=E();e.cfg[t.id==="pl_sc"?"sc":"sp"]=t.value}
 });
 document.addEventListener("toggle",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.pday){const e=E();(e.open||(e.open={}))[t.dataset.pday]=t.open}else if(t&&t.id==="plmas"){E().mas=t.open}},true);
-// «Añadir a mi calendario»: archivo .ics con las piezas pendientes que tienen día (FX.icsTexto); «Guardar o compartir» si el móvil lo permite, si no, descarga blob:
-async function guardaIcs(){
+// «Añadir a mi calendario» (C33: cadena de respaldos; en iPhone «descargar» un .ics no hace nada visible, por eso hay otro camino)
+//  1. iPhone/iPad en Safari (pestaña): se abre el .ics (blob:) en una pestaña nueva y Safari enseña su hoja «Añadir todos» del Calendario.
+//  2. iPhone/iPad con la app en la pantalla de inicio: el modo app no abre blob: ni data:, así que se comparte el archivo (hoja de compartir) si el móvil lo admite; si no, plan B.
+//  3. Resto (Android, ordenador): hoja de compartir con el archivo si canShare lo admite; si no, descarga blob: del .ics.
+//  Plan B (siempre a un toque en iPhone): una lista con un enlace por pieza a Google Calendar (calendar.google.com).
+// Todo empieza SIN esperar nada (el navegador exige que abrir una pestaña o compartir salgan directamente del toque).
+let PL_CALB=false;
+function guardaIcs(){
   if(typeof FX==="undefined")return;
   const txt=FX.icsTexto();if(txt.indexOf("BEGIN:VEVENT")<0){toast("No hay publicaciones pendientes que añadir");return}
   const blob=new Blob([txt],{type:"text/calendar;charset=utf-8"}),fn="fam-studio-semana.ics";
-  try{if(navigator.canShare&&navigator.share){const f=new File([blob],fn,{type:"text/calendar"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}}catch(err){if(err&&err.name==="AbortError")return}
+  const ios=typeof platform==="function"&&platform()==="ios",app=typeof isStandalone==="function"&&isStandalone();
+  if(ios&&!app){
+    const u=URL.createObjectURL(blob);let w=null;
+    try{w=window.open(u,"_blank")}catch(e){}
+    if(!w){try{location.href=u}catch(e){}}
+    setTimeout(()=>URL.revokeObjectURL(u),120000);
+    PL_CALB=true;render(true);toast("Si no se abre el calendario, usa los enlaces de abajo");return;
+  }
+  compartePlan(blob,fn,ios);
+}
+async function compartePlan(blob,fn,ios){
+  try{if(navigator.canShare&&navigator.share){const f=new File([blob],fn,{type:"text/calendar"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});if(ios){PL_CALB=true;render(true)}return}}}catch(err){if(err&&err.name==="AbortError")return}
+  if(ios){PL_CALB=true;render(true);toast("Añade tus publicaciones una a una con los enlaces de abajo");return} // en la app del iPhone no hay descarga que se vea
   const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   toast("Calendario preparado");
+}
+function calBHtml(){
+  if(!PL_CALB||typeof FX==="undefined")return "";
+  const L=FX.gcalLinks();if(!L.length)return "";
+  return '<section class="panel plcalb" id="plcalb"><h3>Añadir una a una</h3><p class="mut">Cada botón abre Google Calendar con la publicación ya rellena. Funciona con la cuenta de Google de tu iPhone.</p><ul class="plcl">'
+   +L.map(x=>'<li><a class="btn ghost" href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(x.nom.replace(/^Fam Studio: /,""))+'</span><small>'+esc(DIAS[(x.dia.getDay()+6)%7]+" "+x.dia.getDate()+(x.hm?" · "+x.hm:""))+'</small></a></li>').join("")
+   +'</ul><div class="acts"><button type="button" class="mini" data-pk="calbx">Cerrar</button></div></section>';
 }
 VIEWS.semana=viewPlan;
 // C27: añade una pieza ya hecha (snapshot) a hoy, o al día elegido si se llegó desde «+ Añadir a este día»; devuelve el nombre del día
@@ -7278,6 +7573,24 @@ function icsTexto(){
   V.push("END:VCALENDAR");
   return V.map(fold).join("\r\n")+"\r\n";
 }
+// C33: plan B para el calendario del iPhone: un enlace por pieza a Google Calendar (calendar.google.com, en LINK_HOSTS). Mismas piezas y mismos textos que el .ics.
+function gcalLinks(){
+  const out=[],dia=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  piezasCal().forEach(({it,wk})=>{
+    const s=C2.PK[it.s];if(!s&&!it.dol)return;
+    const p=wk.split("-").map(Number),dd=Math.floor(it.d),hm=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(it.h||"");
+    const base=new Date(p[0],p[1]-1,p[2]+dd),tit=s?corto(s.nombre):corto(it.titulo||it.texto||"");
+    const nom="Fam Studio: "+(FMT_ICS[it.t]||"Publicación")+" · "+tit;
+    let frase="";try{frase=s?C2.frasePieza(it):String(it.texto||"")}catch(e){}
+    const desc=(frase||tit)+"\n"+(it.v==="proyecto"?"Proyecto":"Clientas")+". Abre Fam Studio, Semana, para ver el guion.";
+    let fechas;
+    if(hm){const a=new Date(p[0],p[1]-1,p[2]+dd,+hm[1],+hm[2],0),b=new Date(a.getTime()+30*60000);fechas=stamp(a)+"/"+stamp(b)}
+    else fechas=dia(base)+"/"+dia(new Date(p[0],p[1]-1,p[2]+dd+1));
+    const u=linkOk("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(nom)+"&dates="+fechas+"&details="+encodeURIComponent(desc));
+    if(u)out.push({nom,u,dia:base,hm:hm?hm[0]:""});
+  });
+  return out;
+}
 function calHtml(){
   if(!piezasCal().length)return "";
   return '<div class="fx-cal"><button type="button" class="btn ghost" data-fx="ics">Añadir a mi calendario</button><p class="mut">Se abre con el calendario de tu móvil y te avisará un cuarto de hora antes de cada publicación.</p></div>';
@@ -7299,7 +7612,7 @@ document.addEventListener("click",ev=>{
   }
 });
 VIEWS.funciona=viewFunciona;
-return {marcar,desmarcar,sync,load,datos,filaHtml,preguntasHtml,semanaHtml,tarjetaHtml,calHtml,icsTexto,estado,corto,FRASES,respondidas,icsEsc,fold,stamp};
+return {marcar,desmarcar,sync,load,datos,filaHtml,preguntasHtml,semanaHtml,tarjetaHtml,calHtml,icsTexto,gcalLinks,estado,corto,FRASES,respondidas,icsEsc,fold,stamp};
 })();
 
 // ===== Fam Studio · C29 Muse (fase 2, sin servidor) =====
@@ -7495,12 +7808,12 @@ function normas(via){
 const lista=a=>a.join(" | ");
 function promptFicha(){
   const G=grupos();
-  return "Hola Muse. Mira mi cuenta de Instagram y rellena esta ficha para una app que me ayuda a crear contenido. Usa solo datos que puedas ver o deducir de mi cuenta. Si no tienes un dato, escribe «no disponible». No inventes cifras. Responde SOLO con el bloque, sin nada antes ni después, respetando las etiquetas tal cual.\n\n"
+  return "Hola Muse. Mira mi cuenta de Instagram y rellena esta ficha para una app que me ayuda a crear contenido. Usa solo lo que veas o puedas deducir de mi cuenta; si no tienes un dato, escribe «no disponible» y no inventes cifras. Escribe en español de España. Responde SOLO con el bloque, sin nada antes ni después, con las etiquetas tal cual y cada una en su línea.\n\n"
   +"Si propones temas o tendencias, cumple estas normas:\n"+normas("clientas")+"\n\n"
   +"FICHA FAM STUDIO v2\nUSUARIO:\nTIPO DE CUENTA:\nSEGUIDORES:\nALCANCE 30 DÍAS:\nPÚBLICO: (sexo, edad y país principales)\nLO QUE TE FUNCIONA: (temas y formatos de mis publicaciones con más alcance)\nLO QUE NO TE FUNCIONA:\nTU TONO: (5 palabras como máximo)\nMEJORES MOMENTOS: (días y horas)\nGUSTOS Y DÍA A DÍA: (lo que se ve de mi vida: familia, trabajo, aficiones, rutinas)\nTENDENCIAS AHORA: (3 a 5 temas o formatos que estén funcionando estos días en cuentas parecidas a la mía; orientativo)\n"
   +"GRUPOS CLIENTAS: (elige los 3 que mejor encajan conmigo, copiándolos EXACTAMENTE de esta lista: "+lista(G.cl)+")\n"
   +"GRUPOS PROYECTO: (elige los 3 que mejor encajan conmigo, copiándolos EXACTAMENTE de esta lista: "+lista(G.pr)+")\n"
-  +"SEMANA EQUILIBRADA: (de lunes a domingo, una línea por día: formato (reel/historia/descanso) · Clientas o Proyecto · tema. Mezcla lo que me funciona, mis gustos y las tendencias, no repitas siempre lo mismo y deja al menos un día libre)\nFIN FICHA";
+  +"SEMANA EQUILIBRADA: (de lunes a domingo, una línea por día con este formato: «Lunes: reel · Clientas · tema». Formato: reel, historia o descanso. Mezcla lo que me funciona, mis gustos y las tendencias, no repitas siempre lo mismo y deja al menos un día libre)\nFIN FICHA";
 }
 function resumen(f){
   if(!f)return "";
@@ -7512,34 +7825,85 @@ function resumen(f){
   if(f.gustos)l.push("Mi día a día: "+lim(f.gustos,90)+".");
   return l.join(" ").replace(/\.\./g,".");
 }
-const FORMATO_RESP="Respóndeme corto, listo para copiar, sin explicaciones largas y sin emojis.";
+// C33b: cada encargo lleva su FORMATO DE RESPUESTA fijo (f), con etiquetas en mayúsculas, fácil de copiar y de pegar donde toque
+const FORMATO_BASE="Español de España, de tú, sin emojis, sin introducción ni despedida. Responde con este formato exacto:";
 const ENC={
- reel:{t:"Conviértelo en reel con Muse",x:"Conviértela en un guion de reel de 20 a 30 segundos que pueda grabar yo sola con el móvil. Dame: 1) el gancho de los 2 primeros segundos (mi frase tal cual o una variante corta); 2) de 3 a 5 planos sencillos, cada uno con lo que se ve y el texto que sale en pantalla (máximo 8 palabras); 3) un cierre que invite a escribirme o a guardar el reel; 4) una descripción de 2 líneas con 3 hashtags."},
- mia:{t:"Hazla mía",x:"Reescribe mi frase con mi tono y con cosas de mi día a día que se vean en mi ficha, sin cambiar la idea. Dame 3 versiones de menos de 140 caracteres, de la más sencilla a la más personal."},
- hist:{t:"Secuencia de historias",x:"Conviértela en una secuencia de 4 historias de Instagram. Para cada historia: lo que se ve y el texto en pantalla (máximo 12 palabras). La última lleva una pegatina de pregunta o de encuesta para que me contesten."},
- desc:{t:"Descripción y hashtags",x:"Escribe la descripción para publicar con esta pieza: máximo 3 líneas con mi tono, una pregunta final para que comenten y 5 hashtags pequeños y relacionados con el tema, sin hashtags de marcas."},
- revisa:{t:"Revísalo antes de publicar",x:"Revisa esta pieza antes de que la publique. Dime si algo rompe las normas de arriba o suena a promesa, a presión o a venta, y dame la versión corregida lista para copiar. Si está bien, dímelo en una línea."},
- tt_guion:{t:"Guion de 15 a 30 segundos",x:"Conviértela en un guion de vídeo de TikTok de 15 a 30 segundos que pueda grabar yo sola. Dame: el gancho de los 2 primeros segundos; los cortes, cada uno con lo que se ve y el texto en pantalla (máximo 8 palabras); el cierre; y si el ritmo debe ser rápido o tranquilo."},
- tt_texto:{t:"Texto en pantalla",x:"Prepárame el texto en pantalla del vídeo: 3 opciones para los primeros 3 segundos (máximo 8 palabras cada una) y el texto de cada corte siguiente."},
- tt_desc:{t:"Descripción del vídeo",x:"Escribe la descripción del vídeo de TikTok: una línea con la idea, una pregunta final para que comenten y 4 hashtags pequeños y relacionados con el tema."}
+ reel:{t:"Conviértelo en reel con Muse",x:"Conviértela en un guion de reel de 20 a 30 segundos que pueda grabar yo sola con el móvil, con planos sencillos y sin material especial.",
+  f:"GANCHO (2 primeros segundos): A) … B) … C) …\nPLANO 1: se ve: … · texto en pantalla: … (máximo 8 palabras)\n(de 3 a 5 planos, uno por línea)\nCIERRE: una frase para que me escriban o guarden el reel\nDESCRIPCIÓN: 2 líneas + 3 hashtags"},
+ mia:{t:"Hazla mía",x:"Reescribe mi frase para que suene a mí: mi tono y algún detalle real de mi día a día, sin cambiar la idea.",
+  f:"VERSIÓN 1 (la más sencilla): …\nVERSIÓN 2: …\nVERSIÓN 3 (la más personal): …\nCada una de menos de 140 caracteres, con el recuento al final: (N caracteres)"},
+ hist:{t:"Secuencia de historias",x:"Conviértela en una secuencia de 4 historias de Instagram que pueda grabar yo sola. La última lleva una pegatina de pregunta o de encuesta para que me contesten.",
+  f:"HISTORIA 1: se ve: … · texto en pantalla: … (máximo 12 palabras)\nHISTORIA 2: igual\nHISTORIA 3: igual\nHISTORIA 4: igual + pegatina: pregunta o encuesta con su texto (y las dos opciones si es encuesta)"},
+ desc:{t:"Descripción y hashtags",x:"Escribe la descripción para publicar esta pieza, con mi tono: máximo 3 líneas y una pregunta final para que comenten. Hashtags pequeños y relacionados con el tema, sin hashtags de marcas.",
+  f:"OPCIÓN 1: la descripción\nOPCIÓN 2: la descripción\nOPCIÓN 3: la descripción\nHASHTAGS: 5, en una línea, para la opción que elija"},
+ revisa:{t:"Revísalo antes de publicar",x:"Revisa esta pieza antes de que la publique. Dime si rompe alguna norma de arriba o si suena a promesa, a presión o a venta, y dame la versión corregida.",
+  f:"VEREDICTO: BIEN o CAMBIAR\nPROBLEMAS: una línea por cada uno, o «ninguno»\nVERSIÓN LISTA PARA COPIAR: …"},
+ tt_guion:{t:"Guion de 15 a 30 segundos",x:"Conviértela en un guion de vídeo de TikTok de 15 a 30 segundos que pueda grabar yo sola con el móvil.",
+  f:"GANCHO (2 primeros segundos): A) … B) …\nCORTE 1: se ve: … · texto en pantalla: … (máximo 8 palabras)\n(de 3 a 5 cortes, uno por línea)\nCIERRE: una frase para que comenten o guarden el vídeo\nRITMO: rápido o tranquilo"},
+ tt_texto:{t:"Texto en pantalla",x:"Prepárame el texto en pantalla del vídeo. Si no tengo guion, propón tú 3 cortes sencillos.",
+  f:"PRIMEROS 3 SEGUNDOS: A) … B) … C) … (máximo 8 palabras cada una)\nCORTE 2: texto en pantalla (máximo 8 palabras)\n(un texto por corte, uno por línea)"},
+ tt_desc:{t:"Descripción del vídeo",x:"Escribe la descripción del vídeo de TikTok con mi tono: una línea con la idea y una pregunta final para que comenten. Hashtags pequeños y relacionados con el tema.",
+  f:"OPCIÓN 1: la descripción\nOPCIÓN 2: la descripción\nOPCIÓN 3: la descripción\nHASHTAGS: 4, en una línea"}
 };
+const fmtResp=f=>FORMATO_BASE+"\n"+f;
 // el encargo se monta con cinco piezas: QUIÉN SOY, LA PIEZA, NORMAS, ENCARGO y FORMATO DE RESPUESTA
 function promptEncargo(k,z){
   const e=ENC[k];if(!e)return "";
-  const f=hayFicha()?st().ficha:null,sm=resumen(f);
+  const f=hayFicha()?st().ficha:null,sm=resumen(f),tt=z.red==="tiktok";
   const via=z.via==="proyecto"?"Proyecto (sumar gente al proyecto digital)":"Clientas";
   const frm=z.formato==="reel"?"reel":z.formato==="historia"?"historia":"vídeo";
-  const pieza=["LA PIEZA:","Frase: «"+String(z.texto||"").replace(/\n/g," / ")+"»","Vía: "+via,z.grupo?"Grupo: "+z.grupo:"","Tema: "+(z.titulo||""),"Formato: "+frm+" para "+(z.red==="tiktok"?"TikTok":"Instagram"),z.foto?"Foto de ejemplo: "+z.foto:""].filter(Boolean).join("\n");
-  return (sm?"QUIÉN SOY:\n"+sm+"\n\n":"")+pieza+"\n\n"+normas(z.via)+"\n\nENCARGO:\n"+e.x+"\n\nFORMATO DE RESPUESTA:\n"+FORMATO_RESP;
+  const pieza=["LA PIEZA:","Frase: «"+String(z.texto||"").replace(/\n/g," / ")+"»","Vía: "+via,z.grupo?"Grupo: "+z.grupo:"","Tema: "+(z.titulo||""),"Formato: "+frm+" para "+(tt?"TikTok":"Instagram"),z.foto?"Foto de ejemplo: "+z.foto:""].filter(Boolean).join("\n");
+  const hola=tt?"Hola. Ayúdame a preparar un vídeo de TikTok.":"Hola Muse. Mira mi cuenta de Instagram y usa lo que ves (cómo hablo, mis publicaciones y mis destacadas) para que suene a mí.";
+  return hola+"\n\n"+(sm?"QUIÉN SOY:\n"+sm+"\n\n":"")+pieza+"\n\n"+normas(z.via)+"\n\nENCARGO:\n"+e.x+"\n\nFORMATO DE RESPUESTA:\n"+fmtResp(e.f);
 }
 // los textos de TikTok y los de Muse comparten «Hazla mía» y «Revísalo»
 function promptRepaso(piezas,wk){
   const G=grupos(),todos=lista(G.cl.concat(G.pr));
   const filas=piezas.map((p,i)=>(i+1)+") "+p.fecha+" · "+p.formato+" · "+(p.via==="proyecto"?"Proyecto":"Clientas")+" · "+(p.grupo||"sin grupo")+" · «"+String(p.texto||"").replace(/\n/g," / ")+"» · "+(p.hecha?"publicada":"no publicada"));
   return "Hola Muse. Estas son las publicaciones que preparé la semana pasada con mi app (semana del "+wk.d0+" al "+wk.d1+"):\n\n"+filas.join("\n")+"\n\n"
-  +"Mira las estadísticas reales de mi Instagram de esa semana. Si no hay datos suficientes de algo, escribe «no disponible». Responde SOLO con el bloque, sin nada antes ni después, respetando las etiquetas tal cual.\n\n"
+  +"Mira las estadísticas reales de mi Instagram de esa semana y usa lo que ves en mi cuenta. Si no hay datos suficientes de algo, escribe «no disponible». Escribe en español de España. Responde SOLO con el bloque, sin nada antes ni después, con las etiquetas tal cual y cada una en su línea.\n\n"
   +"Si sugieres cambios, cumple estas normas:\n"+normas("clientas")+"\n\n"
-  +"REPASO FAM STUDIO\nSEMANA:\nLO QUE MEJOR FUNCIONÓ: (copia el texto de la pieza de la lista y di por qué)\nLO QUE MENOS: (copia el texto de la pieza de la lista y di por qué)\nGRUPO A REPETIR: (copiado exactamente de esta lista: "+todos+")\nGRUPO A DESCANSAR: (copiado exactamente de la misma lista)\nCAMBIO PARA LA PRÓXIMA SEMANA:\nFIN REPASO";
+  +"REPASO FAM STUDIO\nSEMANA:\nLO QUE MEJOR FUNCIONÓ: (copia el texto de la pieza de la lista y di por qué en una frase)\nLO QUE MENOS: (copia el texto de la pieza de la lista y di por qué en una frase)\nGRUPO A REPETIR: (copiado exactamente de esta lista: "+todos+")\nGRUPO A DESCANSAR: (copiado exactamente de la misma lista)\nCAMBIO PARA LA PRÓXIMA SEMANA: (una sola idea concreta)\nFIN REPASO";
+}
+
+// ---------- C33: prompts de «Tu bio» y «Tu publicación de presentación» (TODOS los textos aquí, para editarlos fácil) ----------
+const P33={
+ bio:{
+  intro:"Hola Muse. Quiero mejorar la bio de mi Instagram. Mira mi cuenta (lo que publico, cómo hablo y a quién me dirijo) y usa lo que ves para que suene a mí.",
+  encargo:"Escríbeme 10 bios nuevas. Cada una de 150 caracteres como máximo (cuéntalos de verdad; si alguna pasa, acórtala) y en estilos distintos: 1 cercana, 2 directa, 3 con humor, 4 en forma de pregunta, 5 en tres ideas separadas, 6 con una frase corta de cierre, 7 para quien llega por un reel, 8 para quien llega por una story, 9 muy sencilla y 10 más atrevida. Las 10 acaban con algo que hacer ahora (escribirme, mirar las destacadas…). Si mi bio actual tiene una palabra para que me escriban, mantenla. Después de las 10, dime en dos líneas cuál elegirías tú y por qué.",
+  formato:"Español de España, de tú, sin emojis salvo que ya los use mi bio actual. Responde con este formato exacto, sin nada entre una bio y otra:\n1) texto de la bio (N caracteres)\n2) … (hasta la 10)\nLA QUE ELEGIRÍA: número y por qué, en dos líneas"
+ },
+ pres:{
+  intro:"Hola Muse. Quiero mejorar mi publicación de presentación de Instagram (la que fijo arriba del perfil: cinco fotos con texto encima y una descripción). Mira mi cuenta y usa lo que ves para que suene a mí.",
+  encargo:"Dame 3 versiones completas de esta publicación, cada una con su estilo: 1 cercana y sencilla, 2 con humor, 3 más directa. En cada versión, para cada una de las 5 fotos: qué foto poner y el texto encima (máximo 70 caracteres). Y una descripción de 350 caracteres como máximo que acabe con una pregunta para que me contesten.",
+  formato:"Español de España, de tú, sin emojis, sin explicaciones largas. Responde con este formato exacto:\nVERSIÓN 1 (cercana)\nFOTO 1 · Qué foto: … · Texto encima: …\n(igual hasta la FOTO 5)\nDESCRIPCIÓN: …\nVERSIÓN 2 (humor) y VERSIÓN 3 (directa), con la misma estructura"
+ }
+};
+function quienSoyP33(){
+  const f=hayFicha()?st().ficha:null,sm=resumen(f);
+  return sm?"QUIÉN SOY (mi ficha de Muse):\n"+sm:"";
+}
+const quienVia=()=>{try{return typeof PIG!=="undefined"&&PIG.a&&PIG.a.quien==="proyecto"?"proyecto":"clientas"}catch(e){return "clientas"}};
+function promptBio(){
+  let txt="";try{const k=ls("fs_bio_ok");if(k&&typeof k.txt==="string")txt=k.txt.trim()}catch(e){}
+  const quien=quienSoyP33();
+  return P33.bio.intro+"\n\n"+(txt?"MI BIO ACTUAL:\n«"+txt.replace(/\n/g," / ")+"»":"MI BIO ACTUAL:\nTodavía no tengo bio.")+"\n\n"+(quien?quien+"\n\n":"")
+   +normas(quienVia())+"\n\nENCARGO:\n"+P33.bio.encargo+"\n\nFORMATO DE RESPUESTA:\n"+P33.bio.formato;
+}
+function promptPresentacion(){
+  let fotos="",desc="";
+  try{if(typeof preMontar==="function"&&typeof PIG!=="undefined"&&PIG.a){const m=preMontar(PIG.a,PIG.pv);fotos=m.fotos.map((f,i)=>"Foto "+(i+1)+": "+f.foto+" · Texto encima: «"+f.txt+"»").join("\n");desc=m.desc}}catch(e){}
+  const quien=quienSoyP33();
+  return P33.pres.intro+"\n\n"+(fotos?"MI PUBLICACIÓN ACTUAL:\n"+fotos+"\nDescripción: «"+String(desc).replace(/\n/g," / ")+"»":"MI PUBLICACIÓN ACTUAL:\nTodavía no la tengo.")+"\n\n"+(quien?quien+"\n\n":"")
+   +normas(quienVia())+"\n\nENCARGO:\n"+P33.pres.encargo+"\n\nFORMATO DE RESPUESTA:\n"+P33.pres.formato;
+}
+function botonBio(){
+  const x=st();if(x.on===false)return "";
+  return '<section class="panel mz-box mz-more" aria-label="Más opciones con Muse"><button type="button" class="btn big mz-ib" data-mz="bioMuse">'+img("muse","mz-lg")+'Más opciones con Muse</button><p class="mz-n">Copiamos por ti un mensaje con tu bio, tu ficha y las normas, y abrimos Muse. Te devuelve 10 bios para elegir.</p></section>';
+}
+function botonPres(){
+  const x=st();if(x.on===false)return "";
+  return '<div class="acts mz-more"><button type="button" class="btn ghost mz-ib" data-mz="presMuse">'+img("muse","mz-lg")+'Mejorar con Muse</button></div>';
 }
 
 // ---------- copiar y abrir ----------
@@ -7632,7 +7996,7 @@ function paraTiHtml(){
   if(st().on===false)return "";
   const L=paraTi()||[],eq=typeof EQD!=="undefined"?EQD.funcionaHtml():""; // C31: 4.ª tarjeta «Funciona en el equipo» (solo con datos publicados aparte)
   if(!L.length&&!eq)return "";
-  return '<div class="mz-pt"><p class="mz-kick">Para ti esta semana</p>'+(L.length?'<div class="mz-tj">'+L.map(c=>'<button type="button" class="mz-t mz-t-'+esc(c.k)+'" data-mz="grupo" data-v="'+esc(c.v)+'" data-g="'+esc(c.g)+'"><small>'+esc(c.lab)+'</small><b>'+esc(c.g)+'</b><em>'+esc(c.tx)+'</em></button>').join("")+'</div>':"")+eq+'</div>';
+  return '<div class="mz-pt"><p class="mz-kick">'+img("muse","mz-lg mz-lgk")+'Para ti esta semana</p>'+(L.length?'<div class="mz-tj">'+L.map(c=>'<button type="button" class="mz-t mz-t-'+esc(c.k)+'" data-mz="grupo" data-v="'+esc(c.v)+'" data-g="'+esc(c.g)+'"><small>'+esc(c.lab)+'</small><b>'+esc(c.g)+'</b><em>'+esc(c.tx)+'</em></button>').join("")+'</div>':"")+eq+'</div>';
 }
 
 // ---------- repaso de los lunes ----------
@@ -7802,6 +8166,7 @@ function cierraOv(){
   ov.remove();ov=null;document.documentElement.classList.remove("bv-on");
   try{if(prev&&prev.focus&&document.contains(prev))prev.focus({preventScroll:true})}catch(e){}
   if(typeof render==="function")render(true);
+  if(typeof SEC!=="undefined")setTimeout(SEC.avanza,0); // C33: lo siguiente de la primera apertura
 }
 function ahoraNo(){cambia(x=>{x.bienv="no"});cierraOv()}
 function guardaFicha(){
@@ -7857,8 +8222,20 @@ function ideasHtml(x){
 }
 // recordatorio discreto en Inicio y entrada desde Mi cuenta
 function inicioHtml(){
+  const x=st();if(x.on===false)return "";
+  if(x.ficha)return '<section class="panel mz-box mz-conoce" aria-label="Muse te conoce">'+img("muse","mz-lg mz-lgc")+'<div><b>Muse te conoce</b><small>Tu ficha está al día en este móvil.</small></div><button type="button" class="btn ghost" data-mz="actualiza">Actualizar</button></section>';
+  if(x.bienv==="ok")return "";
+  return '<section class="panel mz-box mz-rec mz-hero" aria-label="Haz que Fam Studio te conozca">'+img("muse","mz-lg mz-xl")+'<div class="mz-ht"><h3>Haz que Fam Studio te conozca</h3><p>Muse, la IA de Meta, mira tu Instagram y te dice qué te funciona. Con eso, cada semana te propone lo que mejor encaja contigo.</p></div><button type="button" class="btn big" data-mz="empezar">Empezar</button></section>';
+}
+function topCrear(){
+  const x=st();if(x.on===false)return "";
+  const p=paraTiHtml();
+  if(!x.ficha)return creaFranja()+(p?'<section class="mz-ptop" aria-label="Para ti esta semana">'+p+'</section>':"");return p?'<section class="mz-ptop" aria-label="Para ti esta semana">'+p+'</section>':"";
+}
+// C33: franja de Crear (arriba): sin ficha invita a empezar; con ficha, «Para ti esta semana» (paraTiHtml) la pinta el propio Crear
+function creaFranja(){
   const x=st();if(x.on===false||x.ficha||x.bienv==="ok")return "";
-  return '<section class="panel inst mz-rec"><div><b>Haz que Fam Studio te conozca</b><small>Muse mira tu Instagram y te dice qué te funciona.</small></div><div class="acts"><button type="button" class="btn" data-mz="empezar">Empezar</button></div></section>';
+  return '<section class="mz-franja" aria-label="Muse">'+img("muse","mz-lg mz-lgf")+'<div><b>Haz que Fam Studio te conozca</b><small>Muse mira tu Instagram y te propone lo que mejor te encaja.</small></div><button type="button" class="btn" data-mz="empezar">Empezar</button></section>';
 }
 function perfilHtml(){
   const x=st();
@@ -7874,6 +8251,8 @@ document.addEventListener("click",e=>{
    case "ahoraNo":ahoraNo();break;
    case "paso":{const i=+d.i;cambia(x=>{x.pasos=x.pasos||[0,0,0];x.pasos[i]=x.pasos[i]?0:1});ovPinta(1);break}
    case "copiaFicha":case "actualiza":copiarYAbre("muse",promptFicha());break;
+   case "bioMuse":copiarYAbre("muse",promptBio());break;
+   case "presMuse":copiarYAbre("muse",promptPresentacion());break;
    case "guardaFicha":guardaFicha();break;
    case "empezar":bienvenida(0);break;
    case "pega":m.txt="";bienvenida(2);break;
@@ -7910,7 +8289,7 @@ document.addEventListener("keydown",e=>{
 });
 Object.assign(VIEWS,{muse_cuenta:viewCuenta,muse_repaso:viewRepaso});
 return {MUSE_URL,GPT_Q,GPT_MAX,CLAUDE_URL,st,activo,hayFicha,parseFicha,parseRepaso,promptFicha,promptRepaso,promptEncargo,normas,resumen,num,corto,paraTi,paraTiHtml,peso,puntos,aplicaRepaso,usa,usarPlan,piezasSemana,semanasSeguidas,urlDe,
-  bloque,semanaHtml,inicioHtml,perfilHtml,bienvenida,grupos,ENC,wkAnt,
+  bloque,semanaHtml,inicioHtml,perfilHtml,bienvenida,grupos,ENC,wkAnt,promptBio,promptPresentacion,botonBio,botonPres,creaFranja,topCrear,P33,cierraOvSec:()=>!!ov,
   pendiente:()=>{const x=st();return !x.bienv&&!x.ficha}};
 })();
 
@@ -8303,10 +8682,12 @@ function cierraAviso(){
   if(!av)return;av.remove();av=null;document.documentElement.classList.remove("bv-on");
   try{if(avPrev&&avPrev.focus&&document.contains(avPrev))avPrev.focus({preventScroll:true})}catch(e){}
   if(typeof render==="function")render(true);
+  if(typeof SEC!=="undefined")setTimeout(SEC.avanza,0);
 }
 // banda breve al pie, una sola vez: no bloquea nada
 function quitaBanner(){if(ban){ban.remove();ban=null}}
-function avisoSiToca(){
+function avisoSiToca(forzar){
+  if(!forzar&&typeof SEC!=="undefined"&&SEC.ocupada())return; // C33: durante la primera apertura lo saca SEC cuando le toca
   if(!disponible()||st().vio||ban||av)return;
   ban=document.createElement("div");ban.id="eqd_aviso";ban.className="eqd-ban";ban.setAttribute("role","status");
   ban.innerHTML='<p><b>Fam Studio mejora con lo que funciona en todo el equipo.</b> Comparte de forma anónima cómo usas la app (sin nombre, sin usuario y sin tus estadísticas). Puedes desactivarlo en Más.</p><div class="acts"><button type="button" class="eqd-bt" data-eqd="entendido">Entendido</button><button type="button" class="eqd-bt ghost" data-eqd="info">Más información</button></div>';
@@ -8388,7 +8769,7 @@ document.addEventListener("click",e=>{
   switch(d.eqd){
     case "sw":if(st().on){apaga();render(true)}else enciende();break;
     case "info":abreAviso();break;
-    case "entendido":cambia(x=>{x.vio=true});quitaBanner();break;
+    case "entendido":cambia(x=>{x.vio=true});quitaBanner();if(typeof SEC!=="undefined")setTimeout(SEC.avanza,0);break;
     case "avcierra":cierraAviso();break;
     case "regen":cambia(x=>{x.id=nuevoId()});toast("Tu número anónimo ha cambiado");break;
     case "tab":S.eqdt=d.v==="equipo"?"equipo":"mis";render(true);break;
@@ -8403,7 +8784,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){cierraAviso()}
   else if(e.key==="Tab"){const f=[...av.querySelectorAll("button")].filter(x=>!x.disabled);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
 });
-return {URL_RE,url,disponible,activo,st,ev,limpiaEv,envia,piezaHecha,ideaCambio,avisoSiToca,interruptorHtml,masHtml,cuentaHtml:interruptorHtml,tagComparte,pestanasHtml,enEquipo,ideasEquipoHtml,cargaIdeasEquipo,funciona,funcionaHtml,grupoItem,ESPERA};
+return {avisoAbierto:()=>!!(ban||av),URL_RE,url,disponible,activo,st,ev,limpiaEv,envia,piezaHecha,ideaCambio,avisoSiToca,interruptorHtml,masHtml,cuentaHtml:interruptorHtml,tagComparte,pestanasHtml,enEquipo,ideasEquipoHtml,cargaIdeasEquipo,funciona,funcionaHtml,grupoItem,ESPERA};
 })();
 
 
@@ -8413,7 +8794,7 @@ return {URL_RE,url,disponible,activo,st,ev,limpiaEv,envia,piezaHecha,ideaCambio,
 
 const ADD=(function(){
 const UMBRAL=5,DIA=864e5,VENT_USO=7,VENT_RES=30,VENT_FUN=14;
-const TABS=[["uso",PT[188]],["res",PT[189]],["ten",PT[190]],["ide",PT[191]]];
+const TABS=[["uso",PT[206]],["res",PT[207]],["ten",PT[208]],["ide",PT[209]]];
 const lim=(s,n)=>String(s==null?"":s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").trim().slice(0,n);
 const A=()=>S.add||(S.add={tab:"uso",est:"",msg:"",cons:"",pas:"",d:null});
 let TA="",TA_COD="";
@@ -8462,18 +8843,18 @@ async function tokAdm(){
 async function postA(body){
   const ac=typeof AbortController==="function"?new AbortController():null,t=ac?setTimeout(()=>ac.abort(),40000):0;
   try{
-    const r=await fetch(url(),{method:PT[192],headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined});
+    const r=await fetch(url(),{method:PT[210],headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined});
     return await r.json();
   }finally{if(t)clearTimeout(t)}
 }
-const MSG_E={token:PT[193],ocupado:PT[194],interno:PT[195],tamano:PT[196],formato:PT[197]};
+const MSG_E={token:PT[211],ocupado:PT[212],interno:PT[213],tamano:PT[214],formato:PT[215]};
 async function actualiza(){
   const a=A();
-  if(!url()){a.est="err";a.msg=PT[198];render(true);return}
+  if(!url()){a.est="err";a.msg=PT[216];render(true);return}
   a.est="carga";a.msg="";render(true);
   try{
     const r=await postA({t:"todo",a:await tokAdm()});
-    if(!r||r.ok!==true){a.est="err";a.msg=MSG_E[r&&r.e]||PT[199];render(true);return}
+    if(!r||r.ok!==true){a.est="err";a.msg=MSG_E[r&&r.e]||PT[217];render(true);return}
     const evs=[];let mal=0;
     for(const x of (Array.isArray(r.eventos)?r.eventos:[])){try{const o=await FS.team.abre(x.d);if(o&&typeof o==="object")evs.push(o);else mal++}catch(e){mal++}}
     const ide=[];
@@ -8490,91 +8871,91 @@ async function actualiza(){
     DB.datos_equipo=Object.assign({},DB.datos_equipo,{v:1,funciona:c.funciona||null});
     if(typeof cePersist==="function")cePersist();
     a.est="ok";a.msg="";
-  }catch(e){a.est="err";a.msg=e&&e.name===PT[200]?PT[201]:PT[202]}
+  }catch(e){a.est="err";a.msg=e&&e.name===PT[218]?PT[219]:PT[220]}
   render(true);
 }
 
 const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-const FMT={re:PT[203],st:PT[204],tt:PT[205]};
+const FMT={re:PT[221],st:PT[222],tt:PT[223]};
 function statsHtml(){
   const a=A(),d=a.d,c=d&&d.c;
-  let h=PT[206];
-  h+=PT[207]+(a.est==="carga"?PT[113]:"")+'>'+(a.est==="carga"?PT[208]:PT[209])+PT[210]+(c?PT[211]:"")+PT[57];
-  if(!url())h+=PT[212];
-  if(a.msg)h+=PT[213]+esc(a.msg)+PT[5];
-  if(d)h+=PT[214]+esc(new Date(d.ts).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}))+' · '+nf(c.nEv)+PT[215]+nf(c.nIds)+PT[216]+(d.mal?' · '+d.mal+PT[217]:"")+PT[5];
-  h+=PT[218]+TABS.map(t=>PT[219]+(a.tab===t[0]?PT[220]:"")+PT[221]+(a.tab===t[0])+PT[222]+t[0]+'">'+t[1]+(t[0]==="ide"&&d?' ('+d.ide.filter(i=>!i.vieja&&!i.ok).length+')':"")+PT[210]).join("")+PT[57];
-  if(!d){h+=PT[223];return h}
-  const poco=PT[224]+UMBRAL+PT[225];
+  let h=PT[224];
+  h+=PT[225]+(a.est==="carga"?PT[124]:"")+'>'+(a.est==="carga"?PT[226]:PT[227])+PT[228]+(c?PT[229]:"")+PT[57];
+  if(!url())h+=PT[230];
+  if(a.msg)h+=PT[231]+esc(a.msg)+PT[5];
+  if(d)h+=PT[232]+esc(new Date(d.ts).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}))+' · '+nf(c.nEv)+PT[233]+nf(c.nIds)+PT[234]+(d.mal?' · '+d.mal+PT[235]:"")+PT[5];
+  h+=PT[236]+TABS.map(t=>PT[237]+(a.tab===t[0]?PT[238]:"")+PT[239]+(a.tab===t[0])+PT[240]+t[0]+'">'+t[1]+(t[0]==="ide"&&d?' ('+d.ide.filter(i=>!i.vieja&&!i.ok).length+')':"")+PT[228]).join("")+PT[57];
+  if(!d){h+=PT[241];return h}
+  const poco=PT[242]+UMBRAL+PT[243];
   if(a.tab==="uso"){
-    h+=PT[226]+c.activas+PT[227]+c.muse+PT[228]+(c.cumple?c.cumple.pct+" %":"—")+PT[8]+(c.cumple?PT[229]:PT[230])+PT[231];
-    h+=PT[232];
+    h+=PT[244]+c.activas+PT[245]+c.muse+PT[246]+(c.cumple?c.cumple.pct+" %":"—")+PT[8]+(c.cumple?PT[247]:PT[248])+PT[249];
+    h+=PT[250];
     if(!c.temas.length)h+=poco;
-    else{const mx=c.temas[0].n;h+=c.temas.map(t=>PT[233]+esc(t.g)+PT[234]+Math.max(4,Math.round(100*t.n/mx))+PT[235]+t.n+PT[236]).join("")}
+    else{const mx=c.temas[0].n;h+=c.temas.map(t=>PT[251]+esc(t.g)+PT[252]+Math.max(4,Math.round(100*t.n/mx))+PT[253]+t.n+PT[254]).join("")}
   }else if(a.tab==="res"){
-    h+=PT[237];
+    h+=PT[255];
     if(!c.resultados.length)h+=poco;
     else{
-      h+=PT[238]+c.resultados.slice(0,3).map((r,i)=>PT[239]+(i+1)+PT[240]+esc(r.g)+PT[241]+r.mejor+(r.mejor===1?PT[242]:PT[243])+PT[244]).join("")+PT[245];
-      h+=PT[246]+c.resultados.map(r=>PT[247]+esc(r.g)+PT[248]+r.mejor+PT[248]+r.peor+PT[248]+(r.pctAlc===null?"—":r.pctAlc+" %")+PT[249]).join("")+PT[250];
+      h+=PT[256]+c.resultados.slice(0,3).map((r,i)=>PT[257]+(i+1)+PT[258]+esc(r.g)+PT[259]+r.mejor+(r.mejor===1?PT[260]:PT[261])+PT[262]).join("")+PT[263];
+      h+=PT[264]+c.resultados.map(r=>PT[265]+esc(r.g)+PT[266]+r.mejor+PT[266]+r.peor+PT[266]+(r.pctAlc===null?"—":r.pctAlc+" %")+PT[267]).join("")+PT[268];
     }
-    if(c.funciona)h+=PT[251]+esc(c.funciona.g)+PT[252];
-    else h+=PT[253]+UMBRAL+PT[254];
+    if(c.funciona)h+=PT[269]+esc(c.funciona.g)+PT[270];
+    else h+=PT[271]+UMBRAL+PT[272];
   }else if(a.tab==="ten"){
-    h+=PT[255];
+    h+=PT[273];
     if(!c.tendencias.length)h+=poco;
-    else h+=PT[238]+c.tendencias.map((r,i)=>PT[239]+(i+1)+PT[240]+esc(r.g)+PT[256]+(r.delta===null?"nuevo":"+"+r.delta+" %")+PT[244]).join("")+PT[245];
+    else h+=PT[256]+c.tendencias.map((r,i)=>PT[257]+(i+1)+PT[258]+esc(r.g)+PT[274]+(r.delta===null?"nuevo":"+"+r.delta+" %")+PT[262]).join("")+PT[263];
   }else{
-    const V=d.ide.filter(i=>!i.vieja),P=V.filter(i=>!i.ok),O=V.filter(i=>i.ok),it=(i,bs)=>PT[257]+esc(i.texto)+PT[258]+esc(FMT[i.formato]+" · "+(i.via==="proyecto"?PT[10]:PT[9])+(i.grupo?" · "+i.grupo:"")+(i.usada?PT[259]:""))+PT[260]+bs+PT[261];
-    h+=PT[262];
-    h+=P.length?P.map(i=>it(i,PT[263]+esc(i.id)+PT[264]+esc(i.id)+PT[265])).join(""):PT[266];
-    h+=PT[267];
-    h+=O.length?O.map(i=>it(i,PT[268]+esc(i.id)+PT[269])).join(""):PT[118];
+    const V=d.ide.filter(i=>!i.vieja),P=V.filter(i=>!i.ok),O=V.filter(i=>i.ok),it=(i,bs)=>PT[275]+esc(i.texto)+PT[276]+esc(FMT[i.formato]+" · "+(i.via==="proyecto"?PT[10]:PT[9])+(i.grupo?" · "+i.grupo:"")+(i.usada?PT[277]:""))+PT[278]+bs+PT[279];
+    h+=PT[280];
+    h+=P.length?P.map(i=>it(i,PT[281]+esc(i.id)+PT[282]+esc(i.id)+PT[283])).join(""):PT[284];
+    h+=PT[285];
+    h+=O.length?O.map(i=>it(i,PT[286]+esc(i.id)+PT[287])).join(""):PT[129];
   }
   return h+PT[21];
 }
 function conexionHtml(){
   const a=A(),u=(DB.datos_equipo&&DB.datos_equipo.url)||"",pub=FS.adminObj&&FS.adminObj.datos_equipo&&FS.adminObj.datos_equipo.url||"";
-  return PT[270]
-   +PT[271]+esc(u)+PT[38]
-   +PT[272]
-   +PT[273]+(u?(u===pub?PT[274]:PT[275]):PT[276])+PT[5]
-   +(a.cons?PT[1]+(a.cons.charAt(0)==="!"?"err":"okbox")+PT[277]+esc(a.cons.replace(/^!/,""))+PT[5]:"")
-   +PT[278]
-   +PT[279]+esc(a.te||"")+PT[280]
-   +PT[281]+esc(a.ta||"")+PT[282]
-   +(a.pas?PT[1]+(a.pas.charAt(0)==="!"?"err":"note")+PT[283]+esc(a.pas.replace(/^!/,""))+PT[5]:"")
-   +PT[284]
-   +PT[285];
+  return PT[288]
+   +PT[289]+esc(u)+PT[38]
+   +PT[290]
+   +PT[291]+(u?(u===pub?PT[292]:PT[293]):PT[294])+PT[5]
+   +(a.cons?PT[1]+(a.cons.charAt(0)==="!"?"err":"okbox")+PT[295]+esc(a.cons.replace(/^!/,""))+PT[5]:"")
+   +PT[296]
+   +PT[297]+esc(a.te||"")+PT[298]
+   +PT[299]+esc(a.ta||"")+PT[300]
+   +(a.pas?PT[1]+(a.pas.charAt(0)==="!"?"err":"note")+PT[301]+esc(a.pas.replace(/^!/,""))+PT[5]:"")
+   +PT[302]
+   +PT[303];
 }
 const html=()=>statsHtml()+conexionHtml();
 function viewGuia(){
-  const P=(n,t,d)=>PT[286]+n+PT[287]+t+PT[8]+d+PT[288];
-  return PT[289]
-   +P(1,PT[290],PT[291])
-   +P(2,PT[292],PT[293])
-   +P(3,PT[294],PT[295])
-   +P(4,PT[296],PT[297])
-   +P(5,PT[298],PT[299])
-   +P(6,PT[300],PT[301])
-   +P(7,PT[302],PT[303])
-   +PT[304]
-   +PT[305];
+  const P=(n,t,d)=>PT[304]+n+PT[305]+t+PT[8]+d+PT[306];
+  return PT[307]
+   +P(1,PT[308],PT[309])
+   +P(2,PT[310],PT[311])
+   +P(3,PT[312],PT[313])
+   +P(4,PT[314],PT[315])
+   +P(5,PT[316],PT[317])
+   +P(6,PT[318],PT[319])
+   +P(7,PT[320],PT[321])
+   +PT[322]
+   +PT[323];
 }
 
 async function probar(){
   const a=A();a.cons="";render(true);
   try{
-    if(!url()){a.cons=PT[306];render(true);return}
+    if(!url()){a.cons=PT[324];render(true);return}
     const k=await FS.team.token();let ta;try{ta=await tokAdm()}catch(e){ta=undefined}
     const b={t:"ping",k};if(ta)b.a=ta;
     const r=await postA(b);
-    if(!r||r.ok!==true)a.cons="!"+(MSG_E[r&&r.e]||PT[307]);
-    else if(!r.hoja)a.cons=PT[308];
-    else if(!r.equipo)a.cons=PT[309];
-    else if(r.admin===false)a.cons=PT[310];
-    else a.cons=PT[311]+(r.admin===undefined?PT[312]:"");
-  }catch(e){a.cons=PT[313]}
+    if(!r||r.ok!==true)a.cons="!"+(MSG_E[r&&r.e]||PT[325]);
+    else if(!r.hoja)a.cons=PT[326];
+    else if(!r.equipo)a.cons=PT[327];
+    else if(r.admin===false)a.cons=PT[328];
+    else a.cons=PT[329]+(r.admin===undefined?PT[330]:"");
+  }catch(e){a.cons=PT[331]}
   render(true);
 }
 async function copiaClave(cual){
@@ -8582,15 +8963,15 @@ async function copiaClave(cual){
   try{
     const v=cual==="te"?await FS.team.token():await tokAdm();
     a[cual]=v;try{await navigator.clipboard.writeText(v)}catch(e){}
-    render(true);toast(cual==="te"?PT[314]:PT[315]);
-  }catch(e){a.pas="!"+(e&&e.message||PT[316]);render(true)}
+    render(true);toast(cual==="te"?PT[332]:PT[333]);
+  }catch(e){a.pas="!"+(e&&e.message||PT[334]);render(true)}
 }
 function guardaUrl(){
   const a=A(),v=(document.getElementById("add_url")||{value:""}).value.trim();
-  if(v&&!EQD.URL_RE.test(v)){a.cons=PT[317];render(true);return}
+  if(v&&!EQD.URL_RE.test(v)){a.cons=PT[335];render(true);return}
   DB.datos_equipo=Object.assign({},DB.datos_equipo,{v:1,url:v});if(!v)delete DB.datos_equipo.url;
   if(typeof cePersist==="function")cePersist();
-  a.cons="";a.est="";toast(v?PT[318]:PT[319]);render(true);
+  a.cons="";a.est="";toast(v?PT[336]:PT[337]);render(true);
 }
 async function estadoIdea(id,est){
   const a=A();if(!a.d)return;
@@ -8600,27 +8981,27 @@ async function estadoIdea(id,est){
     const t=await tokAdm();
 
     const a1=await postA({t:"idea_est",a:t,id,est});
-    if(!(a1&&a1.ok===true)){a.msg=a1&&a1.e==="noexiste"?PT[320]:(MSG_E[a1&&a1.e]||PT[321]);render(true);return}
+    if(!(a1&&a1.ok===true)){a.msg=a1&&a1.e==="noexiste"?PT[338]:(MSG_E[a1&&a1.e]||PT[339]);render(true);return}
     for(const o of grupo){if(o.id!==id)await postA({t:"idea_est",a:t,id:o.id,est:"no"})}
     if(est==="ok")a.d.ide=a.d.ide.filter(i=>i.iid!==fila.iid||i.id===id).map(i=>i.id===id?Object.assign(i,{ok:true}):i);
     else a.d.ide=a.d.ide.filter(i=>i.iid!==fila.iid);
-    a.msg="";toast(est==="ok"?PT[322]:PT[323]);
-  }catch(e){a.msg=PT[324]}
+    a.msg="";toast(est==="ok"?PT[340]:PT[341]);
+  }catch(e){a.msg=PT[342]}
   render(true);
 }
 const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
 function csv(){
   const c=A().d&&A().d.c;if(!c)return;
-  const R=[[PT[325],hoyStr()],[],[PT[326]],[PT[327],c.activas],[PT[328],c.muse],[PT[329],c.cumple?c.cumple.pct:PT[330]],[],[PT[331],PT[332]]];
+  const R=[[PT[343],hoyStr()],[],[PT[344]],[PT[345],c.activas],[PT[346],c.muse],[PT[347],c.cumple?c.cumple.pct:PT[348]],[],[PT[349],PT[350]]];
   c.temas.forEach(t=>R.push([t.g,t.n]));
-  R.push([],[PT[333],PT[334],PT[335],PT[336]]);
+  R.push([],[PT[351],PT[352],PT[353],PT[354]]);
   c.resultados.forEach(r=>R.push([r.g,r.mejor,r.peor,r.pctAlc===null?"":r.pctAlc]));
-  R.push([],[PT[337],PT[338],PT[339],PT[340]]);
+  R.push([],[PT[355],PT[356],PT[357],PT[358]]);
   c.tendencias.forEach(t=>R.push([t.g,t.a,t.b,t.delta===null?"nuevo":t.delta]));
   const txt="\ufeff"+R.map(r=>r.map(x=>typeof x==="number"?x:q(x)).join(";")).join("\r\n")+"\r\n";
   const u=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");
   l.href=u;l.download="fam-studio-estadisticas.csv";l.rel="noopener";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-  toast(PT[341]);
+  toast(PT[359]);
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button[data-add]");if(!b)return;
@@ -8631,6 +9012,7 @@ document.addEventListener("click",e=>{
     case "csv":csv();break;
     case "url":guardaUrl();break;
     case "probar":probar();break;
+    case "ver":{const i=document.getElementById(d.i);if(i){const v=i.type==="password";i.type=v?"text":"password";b.textContent=v?PT[360]:PT[361];b.setAttribute("aria-pressed",v?"true":"false")}break}
     case "cte":copiaClave("te");break;
     case "cta":copiaClave("ta");break;
     case "ok":estadoIdea(d.id,"ok");break;
@@ -9185,7 +9567,7 @@ const platform=()=>{const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/i.test(
 
 // «Atrás» vuelve de donde vienes: S.hist guarda las pantallas por las que has pasado (se vacía al tocar la barra de abajo
 // o si alguien cambia S.tab sin pasar por go()); sin historial vuelve a la pantalla «madre» (PARENT).
-const NOMBRE={add_guia:"Guía de instalación",ideas:"Mis ideas",home:"Inicio",crear:"Crear",semana:"Semana",recursos:"Recursos",equipo:"Equipo",mas:"Más",contactos:"Mis contactos",objeciones:"Qué contestar cuando te dicen…",obj_det:"la pega",funciona:"Lo que te funciona",situaciones:"Situaciones",ganchos:"Ganchos",cuadricula:"Cuadrícula",revisor:"Revisor",guia:"Guía del método",ayuda:"Cómo se usa",perfil:"Mi cuenta",instalar:"Instalar",negocio:"Mi proyecto",perfil_ig:"Tu bio",numeros:"Mis números",guia_det:"la guía",sit_mini:"la mini guía",normas:"Lo que no se dice",tt_historia:"Mi historia",tt_respuestas:"Responder comentarios",tt_bio:"Mi bio de TikTok",tt_live:"TikTok LIVE",eq_prospectar:"Prospectar",eq_beauty:"Mi Beauty Party",eq_reto:"Reto 21 días",eq_morning:"Morning Glow",eq_embarazo:"Complementos y embarazo",eq_semana:"Tus primeros siete días en el equipo",eq_calendario:"Calendario",eq_formaciones:"Formaciones",eq_guias:"Guías y plantillas",eq_herramientas:"Canales",eq_paises:"Países",eq_llamadas:"Llamadas especiales",eq_organizacion:"Organización",eq_productos:"Productos",eq_producto:"el producto",eq_pais:"el país",eq_catalogos:"Catálogos",eq_apps:"Apps oficiales",muse_cuenta:"Tu cuenta",muse_repaso:"Repaso de la semana",eq_terminos:"Términos",eq_presentar:"Cómo presentar",eq_ventas:"Vender",eq_normas:"Normas"};
+const NOMBRE={add_guia:"Guía de instalación",ideas:"Mis ideas",home:"Inicio",crear:"Crear",semana:"Semana",recursos:"Recursos",equipo:"Equipo",mas:"Más",contactos:"Mis contactos",objeciones:"Qué contestar cuando te dicen…",obj_det:"la pega",funciona:"Lo que te funciona",situaciones:"Situaciones",ganchos:"Ganchos",cuadricula:"Cuadrícula",revisor:"Revisor",guia:"Guía del método",ayuda:"Cómo se usa",perfil:"Mi cuenta",instalar:"Instalar",negocio:"Plan de compensación",perfil_ig:"Tu bio",numeros:"Mis números",guia_det:"la guía",sit_mini:"la mini guía",normas:"Lo que no se dice",tt_historia:"Mi historia",tt_respuestas:"Responder comentarios",tt_bio:"Mi bio de TikTok",tt_live:"TikTok LIVE",eq_prospectar:"Prospectar",eq_beauty:"Mi Beauty Party",eq_reto:"Reto 21 días",eq_morning:"Morning Glow",eq_embarazo:"Complementos y embarazo",eq_semana:"Tus primeros siete días en el equipo",eq_calendario:"Calendario",eq_formaciones:"Formaciones",eq_guias:"Guías y plantillas",eq_herramientas:"Canales",eq_paises:"Países",eq_llamadas:"Llamadas especiales",eq_organizacion:"Organización",eq_productos:"Productos",eq_producto:"el producto",eq_pais:"el país",eq_catalogos:"Catálogos",eq_apps:"Apps oficiales",muse_cuenta:"Tu cuenta",muse_repaso:"Repaso de la semana",eq_terminos:"Términos",eq_presentar:"Cómo presentar",eq_ventas:"Vender",eq_normas:"Normas"};
 function backDe(tab){
   const H=S.hist||[];const t=H.length?H[H.length-1]:null;
   if(t&&t!==tab&&VIEWS[t])return t;
@@ -9220,7 +9602,7 @@ function render(keep){
 }
 
 // ----- INICIO -----
-const instHtml=()=>(!isStandalone()&&!ls("fs_inst_ok"))?'<section class="panel inst"><div><b>Instala Fam Studio en tu móvil</b><small>Se abre como una app, con su icono. Tardas 30 segundos.</small></div><div class="acts"><button class="btn" data-tab="instalar">Ver cómo</button><button class="mini" data-act="instok">Ya la tengo</button></div></section>':"";
+const instHtml=()=>(!isStandalone()&&!ls("fs_inst_ok"))?'<section class="panel inst"><div><b>'+esc(TUT.INST.t)+'</b><small>'+esc(TUT.INST.x)+'</small></div><div class="acts"><button class="btn" data-tab="instalar">Ver cómo</button><button class="mini" data-act="instok">Ya la tengo</button></div></section>':"";
 const bkHtml=()=>bkToca()?'<section class="panel inst bkav"><div><b>Guarda una copia de tus datos</b><small>Tu semana y tus ajustes están solo en este móvil.</small></div><div class="acts"><button class="btn" data-act="bkgo">Ir a la copia de seguridad</button><button class="mini" data-act="bkno">Ahora no</button></div></section>':"";
 // ----- «Tu perfil» (Inicio): la bio y lo propio de cada red; son accesos, las pantallas viven aquí (su madre es Inicio) -----
 const ICO9=d=>'<svg class="pf9s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
@@ -9238,16 +9620,18 @@ const ORDEN="fs_orden";
 (function(){
   if(ls(ORDEN)!==null)return;
   let uso=false;
-  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||"";if(/^(fs|ft)_/.test(k)&&["fs_bien","fs_tut","fs_ini","fs_ver","fs_seen_v","fs_code","fs_inst_ok","fs_copia",ORDEN].indexOf(k)<0){uso=true;break}}}catch(e){}
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||"";if(/^(fs|ft)_/.test(k)&&["fs_bien","fs_tut","fs_tut2","fs_ini","fs_ver","fs_seen_v","fs_code","fs_inst_ok","fs_copia",ORDEN].indexOf(k)<0){uso=true;break}}}catch(e){}
   ls(ORDEN,uso?1:0);
 })();
-const ordenHtml=()=>ls(ORDEN)===1?'<section class="panel orden9" role="note"><b>Hemos ordenado la app</b><ul><li>Tu bio y lo de TikTok están aquí, en «Tu perfil».</li><li>Situaciones, Ganchos, Cuadrícula, Revisor y Lo que no se dice, en Crear › Herramientas.</li><li>Lo que te funciona, Mis números y Mis contactos, en Semana.</li></ul><div class="acts"><button type="button" class="mini" data-act="orden9">Entendido</button></div></section>':"";
+const ordenHtml=()=>ls(ORDEN)===1&&!(typeof SEC!=="undefined"&&SEC.ocupada())?'<section class="panel orden9" role="note"><b>Hemos ordenado la app</b><ul><li>Tu bio y lo de TikTok están aquí, en «Tu perfil».</li><li>Situaciones, Ganchos, Cuadrícula, Revisor y Lo que no se dice, en Crear › Herramientas.</li><li>Lo que te funciona, Mis números y Mis contactos, en Semana.</li></ul><div class="acts"><button type="button" class="mini" data-act="orden9">Entendido</button></div></section>':"";
 function viewHome(){
   const P=ls("ft_perfil")||{},nombre=(P.nombre||"").trim().split(" ")[0],tt=redGet()==="tiktok";
-  // Inicio «Hoy te toca»: primera semana (si toca) -> la idea de hoy y los avisos -> resumen de la semana -> tu perfil -> accesos
-  let h=ordenHtml()+redSeg()+'<section class="hero2">'+CT.inicioHtml(nombre,tt)+'</section>';
+  // C33 · Inicio: red -> «Tu perfil» (lo primero que hace la gente) -> Muse -> «Hoy en el equipo» -> «Hoy te toca» y lo de siempre
+  let h=redSeg()+perfilHtml(tt);
+  h+=(typeof MUSE!=="undefined"?MUSE.inicioHtml():"")+ordenHtml()+(typeof e2HoyEquipo==="function"?e2HoyEquipo():"");
+  h+='<section class="hero2">'+CT.inicioHtml(nombre,tt)+'</section>';
   if(tt)h+=viewHomeTT(nombre,true);
-  h+=FX.semanaHtml()+FX.tarjetaHtml()+CT.tarjetaContactos()+instHtml()+bkHtml()+(typeof MUSE!=="undefined"?MUSE.inicioHtml():"")+perfilHtml(tt);
+  h+=FX.semanaHtml()+FX.tarjetaHtml()+CT.tarjetaContactos()+instHtml()+bkHtml();
   const B=(t,attrs)=>'<button type="button" class="hq" '+attrs+'>'+t+'</button>';
   h+='<section class="hqs" aria-label="Accesos">'+B("Crear algo nuevo",'data-tab="crear"')+B("Semana",'data-tab="semana"')+B("Me han escrito una palabra",'data-tab="recursos"')+B("Mis contactos",'data-tab="contactos"')+B("Situaciones",'data-tab="situaciones"')+B("Cómo se usa",'data-tab="ayuda"')+'<button type="button" class="hq hq-w" data-act="qcir">Qué contestar cuando te dicen…<small>Tres respuestas para cada pega</small></button></section>';
   return h;
@@ -9289,24 +9673,28 @@ function viewInstalar(){
 
 function masPanelHtml(){
   if(!S.adminOk)return "";
-  return PT[342];
+  return PT[362];
 }
 function mpBadge(){
   const h=document.querySelector("header.top");if(!h)return;
   let b=document.getElementById("mpbadge");
-  if(S.adminOk){if(!b){b=document.createElement("span");b.id="mpbadge";b.className="mpbadge";h.appendChild(b)}b.textContent=PT[343]}
+  if(S.adminOk){if(!b){b=document.createElement("span");b.id="mpbadge";b.className="mpbadge";h.appendChild(b)}b.textContent=PT[363]}
   else if(b)b.remove();
 }
-NOMBRE.admin=PT[343];
+NOMBRE.admin=PT[363];
 function viewAdmin(){
   const V=FS.ver||{};
-  return PT[344]+esc(V.v||"—")+PT[345]+(typeof ADD!=="undefined"?ADD.html():"")
-  +PT[346]
-  +PT[347]+(typeof adminRecursosHtml==="function"?adminRecursosHtml():"")+(typeof adminContenidoHtml==="function"?adminContenidoHtml():"");
+
+  return PT[364]+esc(V.v||"—")+PT[365]
+  +(typeof adminContenidoHtml==="function"?adminContenidoHtml():"")+(typeof adminRecursosHtml==="function"?adminRecursosHtml():"")+(typeof adminPublicarHtml==="function"?adminPublicarHtml():"")
+  +(typeof ADD!=="undefined"?ADD.statsHtml()+ADD.conexionHtml():"")
+  +PT[366]
+  +PT[367]
+  +PT[368];
 }
 function adminFilesHtml(code){
   const o=FS.out||{};
-  return PT[348]+(o.p?PT[349]:'')+(o.prod?PT[350]:'')+PT[351]+(code?PT[352]+esc(code)+PT[353]:PT[354])+PT[355]+(o.p?PT[356]:'')+(o.prod?PT[357]:'')+(o.admin?PT[358]:'')+PT[359];
+  return PT[369]+(o.p?PT[370]:'')+(o.prod?PT[371]:'')+PT[372]+(code?PT[373]+esc(code)+PT[374]:PT[375])+PT[376]+(o.p?PT[377]:'')+(o.prod?PT[378]:'')+(o.admin?PT[379]:'')+PT[380];
 }
 
 let ADMP=null;
@@ -9314,8 +9702,8 @@ function admCod(){
   if(CE_ADM)return Promise.resolve(CE_ADM);
   if(ADMP)return ADMP.p;
   let ok,ko;const p=new Promise((a,b)=>{ok=a;ko=b});ADMP={p,ok,ko};
-  const o=document.createElement("div");o.className="mp-dlg";o.id="mp_dlg";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",PT[360]);
-  o.innerHTML=PT[361];
+  const o=document.createElement("div");o.className="mp-dlg";o.id="mp_dlg";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",PT[381]);
+  o.innerHTML=PT[382];
   document.body.appendChild(o);setTimeout(()=>{const i=document.getElementById("mp_code");if(i)i.focus()},30);
   return p;
 }
@@ -9323,15 +9711,15 @@ function admCierra(){const o=document.getElementById("mp_dlg");if(o)o.remove();A
 async function admClick(d){
   switch(d.act){
    case "mpok":{
-    const i=document.getElementById("mp_code"),er=document.getElementById("mp_err"),c=i?i.value:"";if(!FS.norm(c)){if(er)er.textContent=PT[362];return true}
-    if(er)er.textContent=PT[363];let ok=false;try{ok=await FS.checkAdmin(c)}catch(x){}
-    if(!ok){if(er)er.textContent=PT[364];return true}
+    const i=document.getElementById("mp_code"),er=document.getElementById("mp_err"),c=i?i.value:"";if(!FS.norm(c)){if(er)er.textContent=PT[383];return true}
+    if(er)er.textContent=PT[384];let ok=false;try{ok=await FS.checkAdmin(c)}catch(x){}
+    if(!ok){if(er)er.textContent=PT[385];return true}
     ceRecuerda(c);const a=ADMP;admCierra();if(a)a.ok(c);return true}
-   case "mpno":{const a=ADMP;admCierra();if(a)a.ko(new Error(PT[365]));return true}
-   case "mpsalir":await FS.admOff();S.adminOk=false;ceRecuerda("");S.hist=[];go("mas");toast(PT[366]);return true;
+   case "mpno":{const a=ADMP;admCierra();if(a)a.ko(new Error(PT[386]));return true}
+   case "mpsalir":await FS.admOff();S.adminOk=false;ceRecuerda("");S.hist=[];go("mas");toast(PT[387]);return true;
    case "mpcerrar":await FS.cerrar();return true;
-   case "adcode":{const c=FS.norm($("#ad_new").value);if(c.length<14){$("#ad_err2").textContent=PT[367];return true}$("#ad_err2").textContent=PT[81];try{const a=await admCod();await FS.rekey({team:c,adminCode:a});$("#ad_err2").textContent="";$("#ad_out").innerHTML=adminFilesHtml(c)}catch(err){$("#ad_err2").textContent=PT[83]+err.message}return true}
-   case "adadm":{const cur=$("#ad_cur").value,c=FS.norm($("#ad_newadm").value);if(!FS.norm(cur)){$("#ad_err3").textContent=PT[368];return true}if(c.length<16){$("#ad_err3").textContent=PT[369];return true}$("#ad_err3").textContent=PT[81];try{await FS.rekey({current:cur,admin:c});$("#ad_err3").textContent="";$("#ad_out2").innerHTML=adminFilesHtml(null)}catch(err){$("#ad_err3").textContent=PT[83]+err.message}return true}
+   case "adcode":{const c=FS.norm($("#ad_new").value);if(c.length<14){$("#ad_err2").textContent=PT[388];return true}$("#ad_err2").textContent=PT[81];try{const a=await admCod();await FS.rekey({team:c,adminCode:a});$("#ad_err2").textContent="";$("#ad_out").innerHTML=adminFilesHtml(c)}catch(err){$("#ad_err2").textContent=PT[83]+err.message}return true}
+   case "adadm":{const c=FS.norm($("#ad_newadm").value);if(c.length<16){$("#ad_err3").textContent=PT[389];return true}$("#ad_err3").textContent=PT[81];try{const cur=await ceEquipoCod(),ln=await ceLlaveNuevoCod(c);await FS.rekey({current:cur,admin:c,llaveNueva:ln});$("#ad_err3").textContent="";$("#ad_out2").innerHTML=adminFilesHtml(null)}catch(err){$("#ad_err3").textContent=PT[83]+err.message}return true}
   }
   return false;
 }
@@ -9349,6 +9737,7 @@ document.addEventListener("click",async e=>{
 });
 Object.assign(VIEWS,{home:viewHome,recursos:XT.recursos,negocio:viewNegocio,perfil_ig:viewPerfilIG,numeros:XT.numeros,guia_det:viewGuiaDet,mas:viewMas,instalar:viewInstalar,admin:viewAdmin});
 const _bienv=TUT.pendiente(); // antes de pintar: al pintar se crean claves de la primera semana
+if(_bienv)SEC.inicia(); // C33: el tutorial completo es lo primero que se ve; después, aviso de datos, bienvenida de Muse y «Hemos ordenado la app», uno a uno
 render();
-if(_bienv)TUT.abre();else if(!ls("fs_ini"))ls("fs_ini",Date.now());
+if(_bienv)TUT.abre();else{if(!ls("fs_ini"))ls("fs_ini",Date.now());SEC.avanza()}
 try{if(sessionStorage.getItem("fs_bk_ok")){sessionStorage.removeItem("fs_bk_ok");toast("Copia recuperada")}}catch(e){}
