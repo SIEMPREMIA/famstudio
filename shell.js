@@ -140,11 +140,28 @@ window.addEventListener("appinstalled",()=>{window.__bip=null;try{localStorage.s
   const PT_VACIO=new Proxy([],{get:(t,k)=>typeof k==="string"&&/^\d+$/.test(k)?"":t[k]});
   // --- pantallas ---
   function showLock(msg){el("splash").hidden=true;el("lock").hidden=false;el("lk_msg").textContent=msg||"";setTimeout(()=>{try{el("lk_code").focus()}catch(e){}},50)}
+  // C37c: splash de carga con Mimo y Lumo SOLO si la carga tarda (más de 0,7 s): si es rápida, no se pide ninguna imagen. Static, 256 px, con ?v= (la guarda el service worker).
+  function masSplash(nombres,cls){
+    try{
+      const s=el("splash"),d=el("sp_mas")||document.createElement("div");if(!s||s.hidden)return;
+      const sc=document.querySelector('script[src*="shell.js"]'),v=sc&&/[?&]v=([^&]+)/.exec(sc.src);
+      d.className="sp-mas"+(cls?" "+cls:"");d.setAttribute("aria-hidden","true");d.textContent="";
+      nombres.forEach(n=>{const i=document.createElement("img");i.alt="";i.width=cls?96:84;i.height=cls?96:84;i.decoding="async";i.src="mascotas/"+n+".webp"+(v?"?v="+v[1]:"");d.appendChild(i)});
+      if(!d.parentNode)s.appendChild(d);
+    }catch(e){}
+  }
+  { // el splash lleva mascotas solo cuando se ha quedado a la vista más de 0,7 s seguidos (se mira cada 250 ms y se deja de mirar al abrirse la app)
+    let desde=0;const iv=setInterval(()=>{try{
+      const sp=el("splash"),ap=el("app");if(!sp||(ap&&!ap.hidden)){clearInterval(iv);return}
+      if(sp.hidden){desde=0;return}
+      if(!desde)desde=Date.now();else if(Date.now()-desde>700){clearInterval(iv);masSplash(["mimo_saluda","lumo_saluda"])}
+    }catch(e){clearInterval(iv)}},250);
+  }
   function fail(msg){
     const s=el("splash");s.textContent="";
     const p=document.createElement("p");p.className="lk_t";p.textContent=msg;
     const b=document.createElement("button");b.className="btn";b.textContent="Reintentar";b.addEventListener("click",()=>location.reload());
-    s.appendChild(p);s.appendChild(b);
+    s.appendChild(p);s.appendChild(b);masSplash(["mimo_espera"],"sp-1");
   }
   // --- descarga en segundo plano ---
   // La pantalla del código se pinta sin esperar. version.json y data.enc se piden en cuanto se abre la página.

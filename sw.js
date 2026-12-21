@@ -53,6 +53,22 @@ async function cachePrimero(e,req,u){
   }
   return r;
 }
+// Vídeos de tutorial (videos/<clave>.mp4?v=<versión>): nunca se descargan por adelantado. La primera vez que alguien los reproduce van directos a la red
+// (con rangos) y, por detrás, se guardan enteros en la caché; a partir de ahí se sirven de la caché, también por rangos (el navegador los pide así).
+const VIDEO_PEND=new Set();
+async function video(e,req,u){
+  const c=await caches.open(C),key=u.href,hit=await c.match(key);
+  if(hit){
+    const rg=req.headers.get("range");if(!rg)return hit;
+    const b=await hit.blob(),m=/bytes=(\d*)-(\d*)/.exec(rg);
+    let a=m&&m[1]?+m[1]:0,z=m&&m[2]?+m[2]:b.size-1;
+    if(!m||a>=b.size)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+b.size}});
+    z=Math.min(z,b.size-1);
+    return new Response(b.slice(a,z+1),{status:206,headers:{"Content-Type":"video/mp4","Content-Range":"bytes "+a+"-"+z+"/"+b.size,"Content-Length":String(z-a+1),"Accept-Ranges":"bytes"}});
+  }
+  if(!VIDEO_PEND.has(key)){VIDEO_PEND.add(key);e.waitUntil((async()=>{try{const r=await fetch(key);if(r.ok&&r.status===200)await c.put(key,r)}catch(err){}VIDEO_PEND.delete(key)})())}
+  return fetch(req);
+}
 self.addEventListener("fetch",e=>{
   const req=e.request;
   if(req.method!=="GET")return;
@@ -60,6 +76,7 @@ self.addEventListener("fetch",e=>{
   if(u.origin!==location.origin)return;
   if(u.pathname.endsWith("/version.json"))return;
   if(u.pathname.endsWith("/admin.enc")){e.respondWith(adminEnc(e,req));return}   // contenido publicado aparte: siempre de la red; solo si no hay red, la última copia
+  if(/\/videos\/[a-z_]+\.mp4$/.test(u.pathname)){e.respondWith(video(e,req,u));return}   // tutoriales en vídeo: no se precachean; se guardan enteros al verlos
   if(req.headers.has("range")||/\/f\/\d+\.bin$/.test(u.pathname))return;   // peticiones de rango y archivos de fotos: directas a la red
   if(req.mode==="navigate"||!u.searchParams.has("v")){
     e.respondWith(redPrimero(e,req,req.mode==="navigate"?u.origin+u.pathname:req));
